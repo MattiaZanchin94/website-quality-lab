@@ -24,7 +24,15 @@ public class SeoTests : QualityLabTest
         ("/software-testing/", "it", "Software testing", "Software testing"),
         ("/origini/", "it", "Origini", "Origins"),
         ("/carriera/", "it", "Carriera", "Career"),
+        // Versione inglese (TranslatePress): stesso percorso sotto /en/.
+        ("/en/", "en", "Home (inglese)", "Home (English)"),
+        ("/en/software-testing/", "en", "Software testing (inglese)", "Software testing (English)"),
+        ("/en/origini/", "en", "Origini (inglese)", "Origins (English)"),
+        ("/en/carriera/", "en", "Carriera (inglese)", "Career (English)"),
     ];
+
+    /// <summary>Confronto tra indirizzi che ignora maiuscole e slash finale.</summary>
+    private static string Norm(string? url) => (url ?? "").Trim().TrimEnd('/').ToLowerInvariant();
 
     private static IEnumerable<TestCaseData> PageCases() =>
         Pages.Select(p => new TestCaseData(p.Path, p.Lang));
@@ -69,11 +77,11 @@ public class SeoTests : QualityLabTest
     [Category("Smoke")]
     [AllureSeverity(Blocker)]
     [TestCaseSource(nameof(PageCases))]
-    [AllureDescription("Verifica title, lingua, meta description, canonical, un solo H1 visibile e che la pagina sia indicizzabile.")]
+    [AllureDescription("Verifica title, lingua, meta description, canonical uguale all'indirizzo della pagina, un solo H1 visibile e che la pagina sia indicizzabile, sulle pagine chiave in italiano e in inglese.")]
     // Spiegazione ⓘ per i visitatori della Playground.
-    [AllureLabel(ExplainWhat, "Controlla che la pagina dia ai motori di ricerca le informazioni di base: titolo, lingua, descrizione, indirizzo canonico, un solo titolo principale (H1) e che sia indicizzabile.")]
+    [AllureLabel(ExplainWhat, "Controlla che la pagina dia ai motori di ricerca le informazioni di base: titolo, lingua giusta (italiano o inglese), descrizione, indirizzo canonico uguale a quello della pagina stessa, un solo titolo principale (H1) e che sia indicizzabile.")]
     [AllureLabel(ExplainWhy, "Sono le fondamenta della SEO: senza, Google fatica a capire, mostrare e indicizzare correttamente la pagina nei risultati di ricerca.")]
-    [AllureLabel(ExplainWhatEn, "Checks that the page gives search engines the basics: title, language, description, canonical URL, a single main heading (H1) and that it is indexable.")]
+    [AllureLabel(ExplainWhatEn, "Checks that the page gives search engines the basics: title, the right language (Italian or English), description, a canonical URL equal to the page's own address, a single main heading (H1) and that it is indexable.")]
     [AllureLabel(ExplainWhyEn, "These are the SEO fundamentals: without them, Google struggles to understand, display and index the page correctly in search results.")]
     public async Task PageHasEssentialSeoTags(string path, string expectedLang)
     {
@@ -92,11 +100,12 @@ public class SeoTests : QualityLabTest
         var description = (await AttrOrNullAsync("meta[name=\"description\"]"))?.Trim();
         Assert.That(description, Is.Not.Null.And.Not.Empty, "Manca la meta description.");
 
-        // 4) Canonical: presente e assoluta sul dominio del sito (evita i contenuti duplicati).
+        // 4) Canonical: presente e uguale all'indirizzo della pagina stessa. Non basta che sia sul dominio:
+        //    un canonical che da ogni pagina punta alla Home toglierebbe da Google tutte le altre pagine.
         var canonical = await AttrOrNullAsync("link[rel=\"canonical\"]", "href");
         Assert.That(canonical, Is.Not.Null.And.Not.Empty, "Manca il link rel=canonical.");
-        Assert.That(canonical, Does.StartWith(BaseUrl),
-            $"Il canonical «{canonical}» non punta al dominio del sito ({BaseUrl}).");
+        Assert.That(Norm(canonical), Is.EqualTo(Norm(BaseUrl + path)),
+            $"Il canonical «{canonical}» non è l'indirizzo della pagina ({BaseUrl + path}).");
 
         // 5) Un solo H1 visibile: i motori si aspettano un unico titolo principale per pagina.
         var visibleH1 = await Page.GetByRole(AriaRole.Heading, new() { Level = 1 })
@@ -112,7 +121,7 @@ public class SeoTests : QualityLabTest
     [Category("Regression")]
     [AllureSeverity(Major)]
     [TestCaseSource(nameof(PageCases))]
-    [AllureDescription("Verifica i tag Open Graph (og:title, og:description, og:url, og:image) usati per l'anteprima quando il link viene condiviso sui social.")]
+    [AllureDescription("Verifica i tag Open Graph (og:title, og:description, og:url uguale all'indirizzo della pagina, og:image) usati per l'anteprima quando il link viene condiviso sui social, sulle pagine chiave in italiano e in inglese.")]
     // Spiegazione ⓘ per i visitatori della Playground.
     [AllureLabel(ExplainWhat, "Controlla i tag Open Graph (titolo, descrizione, indirizzo e immagine) che definiscono l'anteprima del link quando viene condiviso.")]
     [AllureLabel(ExplainWhy, "Quando il link viene condiviso su LinkedIn, Facebook o WhatsApp, questi tag decidono titolo, testo e immagine dell'anteprima: senza, l'anteprima è povera o sbagliata.")]
@@ -133,7 +142,8 @@ public class SeoTests : QualityLabTest
 
         Assert.That(ogTitle, Is.Not.Null.And.Not.Empty, "Manca og:title (titolo dell'anteprima social).");
         Assert.That(ogDescription, Is.Not.Null.And.Not.Empty, "Manca og:description (testo dell'anteprima social).");
-        Assert.That(ogUrl, Does.StartWith(BaseUrl), $"og:url «{ogUrl}» non punta al dominio del sito ({BaseUrl}).");
+        Assert.That(Norm(ogUrl), Is.EqualTo(Norm(BaseUrl + path)),
+            $"og:url «{ogUrl}» non è l'indirizzo della pagina ({BaseUrl + path}): le condivisioni finirebbero su un'altra pagina.");
         Assert.That(ogImage, Is.Not.Null.And.Not.Empty, "Manca og:image (immagine dell'anteprima social).");
     }
 }
