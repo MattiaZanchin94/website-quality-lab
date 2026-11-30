@@ -325,6 +325,19 @@ public abstract class QualityLabTest : PageTest
     private static readonly Regex BotWall = new(
         @"\.well-known/(sg)?captcha|Robot Challenge", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+    /// <summary>
+    /// Client HTTP che si presenta come il browser del test: stessi cookie e stessa «carta d'identità».
+    /// Prima apre la Home nel browser vero, che supera da solo la verifica automatica dell'anti-bot;
+    /// le richieste successive portano il cookie di quella verifica e non vengono più fermate.
+    /// Un client HTTP anonimo, dagli IP dei data center, riceve invece subito la sfida (202 SG-Captcha).
+    /// </summary>
+    /// <remarks>Il client appartiene al contesto del browser: non va chiuso a mano.</remarks>
+    protected async Task<IAPIRequestContext> BrowserHttpAsync()
+    {
+        await OpenAsync(BaseUrl + "/");
+        return Page.Context.APIRequest;
+    }
+
     protected static async Task<IAPIResponse> GetResilientAsync(
         IAPIRequestContext http, string url, APIRequestContextOptions? options = null)
     {
