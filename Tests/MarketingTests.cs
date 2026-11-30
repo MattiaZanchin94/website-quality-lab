@@ -43,6 +43,18 @@ public abstract class MarketingBase : SeoDeepBase
         await Page.WaitForTimeoutAsync(1_500);
     }
 
+    /// <summary>
+    /// Aspetta (max 15 s) un invio che soddisfi <paramref name="match"/> e contenga l'evento <paramref name="eventName"/>.
+    /// Su Safari mobile Google spesso invia prima altri dati e la page_view qualche secondo dopo:
+    /// fermarsi al primo invio darebbe un falso errore.
+    /// </summary>
+    protected async Task WaitForEventAsync(string eventName, Func<string, bool> match)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        while (CountEvent(SnapshotHits().Where(match), eventName) == 0 && DateTime.UtcNow < deadline)
+            await Page.WaitForTimeoutAsync(250);
+    }
+
     protected List<string> SnapshotHits()
     {
         lock (Hits) return [.. Hits];
@@ -181,8 +193,9 @@ public class MarketingMeasurementTests : MarketingBase
         await OpenAndAcceptCookiesAsync("/");
         CaptureAnalytics();
         await OpenSettledAsync("/carriera/");
-        await WaitForHitsAsync();
-        var granted = SnapshotHits().Where(h => Regex.IsMatch(h, @"[?&]gcs=G1\d1")).ToList();
+        static bool Granted(string h) => Regex.IsMatch(h, @"[?&]gcs=G1\d1");
+        await WaitForEventAsync("page_view", Granted);
+        var granted = SnapshotHits().Where(Granted).ToList();
 
         Assert.That(granted, Is.Not.Empty, "Dopo «Accetta» nessun invio a Google con il consenso alle statistiche.");
         Assert.That(CountEvent(granted, "page_view"), Is.GreaterThanOrEqualTo(1),
