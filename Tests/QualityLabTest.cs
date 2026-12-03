@@ -99,6 +99,11 @@ public abstract partial class QualityLabTest : PageTest
         // più browser risulta come esecuzioni distinte, ognuna con il suo storico.
         AllureApi.AddTestParameter("Browser", ActualBrowser);
         AllureApi.AddLabel("browser", ActualBrowser);
+        // Versione esatta del browser (per intero, es. 140.0.7339.16), motore e, per i dispositivi emulati,
+        // il modello: la dashboard li mostra accanto ai risultati.
+        AllureApi.AddLabel("browser_version", Browser.Version);
+        AllureApi.AddLabel("browser_engine", BrowserName);
+        if (Device is { } emulated) AllureApi.AddLabel("device", Devices[emulated]);
         // La chiave serve alla pagina Playground per collegare l'avanzamento in diretta ai risultati.
         AllureApi.AddLabel("test_key", TestKey);
 
