@@ -10,3 +10,13 @@ dotnet_diagnostic.CA1861.severity = none
 # CA1720: nome che contiene un nome di tipo (es. il metodo Short, «indirizzo accorciato»).
 # Qui il nome è descrittivo, non ambiguo.
 dotnet_diagnostic.CA1720.severity = none
+
+# Suggerimenti segnalati da SonarQube (in .NET sono solo «info»): li trattiamo come avvisi,
+# così la build e il controllo prima del commit li bloccano.
+# SYSLIB1045: espressioni regolari costanti → [GeneratedRegex] (generate alla compilazione, più veloci).
+dotnet_diagnostic.SYSLIB1045.severity = warning
+# NUnit2045 / NUnit2056: più Assert indipendenti → un unico blocco Assert.EnterMultipleScope.
+dotnet_diagnostic.NUnit2045.severity = warning
+dotnet_diagnostic.NUnit2056.severity = warning
+# NUnit1028: in una classe di test sono pubblici solo i metodi di test.
+dotnet_diagnostic.NUnit1028.severity = warning

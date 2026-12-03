@@ -15,10 +15,16 @@ namespace QualityLab.Tests;
 [Category("Regression")]
 [AllureFeature("Privacy")]
 [AllureLabel(FeatureEn, "Privacy")]
-public class PrivacyTests : QualityLabTest
+public partial class PrivacyTests : QualityLabTest
 {
+    [GeneratedRegex(@"[?&]gcs=G1\d1")]
+    protected static partial Regex GcsGranted { get; }
+    [GeneratedRegex(@"[?&]gcs=G1\d(\d)")]
+    protected static partial Regex GcsStatistics { get; }
+
     // Servizi che possono partire solo con il consenso (oltre a Google Analytics, controllato a parte).
-    private static readonly Regex ConsentOnlyServices = new(@"^https?://([^/]+\.)?jam\.dev/", RegexOptions.Compiled);
+    [GeneratedRegex(@"^https?://([^/]+\.)?jam\.dev/")]
+    private static partial Regex ConsentOnlyServices { get; }
 
     [Test]
     [AllureName("Prima della scelta il sito non traccia nulla")]
@@ -85,12 +91,15 @@ public class PrivacyTests : QualityLabTest
 
         var cookies = await Context.CookiesAsync();
         var statistics = cookies.FirstOrDefault(c => c.Name == "cmplz_statistics");
-        Assert.That(statistics?.Value, Is.EqualTo("allow"), "Il consenso alle statistiche non è stato salvato.");
-        Assert.That(cookies.Select(c => c.Name), Has.Some.StartsWith("_ga"),
-            "Dopo l'accettazione Google Analytics non ha impostato i suoi cookie: le statistiche non partono.");
-        // gcs=G1x1: il terzo carattere dopo la "G" è il consenso alle statistiche (1 = concesso).
-        Assert.That(BlockedAnalyticsHits.Any(h => Regex.IsMatch(h, @"[?&]gcs=G1\d1")), Is.True,
-            "Dopo l'accettazione Google Analytics non ha inviato visite con il consenso alle statistiche.");
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(statistics?.Value, Is.EqualTo("allow"), "Il consenso alle statistiche non è stato salvato.");
+            Assert.That(cookies.Select(c => c.Name), Has.Some.StartsWith("_ga"),
+                "Dopo l'accettazione Google Analytics non ha impostato i suoi cookie: le statistiche non partono.");
+            // gcs=G1x1: il terzo carattere dopo la "G" è il consenso alle statistiche (1 = concesso).
+            Assert.That(BlockedAnalyticsHits.Any(h => GcsGranted.IsMatch(h)), Is.True,
+                "Dopo l'accettazione Google Analytics non ha inviato visite con il consenso alle statistiche.");
+        }
     }
 
     /// <summary>
@@ -133,19 +142,22 @@ public class PrivacyTests : QualityLabTest
     private async Task ExpectNoTrackingAsync(string moment, List<string> consentOnlyRequests)
     {
         var cookies = await Context.CookiesAsync();
-        Assert.That(cookies.Select(c => c.Name), Has.None.StartsWith("_ga"),
-            $"Google Analytics ha impostato i suoi cookie {moment}.");
-
-        Assert.That(consentOnlyRequests, Is.Empty,
-            $"Un servizio che richiede il consenso è stato caricato {moment}: {string.Join(", ", consentOnlyRequests)}");
-
-        // Con il Consent Mode, Google riceve solo segnali anonimi: il parametro gcs ne indica lo stato.
-        // Es. G100 = statistiche negate. Il terzo carattere dopo la "G" è il consenso alle statistiche.
-        foreach (var hit in BlockedAnalyticsHits)
+        using (Assert.EnterMultipleScope())
         {
-            var gcs = Regex.Match(hit, @"[?&]gcs=G1\d(\d)").Groups[1].Value;
-            Assert.That(gcs, Is.EqualTo("0"),
-                $"Google Analytics ha inviato dati senza il consenso negato {moment}: {hit}");
+            Assert.That(cookies.Select(c => c.Name), Has.None.StartsWith("_ga"),
+                $"Google Analytics ha impostato i suoi cookie {moment}.");
+
+            Assert.That(consentOnlyRequests, Is.Empty,
+                $"Un servizio che richiede il consenso è stato caricato {moment}: {string.Join(", ", consentOnlyRequests)}");
+
+            // Con il Consent Mode, Google riceve solo segnali anonimi: il parametro gcs ne indica lo stato.
+            // Es. G100 = statistiche negate. Il terzo carattere dopo la "G" è il consenso alle statistiche.
+            foreach (var hit in BlockedAnalyticsHits)
+            {
+                var gcs = GcsStatistics.Match(hit).Groups[1].Value;
+                Assert.That(gcs, Is.EqualTo("0"),
+                    $"Google Analytics ha inviato dati senza il consenso negato {moment}: {hit}");
+            }
         }
     }
 }
