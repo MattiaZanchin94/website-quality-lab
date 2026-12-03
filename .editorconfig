@@ -1,0 +1,12 @@
+# Regole di analisi del codice (.NET) per i test.
+# Il livello generale è in .csproj (AnalysisLevel = latest-recommended); qui solo le eccezioni motivate.
+root = true
+
+[*.cs]
+# CA1861: array costanti passati come argomento. Nei test un piccolo array scritto sul posto
+# (es. new[] { 403, 404 }) si legge meglio di un campo statico separato; il costo è trascurabile.
+dotnet_diagnostic.CA1861.severity = none
+
+# CA1720: nome che contiene un nome di tipo (es. il metodo Short, «indirizzo accorciato»).
+# Qui il nome è descrittivo, non ambiguo.
+dotnet_diagnostic.CA1720.severity = none

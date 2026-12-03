@@ -37,12 +37,12 @@ public class SeoTests : QualityLabTest
     private static IEnumerable<TestCaseData> PageCases() =>
         Pages.Select(p => new TestCaseData(p.Path, p.Lang));
 
-    private void SetMetadataFor(string path, string nameIt, string nameEn)
+    private static void SetMetadataFor(string path, string nameIt, string nameEn)
     {
         var page = Pages.First(p => p.Path == path);
-        AllureApi.SetTestName(string.Format(nameIt, page.NameIt));
-        SetEnglishName(string.Format(nameEn, page.NameEn));
-        AllureApi.AddLabel("order", (Array.FindIndex(Pages, p => p.Path == path) + 1).ToString());
+        AllureApi.SetTestName(string.Format(CultureInfo.InvariantCulture, nameIt, page.NameIt));
+        SetEnglishName(string.Format(CultureInfo.InvariantCulture, nameEn, page.NameEn));
+        AllureApi.AddLabel("order", (Array.FindIndex(Pages, p => p.Path == path) + 1).ToString(CultureInfo.InvariantCulture));
     }
 
     /// <summary>

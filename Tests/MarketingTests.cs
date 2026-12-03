@@ -66,7 +66,7 @@ public abstract class MarketingBase : SeoDeepBase
 
     /// <summary>Quante volte l'evento compare negli invii (in URL o nel corpo raggruppato).</summary>
     protected static int CountEvent(IEnumerable<string> hits, string name) =>
-        hits.Sum(h => Regex.Matches(h, $@"(^|[?&\n])en={Regex.Escape(name)}(&|\s|$)").Count);
+        hits.Sum(h => Regex.Count(h, $@"(^|[?&\n])en={Regex.Escape(name)}(&|\s|$)"));
 
     /// <summary>Apre la home come visitatore nuovo e accetta i cookie dal banner.</summary>
     protected async Task OpenAndAcceptCookiesAsync(string path = "/")

@@ -40,7 +40,7 @@ public class NavigationTests : QualityLabTest
 
         // Posizione nel menu (1 = Home): serve alla pagina Playground per mostrare le voci in quest'ordine.
         var index = Array.FindIndex(MainMenu, item => item.Label == menuLabel);
-        AllureApi.AddLabel("order", (index + 1).ToString());
+        AllureApi.AddLabel("order", (index + 1).ToString(CultureInfo.InvariantCulture));
         SetEnglishName($"The “{MainMenu[index].LabelEn}” menu item opens the right page");
 
         await OpenAsync(BaseUrl);

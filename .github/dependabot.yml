@@ -1,0 +1,30 @@
+# Dependabot: una volta al mese propone gli aggiornamenti delle librerie.
+# Gli aggiornamenti di sicurezza arrivano invece subito (attivati nelle impostazioni del repo).
+# Ogni gruppo apre una sola PR; si unisce a mano dopo che i test sono passati.
+version: 2
+updates:
+  - package-ecosystem: nuget        # librerie dei test C# (Playwright, NUnit, Allure…)
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      nuget:
+        patterns: ["*"]
+
+  - package-ecosystem: npm          # CLI di Allure per il report
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions   # azioni usate nei workflow
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
