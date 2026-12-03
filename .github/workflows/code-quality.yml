@@ -22,14 +22,31 @@ jobs:
   dotnet:
     name: Analizzatori .NET
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_ORG: mattiazanchin94
+      SONAR_PROJECT: MattiaZanchin94_website-quality-lab
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # SonarQube usa la storia per capire quali righe sono nuove
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
+      # SonarQube Cloud (piano gratuito): analizza il C# durante la stessa compilazione e commenta la PR.
+      # Parte solo se esiste il segreto SONAR_TOKEN; senza, il controllo resta quello degli analizzatori .NET.
+      - name: Prepara SonarQube
+        if: ${{ env.SONAR_TOKEN != '' }}
+        run: |
+          dotnet tool install --global dotnet-sonarscanner
+          dotnet sonarscanner begin /k:"${{ env.SONAR_PROJECT }}" /o:"${{ env.SONAR_ORG }}" \
+            /d:sonar.token="${{ env.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io"
       - name: Compila con gli avvisi come errori
         run: dotnet build --configuration Release -warnaserror
+      - name: Invia l'analisi a SonarQube
+        if: ${{ env.SONAR_TOKEN != '' }}
+        run: dotnet sonarscanner end /d:sonar.token="${{ env.SONAR_TOKEN }}"
 
   scripts:
     name: Script Node
