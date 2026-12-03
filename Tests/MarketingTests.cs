@@ -13,11 +13,30 @@ namespace QualityLab.Tests;
 // il sito PROVA a mandare, senza sporcare le statistiche.
 
 /// <summary>Helper comuni: cattura degli invii a Google Analytics 4 e accettazione del banner.</summary>
-public abstract class MarketingBase : SeoDeepBase
+public abstract partial class MarketingBase : SeoDeepBase
 {
+    [GeneratedRegex(@"[?&]tid=(G-[A-Z0-9]+)")]
+    protected static partial Regex GaTid { get; }
+    [GeneratedRegex(@"^\s*(accetta|accept)", RegexOptions.IgnoreCase)]
+    protected static partial Regex AcceptButton { get; }
+    [GeneratedRegex(@"[?&]gcd=")]
+    protected static partial Regex GcdParam { get; }
+    [GeneratedRegex(@"[?&]gcs=G1\d0")]
+    protected static partial Regex GcsDenied { get; }
+    [GeneratedRegex(@"[?&]gcs=G1\d1")]
+    protected static partial Regex GcsGranted { get; }
+    [GeneratedRegex(@"[?&]dl=([^&\s]+)")]
+    protected static partial Regex DlParam { get; }
+    [GeneratedRegex(@"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", RegexOptions.IgnoreCase)]
+    protected static partial Regex EmailAddress { get; }
+    [GeneratedRegex(@"^https?://([^/]+\.)?(google-analytics\.com|analytics\.google\.com)/")]
+    protected static partial Regex AnalyticsHost { get; }
+    [GeneratedRegex(@"/\.well-known/(sg)?captcha/")]
+    protected static partial Regex CaptchaUrl { get; }
+
     // Invii di GA4 (endpoint /g/collect), non lo script gtag.js.
-    private static readonly Regex Ga4Collect = new(
-        @"^https?://([^/]+\.)?(google-analytics\.com|analytics\.google\.com)/g/collect", RegexOptions.Compiled);
+    [GeneratedRegex(@"^https?://([^/]+\.)?(google-analytics\.com|analytics\.google\.com)/g/collect")]
+    private static partial Regex Ga4Collect { get; }
 
     /// <summary>Invii a GA4 catturati: URL + corpo (GA4 a volte raggruppa più eventi nel corpo della richiesta).</summary>
     protected List<string> Hits { get; } = [];
@@ -62,7 +81,7 @@ public abstract class MarketingBase : SeoDeepBase
 
     /// <summary>ID di misurazione GA4 (G-XXXX) presenti negli invii.</summary>
     protected static HashSet<string> MeasurementIds(IEnumerable<string> hits) =>
-        hits.SelectMany(h => Regex.Matches(h, @"[?&]tid=(G-[A-Z0-9]+)").Select(m => m.Groups[1].Value)).ToHashSet();
+        hits.SelectMany(h => GaTid.Matches(h).Select(m => m.Groups[1].Value)).ToHashSet();
 
     /// <summary>Quante volte l'evento compare negli invii (in URL o nel corpo raggruppato).</summary>
     protected static int CountEvent(IEnumerable<string> hits, string name) =>
@@ -73,7 +92,7 @@ public abstract class MarketingBase : SeoDeepBase
     {
         await LetTestHandleCookieBannerAsync();
         await OpenSettledAsync(path);
-        var accept = Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(@"^\s*(accetta|accept)", RegexOptions.IgnoreCase) })
+        var accept = Page.GetByRole(AriaRole.Button, new() { NameRegex = AcceptButton })
             .Filter(new() { Visible = true }).First;
         await Expect(accept).ToBeVisibleAsync(new() { Timeout = 15_000 });
         await accept.ClickAsync();
@@ -167,13 +186,13 @@ public class MarketingMeasurementTests : MarketingBase
         var hits = SnapshotHits();
 
         Assert.That(hits, Is.Not.Empty, "Nessun invio a Google prima della scelta: Consent Mode non manda i segnali senza cookie.");
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
-            Assert.That(hits.Where(h => !Regex.IsMatch(h, @"[?&]gcd=")), Is.Empty,
+            Assert.That(hits.Where(h => !GcdParam.IsMatch(h)), Is.Empty,
                 "Invii senza il parametro gcd: Consent Mode è alla versione 1 o non è configurato.");
-            Assert.That(hits.Where(h => !Regex.IsMatch(h, @"[?&]gcs=G1\d0")), Is.Empty,
+            Assert.That(hits.Where(h => !GcsDenied.IsMatch(h)), Is.Empty,
                 "Invii senza consenso negato alle statistiche (gcs=G1?0) prima della scelta.");
-        });
+        }
     }
 
     [Category("Smoke")]
@@ -193,13 +212,16 @@ public class MarketingMeasurementTests : MarketingBase
         await OpenAndAcceptCookiesAsync("/");
         CaptureAnalytics();
         await OpenSettledAsync("/carriera/");
-        static bool Granted(string h) => Regex.IsMatch(h, @"[?&]gcs=G1\d1");
+        static bool Granted(string h) => GcsGranted.IsMatch(h);
         await WaitForEventAsync("page_view", Granted);
         var granted = SnapshotHits().Where(Granted).ToList();
 
-        Assert.That(granted, Is.Not.Empty, "Dopo «Accetta» nessun invio a Google con il consenso alle statistiche.");
-        Assert.That(CountEvent(granted, "page_view"), Is.GreaterThanOrEqualTo(1),
-            "Dopo «Accetta» Google riceve dati, ma nessuna page_view.");
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(granted, Is.Not.Empty, "Dopo «Accetta» nessun invio a Google con il consenso alle statistiche.");
+            Assert.That(CountEvent(granted, "page_view"), Is.GreaterThanOrEqualTo(1),
+                "Dopo «Accetta» Google riceve dati, ma nessuna page_view.");
+        }
     }
 
     [Category("Regression")]
@@ -226,7 +248,7 @@ public class MarketingMeasurementTests : MarketingBase
             $"Dopo il redirect l'indirizzo ha perso gli UTM: {Page.Url}");
 
         var withUtm = SnapshotHits().Where(h =>
-            Regex.Match(h, @"[?&]dl=([^&\s]+)") is { Success: true } m &&
+            DlParam.Match(h) is { Success: true } m &&
             Uri.UnescapeDataString(m.Groups[1].Value).Contains("utm_source=quality-lab")).ToList();
         Assert.That(withUtm, Is.Not.Empty, "Google Analytics non riceve gli UTM nell'indirizzo della pagina (parametro dl).");
     }
@@ -237,13 +259,13 @@ public class MarketingMeasurementTests : MarketingBase
 [Category("Marketing")]
 [AllureFeature("Contatti e brand")]
 [AllureLabel(FeatureEn, "Contacts and brand")]
-public class MarketingContactBrandTests : MarketingBase
+public partial class MarketingContactBrandTests : MarketingBase
 {
     // Nome del brand che deve comparire nel titolo di ogni pagina (risultati di Google, schede, condivisioni).
     private const string Brand = "Mattia Zanchin";
 
-    private static readonly Regex ContactHref = new(
-        @"^(mailto:|tel:)|linkedin\.com/in/|/contatt|/contact|wa\.me/|calendly\.com/", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    [GeneratedRegex(@"^(mailto:|tel:)|linkedin\.com/in/|/contatt|/contact|wa\.me/|calendly\.com/", RegexOptions.IgnoreCase)]
+    private static partial Regex ContactHref { get; }
 
     [Category("Smoke")]
     [AllureSeverity(Blocker)]
@@ -269,7 +291,7 @@ public class MarketingContactBrandTests : MarketingBase
             foreach (var mail in contacts.Where(h => h.StartsWith("mailto:", StringComparison.OrdinalIgnoreCase)))
             {
                 var address = Uri.UnescapeDataString(mail[7..].Split('?')[0]);
-                if (!Regex.IsMatch(address, @"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", RegexOptions.IgnoreCase))
+                if (!EmailAddress.IsMatch(address))
                     problems.Add($"{p.NameIt}: email non valida «{address}»");
             }
         }
@@ -393,14 +415,14 @@ public class MarketingPreviewSpeedTests : MarketingBase
     {
         await using var context = await Browser.NewContextAsync(Playwright.Devices["Pixel 7"]);
         // Anche qui gli invii a Google Analytics vengono bloccati: niente visite finte nelle statistiche.
-        await context.RouteAsync(new Regex(@"^https?://([^/]+\.)?(google-analytics\.com|analytics\.google\.com)/"), r => r.AbortAsync());
+        await context.RouteAsync(AnalyticsHost, r => r.AbortAsync());
         var page = await context.NewPageAsync();
 
         var slow = new List<string>();
         foreach (var path in LandingPages)
         {
             await page.GotoAsync(BaseUrl + path);
-            if (Regex.IsMatch(page.Url, @"/\.well-known/(sg)?captcha/"))
+            if (CaptchaUrl.IsMatch(page.Url))
             {
                 try { await page.WaitForURLAsync(u => !u.Contains("/.well-known/"), new() { Timeout = 15_000 }); }
                 catch (TimeoutException) { BlockedByAntiBot("la protezione anti-bot dell'hosting ha mostrato un CAPTCHA."); }

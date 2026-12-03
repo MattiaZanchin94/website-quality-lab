@@ -9,8 +9,11 @@ namespace QualityLab.Tests;
 [Category("Smoke")]
 [AllureFeature("Disponibilità")]
 [AllureLabel(FeatureEn, "Availability")]
-public class WebsiteAvailabilityTests : QualityLabTest
+public partial class WebsiteAvailabilityTests : QualityLabTest
 {
+    [GeneratedRegex("Mattia Zanchin")]
+    protected static partial Regex BrandTitle { get; }
+
     [Test]
     [AllureName("Il sito è raggiungibile e si carica correttamente")]
     [AllureLabel(NameEn, "The site is reachable and loads correctly")]
@@ -26,7 +29,7 @@ public class WebsiteAvailabilityTests : QualityLabTest
         Assert.That(response!.Ok, Is.True, $"La home page ha risposto con HTTP {response.Status}");
 
         // Deve comparire il sito vero, non la pagina di verifica...
-        await Expect(Page).ToHaveTitleAsync(new Regex("Mattia Zanchin"), new() { Timeout = 15_000 });
+        await Expect(Page).ToHaveTitleAsync(BrandTitle, new() { Timeout = 15_000 });
         await Expect(Page.Locator("header")).ToBeVisibleAsync();
 
         // ...e la home deve mostrare davvero il suo contenuto: il titolo principale e il testo.

@@ -14,8 +14,11 @@ namespace QualityLab.Tests;
 [Category("Seo")]
 [AllureFeature("SEO")]
 [AllureLabel(FeatureEn, "SEO")]
-public class SeoTests : QualityLabTest
+public partial class SeoTests : QualityLabTest
 {
+    [GeneratedRegex(@"\S")]
+    protected static partial Regex NonEmptyTitle { get; }
+
     // Pagine pubbliche di contenuto su cui verifichiamo la SEO, con la lingua attesa dell'attributo <html lang>.
     // È l'unico punto da aggiornare quando cambiano le pagine da controllare.
     private static readonly (string Path, string Lang, string NameIt, string NameEn)[] Pages =
@@ -56,7 +59,7 @@ public class SeoTests : QualityLabTest
         await OpenAsync(BaseUrl + path);
         try
         {
-            await Expect(Page).ToHaveTitleAsync(new Regex(@"\S"), new() { Timeout = 15_000 });
+            await Expect(Page).ToHaveTitleAsync(NonEmptyTitle, new() { Timeout = 15_000 });
         }
         catch (Exception ex) when (ex is PlaywrightException or TimeoutException)
         {
@@ -103,9 +106,12 @@ public class SeoTests : QualityLabTest
         // 4) Canonical: presente e uguale all'indirizzo della pagina stessa. Non basta che sia sul dominio:
         //    un canonical che da ogni pagina punta alla Home toglierebbe da Google tutte le altre pagine.
         var canonical = await AttrOrNullAsync("link[rel=\"canonical\"]", "href");
-        Assert.That(canonical, Is.Not.Null.And.Not.Empty, "Manca il link rel=canonical.");
-        Assert.That(Norm(canonical), Is.EqualTo(Norm(BaseUrl + path)),
-            $"Il canonical «{canonical}» non è l'indirizzo della pagina ({BaseUrl + path}).");
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(canonical, Is.Not.Null.And.Not.Empty, "Manca il link rel=canonical.");
+            Assert.That(Norm(canonical), Is.EqualTo(Norm(BaseUrl + path)),
+                $"Il canonical «{canonical}» non è l'indirizzo della pagina ({BaseUrl + path}).");
+        }
 
         // 5) Un solo H1 visibile: i motori si aspettano un unico titolo principale per pagina.
         var visibleH1 = await Page.GetByRole(AriaRole.Heading, new() { Level = 1 })
@@ -140,10 +146,13 @@ public class SeoTests : QualityLabTest
         var ogUrl = await AttrOrNullAsync("meta[property=\"og:url\"]");
         var ogImage = await AttrOrNullAsync("meta[property=\"og:image\"]");
 
-        Assert.That(ogTitle, Is.Not.Null.And.Not.Empty, "Manca og:title (titolo dell'anteprima social).");
-        Assert.That(ogDescription, Is.Not.Null.And.Not.Empty, "Manca og:description (testo dell'anteprima social).");
-        Assert.That(Norm(ogUrl), Is.EqualTo(Norm(BaseUrl + path)),
-            $"og:url «{ogUrl}» non è l'indirizzo della pagina ({BaseUrl + path}): le condivisioni finirebbero su un'altra pagina.");
-        Assert.That(ogImage, Is.Not.Null.And.Not.Empty, "Manca og:image (immagine dell'anteprima social).");
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ogTitle, Is.Not.Null.And.Not.Empty, "Manca og:title (titolo dell'anteprima social).");
+            Assert.That(ogDescription, Is.Not.Null.And.Not.Empty, "Manca og:description (testo dell'anteprima social).");
+            Assert.That(Norm(ogUrl), Is.EqualTo(Norm(BaseUrl + path)),
+                $"og:url «{ogUrl}» non è l'indirizzo della pagina ({BaseUrl + path}): le condivisioni finirebbero su un'altra pagina.");
+            Assert.That(ogImage, Is.Not.Null.And.Not.Empty, "Manca og:image (immagine dell'anteprima social).");
+        }
     }
 }

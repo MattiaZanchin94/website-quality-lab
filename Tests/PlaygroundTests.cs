@@ -10,8 +10,23 @@ namespace QualityLab.Tests;
 [Category("Regression")]
 [AllureFeature("Playground")]
 [AllureLabel(FeatureEn, "Playground")]
-public class PlaygroundTests : QualityLabTest
+public partial class PlaygroundTests : QualityLabTest
 {
+    [GeneratedRegex("Sito operativo|Problemi rilevati")]
+    protected static partial Regex StatusIt { get; }
+    [GeneratedRegex(@"\d+/\d+")]
+    protected static partial Regex Score { get; }
+    [GeneratedRegex("Site operational|Issues detected")]
+    protected static partial Regex StatusEn { get; }
+    [GeneratedRegex("^The ")]
+    protected static partial Regex EnglishName { get; }
+    [GeneratedRegex("Avvia i controlli su Firefox|Pulizia del parquet|Partita in corso")]
+    protected static partial Regex RunOnFirefoxOrBusy { get; }
+    [GeneratedRegex("^Blocker")]
+    protected static partial Regex BlockerButton { get; }
+    [GeneratedRegex("Avvia i controlli (ora|su )|Pulizia del parquet|Partita in corso")]
+    protected static partial Regex RunOrBusy { get; }
+
     private const string PlaygroundUrl = BaseUrl + "/playground/";
 
     [Test]
@@ -26,11 +41,11 @@ public class PlaygroundTests : QualityLabTest
         // I risultati arrivano via JavaScript da summary.json: Expect aspetta che compaiano.
         // Niente ^...$ nella regex: nell'HTML il testo è circondato da spazi e a capo.
         await Expect(Page.Locator(".qlp-pill"))
-            .ToHaveTextAsync(new Regex("Sito operativo|Problemi rilevati"), new() { Timeout = 15_000 });
+            .ToHaveTextAsync(StatusIt, new() { Timeout = 15_000 });
 
         // Es. "8/9" accanto a "controlli superati".
         await Expect(Page.Locator(".qlp-stat").Filter(new() { HasText = "controlli superati" }))
-            .ToContainTextAsync(new Regex(@"\d+/\d+"));
+            .ToContainTextAsync(Score);
 
         await Expect(Page.Locator(".qlp-tests li")).Not.ToHaveCountAsync(0);
     }
@@ -45,13 +60,13 @@ public class PlaygroundTests : QualityLabTest
         await OpenAsync(BaseUrl + "/en/playground/");
 
         await Expect(Page.Locator(".qlp-pill"))
-            .ToHaveTextAsync(new Regex("Site operational|Issues detected"), new() { Timeout = 15_000 });
+            .ToHaveTextAsync(StatusEn, new() { Timeout = 15_000 });
 
         await Expect(Page.Locator(".qlp-stat").Filter(new() { HasText = "checks passed" }))
-            .ToContainTextAsync(new Regex(@"\d+/\d+"));
+            .ToContainTextAsync(Score);
 
         // Anche i nomi dei controlli devono essere in inglese, non solo le etichette.
-        await Expect(Page.Locator(".qlp-name").First).ToHaveTextAsync(new Regex("^The "));
+        await Expect(Page.Locator(".qlp-name").First).ToHaveTextAsync(EnglishName);
     }
 
     [Test]
@@ -76,7 +91,7 @@ public class PlaygroundTests : QualityLabTest
         await Expect(Page.GetByRole(AriaRole.Button, new()
             {
                 // Stati possibili: libero, pausa tra due partite ("pulizia del parquet"), partita in corso.
-                NameRegex = new Regex("Avvia i controlli su Firefox|Pulizia del parquet|Partita in corso"),
+                NameRegex = RunOnFirefoxOrBusy,
             }))
             .ToBeVisibleAsync();
     }
@@ -91,7 +106,7 @@ public class PlaygroundTests : QualityLabTest
         await OpenAsync(PlaygroundUrl);
 
         // Il nome del pulsante contiene anche il conteggio, es. "Blocker 9": cerchiamo quello che inizia con "Blocker".
-        var blockerFilter = Page.Locator(".qlp-filter").GetByRole(AriaRole.Button, new() { NameRegex = new Regex("^Blocker") });
+        var blockerFilter = Page.Locator(".qlp-filter").GetByRole(AriaRole.Button, new() { NameRegex = BlockerButton });
         await blockerFilter.ClickAsync(new() { Timeout = 15_000 });
 
         await Expect(blockerFilter).ToHaveAttributeAsync("aria-pressed", "true");
@@ -114,7 +129,7 @@ public class PlaygroundTests : QualityLabTest
         // la pagina apre il proprio dispositivo, es. "Avvia i controlli su iPhone".
         await Expect(Page.GetByRole(AriaRole.Button, new()
             {
-                NameRegex = new Regex("Avvia i controlli (ora|su )|Pulizia del parquet|Partita in corso"),
+                NameRegex = RunOrBusy,
             }))
             .ToBeVisibleAsync(new() { Timeout = 15_000 });
     }

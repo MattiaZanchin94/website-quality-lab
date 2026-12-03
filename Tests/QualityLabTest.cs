@@ -17,7 +17,7 @@ namespace QualityLab.Tests;
 /// </summary>
 [AllureNUnit]
 [AllureEpic("mattiazanchin.com")]
-public abstract class QualityLabTest : PageTest
+public abstract partial class QualityLabTest : PageTest
 {
     protected const string BaseUrl = "https://mattiazanchin.com";
 
@@ -129,12 +129,12 @@ public abstract class QualityLabTest : PageTest
     // che verifica che senza consenso non imposti cookie.
 
     // Solo gli indirizzi che ricevono i dati delle visite, non quello che fornisce lo script.
-    private static readonly Regex AnalyticsHits =
-        new(@"^https?://([^/]+\.)?(google-analytics\.com|analytics\.google\.com)/", RegexOptions.Compiled);
+    [GeneratedRegex(@"^https?://([^/]+\.)?(google-analytics\.com|analytics\.google\.com)/")]
+    private static partial Regex AnalyticsHits { get; }
 
     // Testo del pulsante "rifiuta" nei banner più comuni, in italiano e in inglese.
-    private static readonly Regex RejectCookies =
-        new(@"^\s*(rifiuta|nega|solo (i cookie )?necessari|deny|reject|decline|only necessary)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    [GeneratedRegex(@"^\s*(rifiuta|nega|solo (i cookie )?necessari|deny|reject|decline|only necessary)", RegexOptions.IgnoreCase)]
+    private static partial Regex RejectCookies { get; }
 
     private ILocator? _rejectButton;
 
@@ -245,7 +245,7 @@ public abstract class QualityLabTest : PageTest
     }
 
     /// <summary>True se il server ha risposto con la sfida anti-bot (202 Accepted + header SG-Captcha).</summary>
-    public static bool IsAntiBotChallenge(int status, IReadOnlyDictionary<string, string> headers) =>
+    protected static bool IsAntiBotChallenge(int status, IReadOnlyDictionary<string, string> headers) =>
         status == 202 && headers.Keys.Any(k => k.Equals("sg-captcha", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Per le richieste HTTP dirette: se la risposta è la sfida anti-bot, il controllo diventa Broken.</summary>
@@ -255,8 +255,10 @@ public abstract class QualityLabTest : PageTest
             BlockedByAntiBot($"l'anti-bot dell'hosting ha risposto 202 con SG-Captcha al posto di {url}.");
     }
 
-    private static readonly Regex AutomaticCheck = new(@"/\.well-known/sgcaptcha/", RegexOptions.Compiled);
-    private static readonly Regex Captcha = new(@"/\.well-known/captcha/", RegexOptions.Compiled);
+    [GeneratedRegex(@"/\.well-known/sgcaptcha/")]
+    private static partial Regex AutomaticCheck { get; }
+    [GeneratedRegex(@"/\.well-known/captcha/")]
+    private static partial Regex Captcha { get; }
 
     /// <summary>
     /// Apre una pagina e ignora il test se l'hosting mostra un CAPTCHA.
@@ -286,9 +288,8 @@ public abstract class QualityLabTest : PageTest
     // Errori di trasporto che i browser danno quando la connessione si interrompe a metà
     // (es. "HTTP/2 Error: NO_ERROR" di WebKit quando il server chiude il canale HTTP/2).
     // Non comprendono gli errori che indicano un sito giù, come DNS o connessione rifiutata.
-    private static readonly Regex DroppedConnection = new(
-        @"HTTP/2 Error|ERR_CONNECTION_RESET|ERR_CONNECTION_CLOSED|ERR_HTTP2_PROTOCOL_ERROR|ERR_EMPTY_RESPONSE|NS_ERROR_NET_RESET|NS_ERROR_NET_INTERRUPT|network connection was lost",
-        RegexOptions.Compiled);
+    [GeneratedRegex(@"HTTP/2 Error|ERR_CONNECTION_RESET|ERR_CONNECTION_CLOSED|ERR_HTTP2_PROTOCOL_ERROR|ERR_EMPTY_RESPONSE|NS_ERROR_NET_RESET|NS_ERROR_NET_INTERRUPT|network connection was lost")]
+    private static partial Regex DroppedConnection { get; }
 
     /// <summary>
     /// Da chiamare dopo ogni azione che cambia pagina (es. un clic su un link).
@@ -319,11 +320,10 @@ public abstract class QualityLabTest : PageTest
     // L'anti-bot dell'hosting, dagli IP dei data center, a volte chiude la connessione
     // (ECONNRESET / "socket hang up") o risponde con una pagina di sfida al posto della risorsa.
     // Non è un problema del sito: ritentiamo e, se insiste, il controllo diventa Broken («non verificabile»).
-    private static readonly Regex DroppedByHost = new(
-        @"socket hang up|ECONNRESET|ECONNREFUSED|socket disconnected|network socket disconnected|read ECONN|EPIPE",
-        RegexOptions.IgnoreCase | RegexOptions.Compiled);
-    private static readonly Regex BotWall = new(
-        @"\.well-known/(sg)?captcha|Robot Challenge", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    [GeneratedRegex(@"socket hang up|ECONNRESET|ECONNREFUSED|socket disconnected|network socket disconnected|read ECONN|EPIPE", RegexOptions.IgnoreCase)]
+    private static partial Regex DroppedByHost { get; }
+    [GeneratedRegex(@"\.well-known/(sg)?captcha|Robot Challenge", RegexOptions.IgnoreCase)]
+    private static partial Regex BotWall { get; }
 
     /// <summary>
     /// Client HTTP che si presenta come il browser del test: stessi cookie e stessa «carta d'identità».

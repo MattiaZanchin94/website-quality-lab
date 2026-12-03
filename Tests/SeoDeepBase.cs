@@ -7,8 +7,11 @@ namespace QualityLab.Tests;
 /// Base dei controlli che girano sulle pagine chiave (Marketing nella Playground; SEO e altri approfonditi nel repo privato). Aggiunge a QualityLabTest gli helper
 /// comuni: apertura robusta della pagina, lettura di meta/attributi e l'elenco delle pagine controllate.
 /// </summary>
-public abstract class SeoDeepBase : QualityLabTest
+public abstract partial class SeoDeepBase : QualityLabTest
 {
+    [GeneratedRegex(@"\S")]
+    protected static partial Regex NonEmptyTitle { get; }
+
     // Pagine pubbliche di contenuto su cui girano i controlli SEO approfonditi.
     protected static readonly (string Path, string Lang, string NameIt, string NameEn)[] Pages =
     [
@@ -35,7 +38,7 @@ public abstract class SeoDeepBase : QualityLabTest
         await OpenAsync(BaseUrl + path);
         try
         {
-            await Expect(Page).ToHaveTitleAsync(new Regex(@"\S"), new() { Timeout = 15_000 });
+            await Expect(Page).ToHaveTitleAsync(NonEmptyTitle, new() { Timeout = 15_000 });
         }
         catch (Exception ex) when (ex is PlaywrightException or TimeoutException)
         {

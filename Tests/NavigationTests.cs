@@ -11,8 +11,11 @@ namespace QualityLab.Tests;
 [AllureFeature("Navigazione")]
 [AllureLabel(FeatureEn, "Navigation")]
 [AllureSeverity(Blocker)]
-public class NavigationTests : QualityLabTest
+public partial class NavigationTests : QualityLabTest
 {
+    [GeneratedRegex(@"\S")]
+    protected static partial Regex NonEmptyTitle { get; }
+
     // Le voci del menu principale, nell'ordine in cui compaiono sul sito, con:
     //   - il titolo principale (H1) che la pagina deve mostrare (la Home ha un titolo diverso dalla voce);
     //   - il nome della voce nella versione inglese (/en/).
@@ -59,7 +62,7 @@ public class NavigationTests : QualityLabTest
         // 1) Siamo sulla pagina giusta: indirizzo esatto e una scheda del browser con un titolo.
         //    Il testo del titolo lo decide la SEO (All in One SEO) e può cambiare: qui basta che ci sia.
         await Expect(Page).ToHaveURLAsync(BaseUrl + expectedPath);
-        await Expect(Page).ToHaveTitleAsync(new Regex(@"\S"));
+        await Expect(Page).ToHaveTitleAsync(NonEmptyTitle);
 
         // 2) La pagina mostra davvero titolo e testo, come li vede il visitatore.
         await ExpectPageShowsContentAsync(MainMenu[index].Heading);
