@@ -96,6 +96,10 @@ const runUrl = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSI
 const runStartedAt = env.RUN_STARTED_AT ? Date.parse(env.RUN_STARTED_AT) : NaN;
 const totalMs = Number.isFinite(runStartedAt) ? Math.max(0, Date.now() - runStartedAt) : null;
 
+const browserInfo = (rs) => {
+  const r = rs.find((x) => label(x, "browser_version"));
+  return r ? { version: label(r, "browser_version"), engine: label(r, "browser_engine"), device: label(r, "device") } : {};
+};
 const runInfo = (rs) => ({
   startedAt: new Date(Math.min(...rs.map((r) => r.start))).toISOString(),
   // Dentro un browser i test sono sequenziali: la durata è la somma dei singoli test.
@@ -104,6 +108,8 @@ const runInfo = (rs) => ({
   trigger: env.RUN_TRIGGER ?? "local",
   commit: env.GITHUB_SHA?.slice(0, 7) ?? null,
   runUrl,
+  // Versione esatta del browser, motore e dispositivo emulato (label impostate in QualityLabTest).
+  ...browserInfo(rs),
 });
 const ranNow = [...new Set(results.map(browserOf))];
 
