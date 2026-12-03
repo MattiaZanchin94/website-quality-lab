@@ -6,6 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+
+    <!--
+      Analisi del codice di .NET: controlla errori comuni, prestazioni e stile a ogni build.
+      Livello «raccomandato»; per ora i problemi sono solo avvisi e non bloccano la build.
+    -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,6 +34,7 @@
 
   <ItemGroup>
     <Using Include="NUnit.Framework" />
+    <Using Include="System.Globalization" />
   </ItemGroup>
 
   <!--

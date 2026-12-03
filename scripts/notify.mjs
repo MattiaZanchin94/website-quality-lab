@@ -48,7 +48,7 @@ function smokeFailures(summary) {
     .filter((t) => t.browsers.length > 0);
 }
 
-const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 async function send(text) {
   const res = await fetch(`${API}/bot${token}/sendMessage`, {
