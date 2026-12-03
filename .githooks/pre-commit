@@ -1,0 +1,30 @@
+#!/bin/sh
+# Controllo prima del commit: la stessa «revisione automatica» del workflow «Qualità del codice»,
+# ma sul tuo computer e prima che il commit venga creato. Si attiva una volta per ogni copia del repo con:
+#   git config core.hooksPath .githooks
+# Controlla solo le parti toccate dal commit. Per saltarlo in un caso eccezionale: git commit --no-verify
+set -e
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+if printf '%s\n' "$staged" | grep -qE '\.(cs|csproj)$|^\.editorconfig$'; then
+  echo "pre-commit: compilo il C# con gli avvisi come errori…"
+  if ! out=$(dotnet build --configuration Release -warnaserror -nologo -v q 2>&1); then
+    printf '%s\n' "$out" | grep -E ' (error|warning) ' | sed -E 's# \[.*##' | sort -u
+    echo "pre-commit: commit fermato. Sistema gli avvisi qui sopra (o chiedi a Claude) e riprova."
+    exit 1
+  fi
+fi
+
+if [ -d dashboard/app ] && printf '%s\n' "$staged" | grep -qE '^dashboard/app/.*\.(ts|tsx|js)$'; then
+  if [ -x dashboard/app/node_modules/.bin/eslint ]; then
+    echo "pre-commit: ESLint sulla dashboard…"
+    (cd dashboard/app && node_modules/.bin/eslint .) || { echo "pre-commit: commit fermato da ESLint."; exit 1; }
+  else
+    echo "pre-commit: ESLint non installato (lancia «npm ci» in dashboard/app): lo controllerà GitHub nella PR."
+  fi
+fi
+
+if [ -d scripts ] && printf '%s\n' "$staged" | grep -qE '^scripts/.*\.mjs$'; then
+  for f in scripts/*.mjs; do node --check "$f" || { echo "pre-commit: errore di sintassi in $f."; exit 1; }; done
+fi
+echo "pre-commit: tutto a posto."
