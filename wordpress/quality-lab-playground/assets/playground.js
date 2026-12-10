@@ -30,7 +30,10 @@
         local: "esecuzione locale",
       },
       checksPassed: "controlli superati",
+      // Controlli bloccati dall'anti-bot: non contano né come superati né come falliti.
+      notVerifiedCount: (n) => `+ ${n} non verificabil${n === 1 ? "e" : "i"}`,
       successRate: "tasso di successo",
+      ofVerified: "sui controlli verificati",
       duration: "tempo di verifica",
       durationAll: "tempo di verifica (browser in parallelo)",
       durationAllMobile: "tempo di verifica (dispositivi in parallelo)",
@@ -226,7 +229,9 @@
         local: "a local run",
       },
       checksPassed: "checks passed",
+      notVerifiedCount: (n) => `+ ${n} not verifiable`,
       successRate: "success rate",
+      ofVerified: "of the checks that could be verified",
       duration: "check duration",
       durationAll: "check time (browsers in parallel)",
       durationAllMobile: "check time (devices in parallel)",
@@ -1420,6 +1425,15 @@
     // Riquadro dello stato, accanto al racconto: esito, anello con la percentuale e numeri principali.
     const rate = d.status === "unverified" ? 0 : d.successRate;
     const ring = 2 * Math.PI * 50;
+    // Prove verificate (superate + fallite) e non verificabili: il conteggio dice «superati su verificati»,
+    // i non verificabili stanno a parte, così «32/32» e «100%» raccontano la stessa cosa.
+    const verified = d.total - (d.skipped || 0);
+    const failedCount = verified - d.passed;
+    const arc = (n) => (d.total ? (n / d.total) * ring : 0);
+    const segment = (cls, len, offset) =>
+      len > 0
+        ? `<circle cx="60" cy="60" r="50" class="${cls}" stroke-dasharray="${len.toFixed(1)} ${ring.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 60 60)"/>`
+        : "";
     const statusPanel = d.tests.length
       ? `<section class="qlp-status" aria-label="${esc(T.statusLabel)}">
           <h3 class="qlp-results-title">${esc(T.resultsTitle)}</h3>
@@ -1432,12 +1446,18 @@
           <div class="qlp-status-main">
             <svg class="qlp-ring ${pillClass}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
               <circle cx="60" cy="60" r="50" class="qlp-ring-track"/>
-              <circle cx="60" cy="60" r="50" class="qlp-ring-fill" stroke-dasharray="${((rate / 100) * ring).toFixed(1)} ${ring.toFixed(1)}" transform="rotate(-90 60 60)"/>
+              ${segment("qlp-ring-fill qlp-ring-passed", arc(d.passed), 0)}
+              ${segment("qlp-ring-fill qlp-ring-failed", arc(failedCount), arc(d.passed))}
+              ${segment("qlp-ring-fill qlp-ring-skipped", arc(d.skipped || 0), arc(d.passed) + arc(failedCount))}
               <text x="60" y="67" text-anchor="middle">${d.status === "unverified" ? "—" : Math.round(rate) + "%"}</text>
             </svg>
             <div class="qlp-stats">
-              <div class="qlp-stat"><span class="qlp-num">${d.passed}/${d.total}</span><span class="qlp-label">${esc(T.checksPassed)}</span></div>
-              <div class="qlp-stat"><span class="qlp-num">${d.status === "unverified" ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span></div>
+              <div class="qlp-stat"><span class="qlp-num">${d.passed}/${verified}</span><span class="qlp-label">${esc(T.checksPassed)}</span>${
+                d.skipped ? `<span class="qlp-sub qlp-sub-skipped">${esc(T.notVerifiedCount(d.skipped))}</span>` : ""
+              }</div>
+              <div class="qlp-stat"><span class="qlp-num">${d.status === "unverified" ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span>${
+                d.skipped && d.status !== "unverified" ? `<span class="qlp-sub">${esc(T.ofVerified)}</span>` : ""
+              }</div>
               ${renderDurationStat(d)}
             </div>
           </div>

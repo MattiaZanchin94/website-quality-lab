@@ -377,7 +377,11 @@
 .qlp-status-main { display: flex; align-items: center; gap: 16px; margin: 16px 0 0; }
 .qlp-ring { width: 96px; height: 96px; flex: none; }
 .qlp-ring-track { fill: none; stroke: var(--qlp-border); stroke-width: 12; }
-.qlp-ring-fill { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.qlp-ring-fill { fill: none; stroke-width: 12; }
+.qlp-ring-passed { stroke: var(--qlp-ok); }
+.qlp-ring-failed { stroke: var(--qlp-ko); }
+.qlp-ring-skipped { stroke: #a3a8b8; }
+.qlp-sub-skipped { color: #5a6072; font-weight: 600; }
 .qlp-ring.qlp-ok, .qlp-ring.qlp-ko, .qlp-ring.qlp-unk { background: none; }
 .qlp-ring text { fill: #14161f; font-size: 26px; font-weight: 700; font-family: inherit; }
 .qlp-status .qlp-stats { flex: 1; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0; }
