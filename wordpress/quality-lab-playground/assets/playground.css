@@ -1,12 +1,17 @@
 /* Quality Lab Playground – stili isolati con prefisso .qlp per non toccare il tema. */
 .qlp {
-  --qlp-ok: #1a7f37;
-  --qlp-ok-bg: #e6f4ea;
-  --qlp-ko: #c62828;
+  /* Colori del sito: il viola del menu, testo scuro, tre esiti distinguibili anche per forma (✓ ✗ –). */
+  --qlp-ok: #157a3f;
+  --qlp-ok-bg: #e4f4ea;
+  --qlp-ko: #b42318;
   --qlp-ko-bg: #fdecea;
-  --qlp-border: #e3e5e8;
-  --qlp-muted: #5f6670;
-  --qlp-accent: #1d4ed8;
+  --qlp-border: #e4e6ee;
+  --qlp-muted: #5a6072;
+  --qlp-accent: #4c34fb;
+  --qlp-accent-strong: #3a24d9;
+  --qlp-accent-soft: #f1efff;
+  --qlp-accent-line: #d9d3fe;
+  --qlp-surface: #f7f8fc;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -21,34 +26,38 @@
 .qlp-updated { box-shadow: 0 0 0 3px var(--qlp-ok-bg); }
 
 /* Primo livello: cosa si verifica (Funzionalità / Sicurezza), come schede con una linea sotto. */
-.qlp-areas { display: flex; gap: 8px; margin: 0 0 16px; border-bottom: 2px solid #e5e9f0; }
-.qlp-area {
-  flex: 1; border: 0; background: none; cursor: pointer; padding: 10px 8px; margin-bottom: -2px;
-  border-bottom: 3px solid transparent; color: var(--qlp-muted); font-size: 15px; font-weight: 700; line-height: 1.25;
-  min-width: 0;
+.qlp-areas-title { margin: 0 0 12px; font-size: 20px; font-weight: 700; }
+.qlp-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.qlp .qlp-area {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
+  min-width: 0; min-height: 112px; padding: 16px; cursor: pointer;
+  border: 1px solid var(--qlp-border); border-radius: 14px; background: #fff; color: #14161f;
+  font-size: 15px; line-height: 1.3; text-transform: none; letter-spacing: normal;
 }
-.qlp-area[aria-pressed="true"] { color: var(--qlp-accent); border-bottom-color: var(--qlp-accent); }
+.qlp-area-name { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; }
+.qlp-area-name .qlp-svg { color: var(--qlp-accent); }
+.qlp-area-desc { font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--qlp-muted); }
+.qlp .qlp-area[aria-pressed="true"] { border: 2px solid var(--qlp-accent); padding: 15px; background: var(--qlp-accent-soft); }
 .qlp-area:focus-visible { outline: 2px solid var(--qlp-accent); outline-offset: 2px; }
 /* Smartphone: quattro schede non stanno su una riga con il font del tema (largo e in grassetto).
    Diventano una griglia 2×2 di riquadri: ogni nome resta intero e leggibile, niente sovrapposizioni. */
+/* Smartphone: griglia 2×2 di riquadri compatti, senza la descrizione (resta nel nome accessibile). */
 @media (max-width: 600px) {
-  .qlp-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; border-bottom: 0; }
-  .qlp-area {
-    margin: 0; padding: 10px 6px; border: 2px solid #e5e9f0; border-radius: 10px;
-    font-size: 14px; overflow-wrap: anywhere; min-height: 44px;
-  }
-  .qlp-area[aria-pressed="true"] { border-color: var(--qlp-accent); background: #eef3ff; }
-  .qlp .qlp-area:hover { border-color: #c7d4f5; border-bottom-color: #c7d4f5; }
-  .qlp .qlp-area[aria-pressed="true"]:hover { border-color: var(--qlp-accent); }
+  .qlp-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qlp .qlp-area { min-height: 52px; padding: 12px; justify-content: center; }
+  .qlp .qlp-area[aria-pressed="true"] { padding: 11px; }
+  .qlp-area-name { font-size: 15px; overflow-wrap: anywhere; }
+  .qlp-area-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Secondo livello (solo in Funzionalità): computer oppure smartphone e tablet. */
 .qlp-sections {
   display: flex; gap: 4px; padding: 4px; margin: 0 0 20px;
-  background: #f1f4f9; border-radius: 10px;
+  background: #f1f2f7; border-radius: 10px;
 }
 .qlp-section {
-  flex: 1; border: 0; border-radius: 7px; padding: 8px 10px; cursor: pointer;
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
+  border: 0; border-radius: 7px; padding: 8px 10px; cursor: pointer;
   background: none; color: var(--qlp-muted); font-size: 14px; font-weight: 600; line-height: 1.25;
   min-width: 0; /* su schermi molto stretti il testo va a capo (tra le parole) invece di uscire */
 }
@@ -66,7 +75,7 @@
   background: none; color: var(--qlp-muted); font-size: 14px; font-weight: 600;
 }
 .qlp-tab:hover { background: #f1f2f4; color: inherit; }
-.qlp-tab[aria-selected="true"] { background: #e8eefc; color: var(--qlp-accent); }
+.qlp-tab[aria-selected="true"] { background: var(--qlp-accent-soft); color: var(--qlp-accent); }
 .qlp-tab-dot { width: 7px; height: 7px; border-radius: 50%; }
 .qlp-tab-dot.qlp-ok { background: var(--qlp-ok); }
 .qlp-tab-dot.qlp-ko { background: var(--qlp-ko); }
@@ -94,13 +103,26 @@
 .qlp-label { color: var(--qlp-muted); font-size: 13px; }
 .qlp-sub { display: block; margin-top: 2px; color: var(--qlp-muted); font-size: 12px; }
 
-.qlp-group h4 { margin: 16px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--qlp-muted); }
-.qlp-group ul { list-style: none; margin: 0; padding: 0; }
+/* Ogni gruppo è un riquadro che si apre e si chiude (<details>): il titolo, l'esito del gruppo e la freccia. */
+.qlp-group { border: 1px solid var(--qlp-border); border-radius: 14px; margin: 0 0 10px; overflow: hidden; background: #fff; }
+.qlp-group summary {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; cursor: pointer;
+  background: var(--qlp-surface); list-style: none;
+}
+.qlp-group summary::-webkit-details-marker { display: none; }
+.qlp-group summary:focus-visible { outline: 2px solid var(--qlp-accent); outline-offset: -2px; }
+.qlp-group[open] summary { border-bottom: 1px solid var(--qlp-border); }
+.qlp-group h4 { flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: normal; color: #14161f; }
+.qlp-group-pill { flex: none; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.qlp-group summary .qlp-svg { flex: none; color: var(--qlp-muted); transform: rotate(-90deg); transition: transform 0.2s; }
+.qlp-group[open] summary .qlp-svg { transform: none; }
+.qlp-group ul { list-style: none; margin: 0; padding: 0 16px; }
 /* Ogni controllo è una griglia: icona | nome | browser | durata (la durata sempre a destra). */
 .qlp-group li {
   display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; row-gap: 4px;
-  padding: 6px 0; border-bottom: 1px dashed var(--qlp-border);
+  padding: 10px 0; border-bottom: 1px solid #eef0f5;
 }
+.qlp-group li:last-child { border-bottom: 0; }
 .qlp-name { grid-column: 2; font-size: 15px; overflow-wrap: anywhere; }
 .qlp-browsers { grid-column: 3; }
 .qlp-dur { grid-column: 4; grid-row: 1; text-align: right; white-space: nowrap; }
@@ -127,7 +149,7 @@
 .qlp-bar { display: block; height: 100%; border-radius: 999px; }
 /* Le barre mostrano solo il tempo: colore neutro, più scuro per il browser più lento.
    L'esito dei controlli è nell'etichetta accanto (es. "✓ 12/12"). */
-.qlp-bar { background: #93b4f5; }
+.qlp-bar { background: #b3a8fd; }
 .qlp-bar.qlp-bar-slowest { background: var(--qlp-accent); }
 .qlp-res { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .qlp-res.qlp-ok { color: var(--qlp-ok); background: var(--qlp-ok-bg); }
@@ -170,15 +192,17 @@
 /* Legenda: due gruppi con titolo (tipologia di test, priorità), affiancati su desktop. */
 .qlp-legend {
   margin: 0 0 4px; color: var(--qlp-muted); font-size: 13px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 24px;
+  padding: 16px; border: 1px solid var(--qlp-border); border-radius: 14px;
 }
+.qlp-legend .qlp-state { display: inline-flex; justify-content: center; min-width: 84px; }
 .qlp-legend h5 {
   margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--qlp-muted);
 }
 .qlp-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .qlp-legend li { display: flex; align-items: baseline; gap: 8px; }
 .qlp-legend li > span:first-child { flex-shrink: 0; min-width: 84px; text-align: center; }
-@media (max-width: 600px) { .qlp-legend { grid-template-columns: 1fr; } }
+
 
 /* Titolo della sezione dei risultati, sotto pulsante e avanzamento. */
 .qlp-results-title { margin: 4px 0 12px; font-size: 18px; }
@@ -198,7 +222,7 @@
   border: 1px solid var(--qlp-border); background: #fff; border-radius: 999px;
   padding: 3px 12px; cursor: pointer; font-size: 13px; font-weight: 600; color: inherit;
 }
-.qlp-filter-btn[aria-pressed="true"] { background: #e8eefc; border-color: var(--qlp-accent); color: var(--qlp-accent); }
+.qlp-filter-btn[aria-pressed="true"] { background: var(--qlp-accent-soft); border-color: var(--qlp-accent); color: var(--qlp-accent); }
 .qlp-count { color: var(--qlp-muted); font-weight: 400; margin-left: 2px; }
 .qlp-sep { margin: 0 6px; }
 .qlp-browsers { display: inline-flex; gap: 4px; flex-shrink: 0; }
@@ -218,10 +242,13 @@
 
 .qlp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 20px; }
 .qlp-run {
-  border: 0; border-radius: 8px; padding: 10px 20px; cursor: pointer;
-  background: var(--qlp-accent); color: #fff; font-size: 15px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  border: 0; border-radius: 12px; padding: 0 22px; cursor: pointer;
+  background: var(--qlp-accent); color: #fff; font-size: 16px; font-weight: 600;
 }
-.qlp-run:disabled { background: #9aa3ad; cursor: default; }
+.qlp .qlp-run:hover:not(:disabled) { background: var(--qlp-accent-strong); color: #fff; }
+.qlp-run:disabled { background: #8a8fa3; cursor: default; }
+.qlp-run:focus-visible { outline: 2px solid var(--qlp-accent); outline-offset: 3px; }
 .qlp-link { font-size: 15px; }
 
 .qlp-progress { margin: -8px 0 20px; padding-left: 20px; color: var(--qlp-muted); font-size: 14px; }
@@ -240,7 +267,7 @@
 .qlp-live-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; margin-bottom: 6px; }
 .qlp-live-phase { font-weight: 600; }
 .qlp-live-pct { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--qlp-accent); }
-.qlp-live-track { height: 10px; border-radius: 999px; background: #e8eefc; overflow: hidden; }
+.qlp-live-track { height: 10px; border-radius: 999px; background: var(--qlp-accent-soft); overflow: hidden; }
 .qlp-live-fill { display: block; height: 100%; border-radius: 999px; background: var(--qlp-accent); }
 .qlp-live-now { margin: 8px 0 0; font-size: 13px; color: var(--qlp-muted); display: flex; align-items: center; gap: 8px; }
 
@@ -250,7 +277,7 @@
 .qlp-t-running .qlp-name { font-weight: 600; }
 .qlp-spin {
   display: inline-block; width: 12px; height: 12px; border-radius: 50%;
-  border: 2px solid #c7d4f5; border-top-color: var(--qlp-accent); vertical-align: -1px;
+  border: 2px solid var(--qlp-accent-line); border-top-color: var(--qlp-accent); vertical-align: -1px;
   animation: qlp-rotate 0.8s linear infinite;
 }
 .qlp-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--qlp-accent); flex-shrink: 0; animation: qlp-pulse 1.2s infinite; }
@@ -262,6 +289,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .qlp-spin, .qlp-pulse, .qlp-b-running, .qlp-ok .qlp-dot { animation: none; }
+  .qlp-group summary .qlp-svg { transition: none; }
 }
 
 /* ---------- Dispositivi emulati (iPhone, Android, iPad) ---------- */
@@ -269,12 +297,13 @@
 .qlp-tab-device { font-style: italic; }
 .qlp-b-device { font-style: italic; }
 /* Nota per chi visita da smartphone o tablet: i controlli non girano sul suo dispositivo. */
-.qlp-device-note { margin: -8px 0 20px; padding: 8px 12px; border-radius: 8px; background: #eef4ff; color: #1e3a8a; font-size: 13px; }
+.qlp-device-note { margin: -8px 0 20px; padding: 10px 14px; border-radius: 10px; background: var(--qlp-accent-soft); color: #2e1f9e; font-size: 14px; }
 
 /* Contenitore del pulsante quando aspetta: porta il tooltip con la spiegazione. */
 .qlp-run-wrap { display: inline-block; cursor: help; }
 .qlp-run-wrap .qlp-run:disabled { pointer-events: none; }
 .qlp-why-link {
+  display: inline-flex; align-items: center; gap: 6px;
   border: 0; background: none; padding: 4px 0; cursor: pointer;
   color: var(--qlp-accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
 }
@@ -282,12 +311,12 @@
 
 /* Il tema (Neve) colora di scuro ogni pulsante al passaggio del mouse (button:hover):
    qui gli effetti hover sono quelli del Playground, leggeri e coerenti con lo stato del pulsante. */
-.qlp .qlp-area:hover { background: none; color: var(--qlp-accent); border-color: transparent; border-bottom-color: #c7d4f5; }
-.qlp .qlp-area[aria-pressed="true"]:hover { border-bottom-color: var(--qlp-accent); }
+.qlp .qlp-area:hover { background: #fff; color: #14161f; border-color: var(--qlp-accent-line); }
+.qlp .qlp-area[aria-pressed="true"]:hover { background: var(--qlp-accent-soft); border-color: var(--qlp-accent); }
 .qlp .qlp-section:hover { background: rgba(255, 255, 255, 0.6); color: var(--qlp-accent); border-color: transparent; }
 .qlp .qlp-section[aria-pressed="true"]:hover { background: #fff; }
-.qlp .qlp-filter-btn:hover { background: #f1f4f9; color: inherit; border-color: var(--qlp-accent); }
-.qlp .qlp-filter-btn[aria-pressed="true"]:hover { background: #e8eefc; color: var(--qlp-accent); }
+.qlp .qlp-filter-btn:hover { background: #f1f2f7; color: inherit; border-color: var(--qlp-accent); }
+.qlp .qlp-filter-btn[aria-pressed="true"]:hover { background: var(--qlp-accent-soft); color: var(--qlp-accent); }
 .qlp .qlp-how-link:hover, .qlp .qlp-why-link:hover { background: none; color: var(--qlp-accent); text-decoration-thickness: 2px; }
 
 /* Pulsante ⓘ accanto ai controlli con una spiegazione: un cerchio con la "i", che apre la finestra. */
@@ -332,3 +361,39 @@
 .qlp-owner-only { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; font-size: 14px; line-height: 1.5; }
 .qlp-owner-only p { margin: 0; }
 .qlp-owner-only .qlp-owner-only-title { font-weight: 700; margin-bottom: 4px; }
+
+/* ---------- Apertura: il racconto del villaggio e lo stato del sito ---------- */
+.qlp-hero {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start;
+  margin: 0 0 28px;
+}
+.qlp-eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--qlp-accent); }
+.qlp-hero-title { margin: 0 0 16px; font-size: 34px; line-height: 1.15; font-weight: 700; color: #14161f; }
+.qlp-story { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: #3c4153; }
+
+.qlp-status { border: 1px solid var(--qlp-border); border-radius: 18px; padding: 20px; background: var(--qlp-surface); }
+.qlp-status .qlp-results-title { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qlp-muted); }
+.qlp-last { margin: 8px 0 0; font-size: 13px; }
+.qlp-status-main { display: flex; align-items: center; gap: 16px; margin: 16px 0 0; }
+.qlp-ring { width: 96px; height: 96px; flex: none; }
+.qlp-ring-track { fill: none; stroke: var(--qlp-border); stroke-width: 12; }
+.qlp-ring-fill { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.qlp-ring.qlp-ok, .qlp-ring.qlp-ko, .qlp-ring.qlp-unk { background: none; }
+.qlp-ring text { fill: #14161f; font-size: 26px; font-weight: 700; font-family: inherit; }
+.qlp-status .qlp-stats { flex: 1; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0; }
+.qlp-status .qlp-stat { border: 0; padding: 0; }
+.qlp-status .qlp-stat:last-child { grid-column: 1 / -1; }
+.qlp-status .qlp-num { font-size: 22px; }
+.qlp-status .qlp-blocked, .qlp-status .qlp-matrix { margin: 12px 0 0; }
+
+@media (max-width: 760px) {
+  .qlp-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .qlp-hero-title { font-size: 28px; }
+}
+@media (max-width: 420px) {
+  .qlp-status-main { flex-direction: column; align-items: flex-start; }
+}
+
+/* Il tema (Neve) scrive in maiuscolo i titoli h2 e h3: quelli del racconto, dei campetti e dei casi di test restano come sono scritti. */
+.qlp .qlp-hero-title, .qlp .qlp-areas-title, .qlp .qlp-cases-title { text-transform: none; letter-spacing: normal; }
+.qlp .qlp-cases-title { font-weight: 700; }

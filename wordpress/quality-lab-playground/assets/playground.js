@@ -69,18 +69,41 @@
         "L'iPad viene provato sia in verticale sia in orizzontale; il Galaxy Fold solo nelle esecuzioni automatiche.",
       ],
       // Primo livello: cosa si verifica. Secondo livello (solo Funzionalità): dove.
-      areas: { functional: "🧭 Funzionalità", security: "🔒 Sicurezza", marketing: "📣 Marketing", seo: "🔎 SEO" },
-      areasLabel: "Scegli cosa verificare",
+      areas: { functional: "Funzionalità", security: "Sicurezza", marketing: "Marketing", seo: "SEO" },
+      areaDesc: {
+        functional: "Il sito si apre, il menu porta alle pagine giuste, i cookie rispettano la scelta.",
+        security: "Connessione sicura e protezioni di base, verificate senza attaccare il sito.",
+        marketing: "Statistiche affidabili, campagne misurabili, contatti sempre a portata.",
+        seo: "I segnali che Google e i social leggono per capire e mostrare le pagine.",
+      },
+      areasLabel: "Scegli il campetto",
+      // Apertura della pagina: il racconto del villaggio dei test.
+      heroEyebrow: "Il villaggio dei miei test",
+      heroTitle: "Il mio sito in allenamento, come uno sportivo.",
+      heroStory: [
+        "A Barcellona c'è la Ciutat Esportiva: un unico centro dove si allenano tutte le squadre del club, dai ragazzi della Masia alla prima squadra. In Inghilterra la federazione ha fatto lo stesso con St George's Park, la casa delle nazionali inglesi, e in Italia la Fiorentina con il Viola Park.",
+        "Questo è il mio, in versione testing. Ogni campetto è una parte del sito e i test sono le partite: si giocano più volte al giorno, su 9 browser e dispositivi. I risultati sono quelli veri, anche quando una partita va male. E il calcio d'inizio puoi darlo tu.",
+      ],
+      statusLabel: "Stato del sito",
+      // Legenda: i tre esiti possibili di un controllo.
+      legendStates: "Esito",
+      states: {
+        passed: "superato: il controllo è andato a buon fine",
+        failed: "da sistemare: il sito ha un problema, e lo vedi qui",
+        skipped: "non verificabile: il controllo non è riuscito a guardare, non è un errore del sito",
+      },
+      groupOk: (passed, verified) => `${passed}/${verified} ok`,
+      groupBad: (n) => `${n} da sistemare`,
       // Finestra ⓘ accanto ai controlli che hanno una spiegazione.
       explainButton: (name) => `Cosa significa il controllo «${name}»?`,
       explainWhat: "Cosa verifica",
       explainWhy: "Perché è importante",
-      sections: { desktop: "💻 Computer", mobile: "📱 Smartphone e tablet" },
+      sections: { desktop: "Computer", mobile: "Smartphone e tablet" },
       securityNote:
         "Questi controlli verificano che il sito sia protetto come si deve: connessione sicura, certificato valido e impostazioni di protezione. " +
         "Sono uguali per tutti i browser, quindi vengono verificati una volta, con Chrome.",
       durationSecurity: "tempo dei controlli di sicurezza",
-      ownerOnlyTitle: "🔒 Perché solo il proprietario può avviarli",
+      ownerOnlyTitle: "Perché solo il proprietario può avviarli",
       ownerOnly:
         "Per tutelare il sito, i controlli di sicurezza li avvio solo io, di tanto in tanto. " +
         "Qui sotto trovi i risultati dell'ultima verifica, con la data.",
@@ -116,11 +139,11 @@
       allBrowsers: "Tutti i browser",
       allDevices: "Tutti i dispositivi",
       autoOnly: "Solo nelle esecuzioni automatiche",
-      manualOnly: "🔒 Avvio riservato al proprietario",
+      manualOnly: "Avvio riservato al proprietario",
       tabsLabel: "Scegli il browser",
       tabsLabelMobile: "Scegli il dispositivo",
       noResults: "Nessun risultato ancora per questo browser: avvia i controlli per ottenerli.",
-      runOn: (name) => `▶ Avvia i controlli su ${name}`,
+      runOn: (name) => `Avvia i controlli su ${name}`,
       passed: "superato",
       notVerifiable: "non verificabile",
       blockedNote: (n) => `${n === 1 ? "1 controllo non verificabile" : `${n} controlli non verificabili`}: la protezione anti-bot dell'hosting ha bloccato il browser di test con un CAPTCHA. Non è un errore del sito.`,
@@ -136,13 +159,13 @@
         major: ["Importante, ma un errore non impedisce di usare il sito", "importante, ma non blocca l'uso del sito"],
       },
       other: "Altro",
-      runNow: "▶ Avvia i controlli ora",
+      runNow: "Avvia i controlli ora",
       // Il Playground è un campetto: una partita alla volta, poi una pausa per pulire il parquet.
-      running: "🏀 Partita in corso…",
-      availableIn: (min) => `🧹 Pulizia del parquet: libero tra ${min} min`,
-      courtBusy: "🏀 Il campetto è occupato: c'è una partita in corso. Quando finisce, puoi scendere in campo anche tu; intanto puoi seguirla qui sotto.",
+      running: "Partita in corso…",
+      availableIn: (min) => `Pulizia del parquet: libero tra ${min} min`,
+      courtBusy: "Il campetto è occupato: c'è una partita in corso. Quando finisce, puoi scendere in campo anche tu; intanto puoi seguirla qui sotto.",
       courtCleaning: (min) =>
-        `🧹 Stanno pulendo il parquet: il campetto torna libero tra ${min === 1 ? "1 minuto" : `${min} minuti`}. Intanto puoi guardare i risultati dell'ultima partita.`,
+        `Stanno pulendo il parquet: il campetto torna libero tra ${min === 1 ? "1 minuto" : `${min} minuti`}. Intanto puoi guardare i risultati dell'ultima partita.`,
       // Spiegazioni nel tooltip del pulsante: perché si aspetta, con le regole del campetto.
       whyLink: "Perché devo aspettare?",
       whyBusy: (min) =>
@@ -183,7 +206,7 @@
       },
       msgFollowing: "Qualcuno ti ha preceduto: il campetto è occupato da una partita in corso. Quando finisce, puoi scendere in campo anche tu; intanto puoi seguirla qui sotto.",
       waiting: "In coda: c'è un'altra verifica in corso, questa partirà subito dopo",
-      msgCooldown: (min) => `🧹 Stanno pulendo il parquet: il campetto torna libero tra ${min === 1 ? "1 minuto" : `${min} minuti`}.`,
+      msgCooldown: (min) => `Stanno pulendo il parquet: il campetto torna libero tra ${min === 1 ? "1 minuto" : `${min} minuti`}.`,
       msgError: "Non è stato possibile avviare i controlli. Riprova più tardi.",
       msgSlow: "La verifica sta richiedendo più del previsto. Riprova a ricaricare la pagina tra qualche minuto.",
       msgDone: "Fatto! Ecco i risultati appena ottenuti.",
@@ -241,17 +264,38 @@
         "Like at the playground, everyone takes turns: one game at a time and, between visitors' runs, 10 minutes to mop the court. The pause is the same for everyone, so the site doesn't get tired.",
         "The iPad is tested both in portrait and in landscape; the Galaxy Fold only in the automatic runs.",
       ],
-      areas: { functional: "🧭 Functionality", security: "🔒 Security", marketing: "📣 Marketing", seo: "🔎 SEO" },
-      areasLabel: "Choose what to check",
+      areas: { functional: "Functionality", security: "Security", marketing: "Marketing", seo: "SEO" },
+      areaDesc: {
+        functional: "The site opens, the menu leads to the right pages, cookies respect the visitor's choice.",
+        security: "Secure connection and basic protections, checked without attacking the site.",
+        marketing: "Reliable statistics, measurable campaigns, contacts always at hand.",
+        seo: "The signals Google and social networks read to understand and show the pages.",
+      },
+      areasLabel: "Choose the court",
+      heroEyebrow: "The village of my tests",
+      heroTitle: "My website in training, like an athlete.",
+      heroStory: [
+        "Barcelona has the Ciutat Esportiva: one place where every team of the club trains, from the La Masia youngsters to the first team. In England the FA did the same with St George's Park, home of the England national teams, and in Italy Fiorentina did it with the Viola Park.",
+        "This is mine, for testing. Each court is a part of the site and the tests are the games: they're played several times a day, on 9 browsers and devices. The results are the real ones, even when a game goes badly. And you can take the kick-off.",
+      ],
+      statusLabel: "Site status",
+      legendStates: "Result",
+      states: {
+        passed: "passed: the check went well",
+        failed: "to fix: the site has a problem, and you see it here",
+        skipped: "not verifiable: the check couldn't take a look, it's not a site error",
+      },
+      groupOk: (passed, verified) => `${passed}/${verified} ok`,
+      groupBad: (n) => `${n} to fix`,
       explainButton: (name) => `What does the check “${name}” mean?`,
       explainWhat: "What it checks",
       explainWhy: "Why it matters",
-      sections: { desktop: "💻 Desktop", mobile: "📱 Phones and tablets" },
+      sections: { desktop: "Desktop", mobile: "Phones and tablets" },
       securityNote:
         "These checks verify that the site is properly protected: secure connection, valid certificate and protection settings. " +
         "They're the same for every browser, so they're checked once, with Chrome.",
       durationSecurity: "time of the security checks",
-      ownerOnlyTitle: "🔒 Why only the owner can start them",
+      ownerOnlyTitle: "Why only the owner can start them",
       ownerOnly:
         "To protect the site, I start the security checks myself, now and then. " +
         "Below you'll find the results of the latest check, with its date.",
@@ -286,11 +330,11 @@
       allBrowsers: "All browsers",
       allDevices: "All devices",
       autoOnly: "Automatic runs only",
-      manualOnly: "🔒 Started by the owner only",
+      manualOnly: "Started by the owner only",
       tabsLabel: "Choose the browser",
       tabsLabelMobile: "Choose the device",
       noResults: "No results yet for this browser: run the checks to get them.",
-      runOn: (name) => `▶ Run the checks on ${name}`,
+      runOn: (name) => `Run the checks on ${name}`,
       passed: "passed",
       notVerifiable: "not verifiable",
       blockedNote: (n) => `${n === 1 ? "1 check" : `${n} checks`} could not be verified: the host's anti-bot protection blocked the test browser with a CAPTCHA. This is not a site error.`,
@@ -306,12 +350,12 @@
         major: ["Important, but a failure doesn't stop people from using the site", "important, but doesn't block the site"],
       },
       other: "Other",
-      runNow: "▶ Run the checks now",
-      running: "🏀 Game in progress…",
-      availableIn: (min) => `🧹 Mopping the court: free in ${min} min`,
-      courtBusy: "🏀 The court is busy: a game is on. When it ends, you can play too; meanwhile, you can follow it below.",
+      runNow: "Run the checks now",
+      running: "Game in progress…",
+      availableIn: (min) => `Mopping the court: free in ${min} min`,
+      courtBusy: "The court is busy: a game is on. When it ends, you can play too; meanwhile, you can follow it below.",
       courtCleaning: (min) =>
-        `🧹 They're mopping the court: it's free again in ${min === 1 ? "1 minute" : `${min} minutes`}. Meanwhile, have a look at the results of the last game.`,
+        `They're mopping the court: it's free again in ${min === 1 ? "1 minute" : `${min} minutes`}. Meanwhile, have a look at the results of the last game.`,
       whyLink: "Why do I have to wait?",
       whyBusy: (min) =>
         `Like at the playground, one game at a time: whoever arrives waits for their turn courtside. A game lasts about ${min === 1 ? "1 minute" : `${min} minutes`}.`,
@@ -349,7 +393,7 @@
       },
       msgFollowing: "Someone beat you to it: the court is busy with a game. When it ends, you can play too; meanwhile, you can follow it below.",
       waiting: "Queued: another run is in progress, this one will start right after",
-      msgCooldown: (min) => `🧹 They're mopping the court: it's free again in ${min === 1 ? "1 minute" : `${min} minutes`}.`,
+      msgCooldown: (min) => `They're mopping the court: it's free again in ${min === 1 ? "1 minute" : `${min} minutes`}.`,
       msgError: "The checks couldn't be started. Please try again later.",
       msgSlow: "The run is taking longer than expected. Try reloading the page in a few minutes.",
       msgDone: "Done! Here are the fresh results.",
@@ -365,6 +409,23 @@
     lastFunctionalSection: "desktop", // sezione a cui tornare passando da Sicurezza a Funzionalità
     view: "all", // scheda selezionata: "all" oppure un browser o dispositivo della sezione
     priority: "all", // filtro dei controlli: "all", "blocker" oppure "major"
+    openGroups: {}, // gruppi aperti o chiusi a mano dal visitatore (chiave: campetto|sezione|scheda|gruppo)
+  };
+
+  // Icone disegnate (tratto, colore del testo): uguali su ogni dispositivo, al posto delle emoji.
+  const svg = (path, size = 20) =>
+    `<svg class="qlp-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
+  const ICONS = {
+    functional: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    security: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    marketing: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9.5a3.5 3.5 0 010 5"/>',
+    seo: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+    desktop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    mobile: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+    play: '<path d="M7 5v14l11-7z" fill="currentColor"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    chevron: '<path d="M6 9l6 6 6-6"/>',
   };
 
   // Due campetti indipendenti: Funzionalità (computer e dispositivi) e Sicurezza.
@@ -677,6 +738,11 @@
   // Legenda in due gruppi con il loro titolo: tipologia di test e priorità.
   function renderLegend(s) {
     const groups = [];
+    // I tre esiti: verde, rosso e «non verificabile» (la protezione anti-bot ha bloccato il controllo).
+    groups.push([
+      T.legendStates,
+      ["passed", "failed", "skipped"].map((st) => [`<span class="qlp-state qlp-t-${st}"><span class="qlp-icon">${STATUS_ICON[st]}</span></span>`, T.states[st]]),
+    ]);
     // Solo le tipologie presenti nella sezione (es. la Sicurezza non ha controlli Smoke).
     const types = Object.keys(TYPE_NAMES).filter((type) => s.tests.some((t) => t.type === type));
     if (types.length) {
@@ -1231,9 +1297,13 @@
 
   // Primo livello: Funzionalità oppure Sicurezza.
   function renderAreas() {
-    return `<div class="qlp-areas" role="group" aria-label="${esc(T.areasLabel)}">${AREAS.map(
+    return `<h2 class="qlp-areas-title">${esc(T.areasLabel)}</h2>
+      <div class="qlp-areas" role="group" aria-label="${esc(T.areasLabel)}">${AREAS.map(
       (area) =>
-        `<button type="button" class="qlp-area" data-area="${area}" aria-pressed="${currentArea() === area}">${esc(T.areas[area])}</button>`,
+        `<button type="button" class="qlp-area" data-area="${area}" aria-pressed="${currentArea() === area}">
+          <span class="qlp-area-name">${svg(ICONS[area])}${esc(T.areas[area])}</span>
+          <span class="qlp-area-desc">${esc(T.areaDesc[area])}</span>
+        </button>`,
     ).join("")}</div>`;
   }
 
@@ -1286,7 +1356,7 @@
     return `<div class="qlp-sections" role="group" aria-label="${esc(T.sectionsLabel)}">${["desktop", "mobile"]
       .map(
         (key) =>
-          `<button type="button" class="qlp-section" data-section="${key}" aria-pressed="${state.section === key}">${esc(T.sections[key])}</button>`,
+          `<button type="button" class="qlp-section" data-section="${key}" aria-pressed="${state.section === key}">${svg(ICONS[key], 18)}${esc(T.sections[key])}</button>`,
       )
       .join("")}</div>`;
   }
@@ -1347,30 +1417,43 @@
     const listed = state.priority === "all" ? d.tests : d.tests.filter((t) => priorityOf(t) === state.priority);
     for (const t of listed) (byFeature[featureOf(t)] ||= []).push(t);
 
+    // Riquadro dello stato, accanto al racconto: esito, anello con la percentuale e numeri principali.
+    const rate = d.status === "unverified" ? 0 : d.successRate;
+    const ring = 2 * Math.PI * 50;
+    const statusPanel = d.tests.length
+      ? `<section class="qlp-status" aria-label="${esc(T.statusLabel)}">
+          <h3 class="qlp-results-title">${esc(T.resultsTitle)}</h3>
+          <div class="qlp-head">
+            <span class="qlp-pill ${pillClass}">
+              <span class="qlp-dot"></span>${esc(pillText)}
+            </span>
+          </div>
+          <p class="qlp-meta qlp-last">${esc(T.lastRun(timeAgo(d.startedAt), T.triggers[d.trigger] || d.trigger))}</p>
+          <div class="qlp-status-main">
+            <svg class="qlp-ring ${pillClass}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="50" class="qlp-ring-track"/>
+              <circle cx="60" cy="60" r="50" class="qlp-ring-fill" stroke-dasharray="${((rate / 100) * ring).toFixed(1)} ${ring.toFixed(1)}" transform="rotate(-90 60 60)"/>
+              <text x="60" y="67" text-anchor="middle">${d.status === "unverified" ? "—" : Math.round(rate) + "%"}</text>
+            </svg>
+            <div class="qlp-stats">
+              <div class="qlp-stat"><span class="qlp-num">${d.passed}/${d.total}</span><span class="qlp-label">${esc(T.checksPassed)}</span></div>
+              <div class="qlp-stat"><span class="qlp-num">${d.status === "unverified" ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span></div>
+              ${renderDurationStat(d)}
+            </div>
+          </div>
+          ${d.skipped ? `<p class="qlp-blocked">${esc(T.blockedNote(d.skipped))}</p>` : ""}
+          ${
+            state.view === "all" && s.browsers && s.browsers.length > 1
+              ? `<p class="qlp-meta qlp-matrix">${esc(
+                  (isMobileSection() ? T.matrixMobile : T.matrix)(s.checks, s.browsers.map((b) => BROWSER_NAMES[b] || b)),
+                )}</p>`
+              : ""
+          }
+        </section>`
+      : "";
+
     const body = d.tests.length
       ? `
-        <h3 class="qlp-results-title">${esc(T.resultsTitle)}</h3>
-        <div class="qlp-head">
-          <span class="qlp-pill ${pillClass}">
-            <span class="qlp-dot"></span>${esc(pillText)}
-          </span>
-          <span class="qlp-meta">${esc(T.lastRun(timeAgo(d.startedAt), T.triggers[d.trigger] || d.trigger))}</span>
-        </div>
-
-        <div class="qlp-stats">
-          <div class="qlp-stat"><span class="qlp-num">${d.passed}/${d.total}</span><span class="qlp-label">${esc(T.checksPassed)}</span></div>
-          <div class="qlp-stat"><span class="qlp-num">${d.status === "unverified" ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span></div>
-          ${renderDurationStat(d)}
-        </div>
-        ${d.skipped ? `<p class="qlp-blocked">${esc(T.blockedNote(d.skipped))}</p>` : ""}
-        ${
-          state.view === "all" && s.browsers && s.browsers.length > 1
-            ? `<p class="qlp-meta qlp-matrix">${esc(
-                (isMobileSection() ? T.matrixMobile : T.matrix)(s.checks, s.browsers.map((b) => BROWSER_NAMES[b] || b)),
-              )}</p>`
-            : ""
-        }
-
         ${state.view === "all" ? renderChart(s) : ""}
         ${renderLegend(s)}
         <h3 class="qlp-results-title qlp-cases-title">${esc(T.casesTitle(listed.length))}</h3>
@@ -1381,9 +1464,20 @@
               // Se il gruppo ha controlli di un solo tipo, il tipo sta nell'intestazione;
               // altrimenti (es. Sicurezza: HTTPS e certificato sono smoke, il resto regression) su ogni riga.
               const mixed = new Set(tests.map((t) => t.type)).size > 1;
+              const cells = tests.flatMap((t) => (state.view === "all" ? Object.values(t.browsers || {}) : [t.browsers[state.view]]));
+              const bad = cells.filter((x) => x === "failed" || x === "broken").length;
+              const verified = cells.filter((x) => x && x !== "skipped").length;
+              const passed = cells.filter((x) => x === "passed").length;
+              const key = [currentArea(), state.section, state.view, feature].join("|");
+              // Aperto se c'è qualcosa da sistemare o una partita in corso; tutto verde: chiuso su smartphone, aperto su computer.
+              const open = key in state.openGroups ? state.openGroups[key] : bad > 0 || !!info || !isMobileVisitor();
               return `
-            <div class="qlp-group">
-              <h4>${esc(feature)}${mixed ? "" : renderType(tests[0].type)}</h4>
+            <details class="qlp-group" data-group="${esc(key)}"${open ? " open" : ""}>
+              <summary>
+                <h4>${esc(feature)}${mixed ? "" : renderType(tests[0].type)}</h4>
+                <span class="qlp-group-pill ${bad ? "qlp-ko" : "qlp-ok"}">${esc(bad ? T.groupBad(bad) : T.groupOk(passed, verified))}</span>
+                ${svg(ICONS.chevron, 18)}
+              </summary>
               <ul>
                 ${tests
                   .map((t) => {
@@ -1413,13 +1507,21 @@
                   })
                   .join("")}
               </ul>
-            </div>`;
+            </details>`;
             })
             .join("")}
         </div>`
       : `<p class="qlp-empty">${esc(T.noResults)}</p>`;
 
     root.innerHTML = `
+      <div class="qlp-hero">
+        <div class="qlp-hero-text">
+          <p class="qlp-eyebrow">${esc(T.heroEyebrow)}</p>
+          <h2 class="qlp-hero-title">${esc(T.heroTitle)}</h2>
+          ${T.heroStory.map((p) => `<p class="qlp-story">${esc(p)}</p>`).join("")}
+        </div>
+        ${statusPanel}
+      </div>
       <div class="qlp-card ${C().justUpdated ? "qlp-updated" : ""}">
         ${renderAreas()}
         ${renderSections()}
@@ -1468,6 +1570,11 @@
     );
     const how = root.querySelector(".qlp-how-link");
     if (how) how.addEventListener("click", () => howDialog().showModal());
+    root.querySelectorAll("details.qlp-group").forEach((g) =>
+      g.addEventListener("toggle", () => {
+        state.openGroups[g.dataset.group] = g.open;
+      }),
+    );
     root.querySelectorAll(".qlp-filter-btn").forEach((b) =>
       b.addEventListener("click", () => {
         state.priority = b.dataset.priority;
@@ -1527,7 +1634,8 @@
       disabled = true;
       why = T.whyCleaning(Math.round((st.cooldown || 600) / 60));
     }
-    const button = `<button type="button" class="qlp-run" ${disabled ? "disabled" : ""}>${esc(label)}</button>`;
+    const icon = st.manualOnly ? svg(ICONS.lock, 18) : disabled ? "" : svg(ICONS.play, 18);
+    const button = `<button type="button" class="qlp-run" ${disabled ? "disabled" : ""}>${icon}<span>${esc(label)}</span></button>`;
     if (!why) {
       c.showWhy = false; // il campetto è libero: la prossima volta la spiegazione riparte chiusa
       return button;
@@ -1536,7 +1644,7 @@
     // Il tooltip però si vede solo con il mouse: accanto c'è un link visibile anche su telefono,
     // che apre la spiegazione sotto il pulsante.
     return `<span class="qlp-run-wrap" title="${esc(why)}">${button}</span>
-      <button type="button" class="qlp-why-link" aria-expanded="${c.showWhy}" aria-controls="qlp-why">ⓘ ${esc(T.whyLink)}</button>
+      <button type="button" class="qlp-why-link" aria-expanded="${c.showWhy}" aria-controls="qlp-why">${svg(ICONS.info, 16)}${esc(T.whyLink)}</button>
       ${c.showWhy ? `<p id="qlp-why" class="qlp-why">${esc(why)}</p>` : ""}`;
   }
 
