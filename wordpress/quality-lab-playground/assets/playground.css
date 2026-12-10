@@ -181,39 +181,40 @@
   .qlp-stat:last-child { grid-column: 1 / -1; }
 }
 
+/* Tipo di test: icona del suo significato (fumo per Smoke, freccia indietro per Regression) e la parola. */
 .qlp-type {
-  display: inline-block; margin-left: 8px; vertical-align: 1px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.02em; text-transform: none;
-  padding: 1px 8px; border-radius: 4px; cursor: help;
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; vertical-align: -2px;
+  font-size: 13px; font-weight: 600; letter-spacing: normal; text-transform: none; color: #3c4153; cursor: help;
 }
+.qlp-type .qlp-svg { color: var(--qlp-accent); }
 .qlp-legend .qlp-type, .qlp-legend .qlp-prio { margin-left: 0; }
-.qlp-type-smoke { color: #9a3412; background: #ffedd5; }
-.qlp-type-regression { color: #3730a3; background: #e0e7ff; }
-/* Legenda: due gruppi con titolo (tipologia di test, priorità), affiancati su desktop. */
+/* Legenda: esito, tipologia di test e priorità, con il significato di ogni simbolo. */
 .qlp-legend {
   margin: 0 0 4px; color: var(--qlp-muted); font-size: 13px;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 24px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 24px;
   padding: 16px; border: 1px solid var(--qlp-border); border-radius: 14px;
 }
-.qlp-legend .qlp-state { display: inline-flex; justify-content: center; min-width: 84px; }
+.qlp-legend .qlp-state { display: inline-flex; justify-content: center; min-width: 24px; }
 .qlp-legend h5 {
   margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--qlp-muted);
 }
-.qlp-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.qlp-legend li { display: flex; align-items: baseline; gap: 8px; }
-.qlp-legend li > span:first-child { flex-shrink: 0; min-width: 84px; text-align: center; }
-
+.qlp-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.qlp-legend li { display: flex; align-items: baseline; gap: 10px; line-height: 1.45; }
+.qlp-legend li > span:first-child { flex-shrink: 0; min-width: 104px; }
+.qlp-legend li > span.qlp-state:first-child { min-width: 28px; }
 
 /* Titolo della sezione dei risultati, sotto pulsante e avanzamento. */
 .qlp-results-title { margin: 4px 0 12px; font-size: 18px; }
 .qlp-cases-title { margin-top: 28px; }
 
-/* Priorità: Blocker (rosso scuro) e Major (grigio-blu), su ogni controllo e nella legenda. */
+/* Priorità come cartellini dell'arbitro: rosso per Blocker, giallo per Major, sempre con la parola accanto. */
 .qlp-prio {
-  display: inline-block; vertical-align: 1px; margin-left: 4px; white-space: nowrap; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; cursor: help;
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; vertical-align: -1px; white-space: nowrap;
+  font-size: 12px; font-weight: 700; color: #14161f; cursor: help;
 }
-.qlp-prio-blocker { color: #9f1239; background: #ffe4e6; }
-.qlp-prio-major { color: #334155; background: #e2e8f0; }
+.qlp-flag { display: inline-block; width: 10px; height: 14px; border-radius: 2px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.qlp-prio-blocker .qlp-flag { background: #c81e1e; transform: rotate(-8deg); }
+.qlp-prio-major .qlp-flag { background: #f2c200; transform: rotate(6deg); }
 
 /* Filtro per priorità */
 .qlp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 4px; font-size: 13px; }

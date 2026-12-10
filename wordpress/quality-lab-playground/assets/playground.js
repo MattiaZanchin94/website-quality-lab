@@ -152,14 +152,26 @@
       blockedNote: (n) => `${n === 1 ? "1 controllo non verificabile" : `${n} controlli non verificabili`}: la protezione anti-bot dell'hosting ha bloccato il browser di test con un CAPTCHA. Non è un errore del sito.`,
       notPassed: "non superato",
       types: {
-        smoke: ["Controllo essenziale: verifica che le funzioni principali del sito siano disponibili", "controlli essenziali, i primi a segnalare un problema"],
-        regression: ["Controllo approfondito: verifica che le funzionalità esistenti continuino a funzionare", "controlli approfonditi sulle singole funzionalità"],
+        smoke: [
+          "Smoke: la prima prova, verifica che le funzioni principali del sito siano disponibili",
+          "il fumo: la prima prova, come quando si accende un apparecchio appena montato per vedere se esce fumo. Se fallisce, inutile andare avanti",
+        ],
+        regression: [
+          "Regression: verifica che ciò che funzionava non sia tornato indietro dopo una modifica",
+          "la freccia che torna indietro: controlla che ciò che funzionava non sia «regredito» dopo una modifica al sito",
+        ],
       },
       priorityFilter: "Priorità",
       allPriorities: "Tutte",
       priorities: {
-        blocker: ["Se fallisce, il sito o una sua funzione principale non è utilizzabile", "se fallisce, il sito ha un problema serio"],
-        major: ["Importante, ma un errore non impedisce di usare il sito", "importante, ma non blocca l'uso del sito"],
+        blocker: [
+          "Blocker, cartellino rosso: se fallisce, il sito o una sua funzione principale non è utilizzabile",
+          "cartellino rosso: se fallisce, il sito ha un problema serio e la partita si ferma",
+        ],
+        major: [
+          "Major, cartellino giallo: importante, ma un errore non impedisce di usare il sito",
+          "cartellino giallo: importante, si gioca ancora ma va sistemato",
+        ],
       },
       other: "Altro",
       runNow: "Avvia i controlli ora",
@@ -345,14 +357,26 @@
       blockedNote: (n) => `${n === 1 ? "1 check" : `${n} checks`} could not be verified: the host's anti-bot protection blocked the test browser with a CAPTCHA. This is not a site error.`,
       notPassed: "not passed",
       types: {
-        smoke: ["Essential check: verifies that the site's main functions are available", "essential checks, the first to flag a problem"],
-        regression: ["In-depth check: verifies that existing features keep working", "in-depth checks on individual features"],
+        smoke: [
+          "Smoke: the first test, checks that the site's main functions are available",
+          "smoke: the first test, like switching on a freshly built device to see if smoke comes out. If it fails, there's no point going on",
+        ],
+        regression: [
+          "Regression: checks that what used to work hasn't gone backwards after a change",
+          "the arrow going back: checks that what used to work hasn't “regressed” after a change to the site",
+        ],
       },
       priorityFilter: "Priority",
       allPriorities: "All",
       priorities: {
-        blocker: ["If it fails, the site or one of its main functions can't be used", "if it fails, the site has a serious problem"],
-        major: ["Important, but a failure doesn't stop people from using the site", "important, but doesn't block the site"],
+        blocker: [
+          "Blocker, red card: if it fails, the site or one of its main functions can't be used",
+          "red card: if it fails, the site has a serious problem and the game stops",
+        ],
+        major: [
+          "Major, yellow card: important, but a failure doesn't stop people from using the site",
+          "yellow card: important, the game goes on but it needs fixing",
+        ],
       },
       other: "Other",
       runNow: "Run the checks now",
@@ -431,6 +455,9 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
     chevron: '<path d="M6 9l6 6 6-6"/>',
+    // Smoke: un apparecchio da cui esce fumo (la prova di accensione). Regression: freccia che torna indietro.
+    smoke: '<rect x="4" y="15" width="16" height="6" rx="1.5"/><path d="M9 12c-1.6-1.4 1.6-2.6 0-4s1.6-2.6 0-4"/><path d="M15 12c-1.6-1.4 1.6-2.6 0-4s1.6-2.6 0-4"/>',
+    regression: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/>',
   };
 
   // Due campetti indipendenti: Funzionalità (computer e dispositivi) e Sicurezza.
@@ -714,14 +741,14 @@
 
   function renderType(type) {
     if (!TYPE_NAMES[type]) return "";
-    return ` <span class="qlp-type qlp-type-${esc(type)}" title="${esc(T.types[type][0])}">${TYPE_NAMES[type]}</span>`;
+    return ` <span class="qlp-type qlp-type-${esc(type)}" title="${esc(T.types[type][0])}">${svg(ICONS[type], 16)}${TYPE_NAMES[type]}</span>`;
   }
 
   const PRIORITY_NAMES = { blocker: "Blocker", major: "Major" };
   const priorityOf = (t) => (t.priority === "blocker" ? "blocker" : "major");
 
   function renderPriority(priority) {
-    return `<span class="qlp-prio qlp-prio-${priority}" title="${esc(T.priorities[priority][0])}">${PRIORITY_NAMES[priority]}</span>`;
+    return `<span class="qlp-prio qlp-prio-${priority}" title="${esc(T.priorities[priority][0])}"><span class="qlp-flag" aria-hidden="true"></span>${PRIORITY_NAMES[priority]}</span>`;
   }
 
   // Filtro per priorità: Tutte / Blocker / Major, con il numero di controlli di ciascuna.
