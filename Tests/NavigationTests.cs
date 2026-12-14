@@ -17,12 +17,12 @@ public partial class NavigationTests : QualityLabTest
     protected static partial Regex NonEmptyTitle { get; }
 
     // Le voci del menu principale, nell'ordine in cui compaiono sul sito, con:
-    //   - il titolo principale (H1) che la pagina deve mostrare (la Home ha un titolo diverso dalla voce);
+    //   - il titolo principale (H1) che la pagina deve mostrare (per la Home è lo slogan, in HomeHeading);
     //   - il nome della voce nella versione inglese (/en/).
     // È l'unico punto da aggiornare quando il menu cambia.
     private static readonly (string Label, string Path, string Heading, string LabelEn)[] MainMenu =
     [
-        ("Home", "/", "Software testing", "Home"),
+        ("Home", "/", HomeHeading, "Home"),
         ("Software testing", "/software-testing/", "Software testing", "Software testing"),
         ("Origini", "/origini/", "Origini", "Origins"),
         ("Carriera", "/carriera/", "Carriera", "Career"),
