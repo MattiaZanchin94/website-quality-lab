@@ -21,7 +21,14 @@ const label = (r, name) => r.labels?.find((l) => l.name === name)?.value ?? null
 const browserOf = (r) => label(r, "browser") ?? "chromium";
 // Verifica impedita dall'anti-bot dell'hosting (etichetta "antibot", vedi QualityLabTest): in Allure è Broken,
 // ma non è un problema del sito. Nelle pagine (Playground e dashboard) la mostriamo come "non verificabile".
-const statusOf = (r) => (label(r, "antibot") ? "skipped" : r.status);
+// Due modi diversi di non superare un controllo:
+//   failed → verifica non superata: un Assert di NUnit o un Expect di Playwright dice che il sito non fa ciò che deve;
+//   broken → errore nel test: il codice si è fermato prima di verificare (timeout, elemento non trovato, eccezione).
+// Allure segna «broken» anche gli Expect di Playwright, perché la loro eccezione non è un Assert di NUnit:
+// li riportiamo a «failed» leggendo il tipo di eccezione nel messaggio.
+const ASSERTION = /\b(PlaywrightAssertionException|NUnit\.Framework\.(Assertion|MultipleAssert)Exception)\b/;
+const isAssertion = (r) => ASSERTION.test(`${r.statusDetails?.message ?? ""}\n${r.statusDetails?.trace ?? ""}`);
+const statusOf = (r) => (label(r, "antibot") ? "skipped" : r.status === "broken" && isAssertion(r) ? "failed" : r.status);
 // [Category("Security")] in C#: i controlli di sicurezza hanno il loro "campetto" nella pagina Playground.
 // Label explain_* impostate nei test C# (vedi QualityLabTest): null se il controllo non ne ha.
 const explainOf = (r) => {

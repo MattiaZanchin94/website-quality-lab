@@ -98,13 +98,14 @@
         site: "Sito",
         bug: "Bug",
         made: "Canestro: superato",
-        missed: "Errore: da sistemare",
+        missed: "Ferro: verifica non superata",
+        lost: "Palla persa: errore nel test",
         void: "Non verificabile",
         zone: { blocker: "Da tre (Blocker)", major: "Da due (Major)" },
         state: {
           passed: "canestro, controllo superato",
-          failed: "errore, da sistemare",
-          broken: "errore, da sistemare",
+          failed: "ferro, verifica non superata",
+          broken: "palla persa, errore nel test",
           skipped: "non verificabile",
           running: "in corso",
           pending: "in attesa",
@@ -119,7 +120,7 @@
           periodOne: "Quarto",
           fouls: "Falli",
           foulsHint: "Falli: tiri fermati dalla protezione anti-bot dell'hosting. Non contano nel punteggio.",
-          rules: "Un punto per ogni controllo: al Sito se è superato, ai Bug se va sistemato.",
+          rules: "Un punto per ogni controllo: al Sito se è superato, ai Bug se la verifica non è superata o il test va in errore.",
           periodsTitle: "Punti per quarto",
           total: "Tot.",
         },
@@ -142,7 +143,8 @@
       legendStates: "Esito",
       states: {
         passed: "superato: il controllo è andato a buon fine",
-        failed: "da sistemare: il sito ha un problema, e lo vedi qui",
+        failed: "verifica non superata: il test ha guardato e il sito non fa ciò che deve. Da sistemare sul sito",
+        broken: "errore nel test: il test si è fermato prima di verificare (tempo scaduto, elemento non trovato, errore nel codice). Da guardare il test o cosa è cambiato sul sito",
         skipped: "non verificabile: il controllo non è riuscito a guardare, non è un errore del sito",
       },
       groupOk: (passed, verified) => `${passed}/${verified} ok`,
@@ -201,6 +203,8 @@
       notVerifiable: "non verificabile",
       blockedNote: (n) => `${n === 1 ? "1 controllo non verificabile" : `${n} controlli non verificabili`}: la protezione anti-bot dell'hosting ha bloccato il browser di test con un CAPTCHA. Non è un errore del sito.`,
       notPassed: "non superato",
+      testError: "errore nel test",
+      checkFailed: "verifica non superata",
       types: {
         smoke: [
           "Smoke: la prima prova, verifica che le funzioni principali del sito siano disponibili",
@@ -356,7 +360,8 @@
         site: "Site",
         bug: "Bugs",
         made: "Basket: passed",
-        missed: "Miss: needs fixing",
+        missed: "Rim: check not passed",
+        lost: "Turnover: test error",
         void: "Can't be verified",
         zone: { blocker: "Three-pointer (Blocker)", major: "Two-pointer (Major)" },
         state: {
@@ -398,7 +403,8 @@
       legendStates: "Result",
       states: {
         passed: "passed: the check went well",
-        failed: "to fix: the site has a problem, and you see it here",
+        failed: "check not passed: the test looked and the site doesn't do what it should. To fix on the site",
+        broken: "test error: the test stopped before checking (time ran out, element not found, code error). Look at the test or at what changed on the site",
         skipped: "not verifiable: the check couldn't take a look, it's not a site error",
       },
       groupOk: (passed, verified) => `${passed}/${verified} ok`,
@@ -455,6 +461,8 @@
       notVerifiable: "not verifiable",
       blockedNote: (n) => `${n === 1 ? "1 check" : `${n} checks`} could not be verified: the host's anti-bot protection blocked the test browser with a CAPTCHA. This is not a site error.`,
       notPassed: "not passed",
+      testError: "test error",
+      checkFailed: "check not passed",
       types: {
         smoke: [
           "Smoke: the first test, checks that the site's main functions are available",
@@ -836,10 +844,11 @@
   // Legenda in due gruppi con il loro titolo: tipologia di test e priorità.
   function renderLegend(s, h = "h5") {
     const groups = [];
-    // I tre esiti: verde, rosso e «non verificabile» (la protezione anti-bot ha bloccato il controllo).
+    // I quattro esiti: superato, verifica non superata (Assert), errore nel test (codice) e «non verificabile»
+    // (la protezione anti-bot ha bloccato il controllo).
     groups.push([
       T.legendStates,
-      ["passed", "failed", "skipped"].map((st) => [`<span class="qlp-state">${shotIcon(st)}</span>`, T.states[st]]),
+      ["passed", "failed", "broken", "skipped"].map((st) => [`<span class="qlp-state">${shotIcon(st)}</span>`, T.states[st]]),
     ]);
     // Solo le tipologie presenti nella sezione (es. la Sicurezza non ha controlli Smoke).
     const types = Object.keys(TYPE_NAMES).filter((type) => s.tests.some((t) => t.type === type));
@@ -871,7 +880,7 @@
       .map((f) => {
         // Durante un'esecuzione mostriamo lo stato in diretta, altrimenti l'ultimo risultato.
         const st = liveStateOf(info, t, f) || t.browsers[f];
-        const word = { passed: T.passed, skipped: T.notVerifiable, pending: T.live.pending, running: T.live.running }[st] || T.notPassed;
+        const word = { passed: T.passed, skipped: T.notVerifiable, failed: T.checkFailed, broken: T.testError, pending: T.live.pending, running: T.live.running }[st] || T.notPassed;
         const failed = (t.failedVariants && t.failedVariants[f]) || [];
         // Se qualcosa non va, il tooltip dice su quale variante (es. "non superato su: iPhone").
         const detail = failed.length && FAMILIES[f].length > 1 && !["pending", "running"].includes(st) ? T.failedOn(failed.map((v) => T.variantNames[v]).join(", ")) : word;
@@ -1650,16 +1659,19 @@
 
   /* ---------- La partita: carta di tiro, tabellone, tiri sbagliati e tabellino ---------- */
   // Ogni controllo è un tiro sul mezzo campo: i Blocker fuori dall'arco (da tre), i Major dentro (da due).
-  // Il pallone è un canestro (superato), la ✕ un errore (da sistemare), il ? tratteggiato un tiro non verificabile.
+  // Il pallone è un canestro (superato), la ✕ un ferro (verifica non superata), le parentesi </> una palla persa
+  // (errore nel test: il codice si è fermato prima di verificare), il ? tratteggiato un tiro non verificabile.
 
   const ICON = {
     ball: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.5" fill="#ff7a1f" stroke="#12163a" stroke-width="2.5"/><path d="M20 1.5v37M1.5 20h37M7 7c8 7 8 19 0 26M33 7c-8 7-8 19 0 26" fill="none" stroke="#12163a" stroke-width="2"/></svg>',
     miss: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="5" fill="#fff" stroke="#b3151b" stroke-width="3"/><path d="M11 11l18 18M29 11L11 29" stroke="#b3151b" stroke-width="6" stroke-linecap="round"/></svg>',
     void: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.5" fill="#fff" stroke="#12163a" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M15 15.5a5 5 0 118 4c-2 1.4-3 2.2-3 4.5M20 28.5v.1" stroke="#12163a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+    // Palla persa: il test si è fermato prima del tiro. Le parentesi del codice dicono che il problema è nel test.
+    lost: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="5" fill="#12163a" stroke="#12163a" stroke-width="3"/><path d="M15 12l-7 8 7 8M25 12l7 8-7 8M22.5 10l-5 20" fill="none" stroke="#ffb27a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     wait: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17" fill="rgba(255,255,255,0.55)" stroke="#12163a" stroke-width="2.5" stroke-dasharray="3 5"/></svg>',
   };
   const shotIcon = (st) =>
-    st === "passed" ? ICON.ball : st === "failed" || st === "broken" ? ICON.miss : st === "pending" || st === "running" ? ICON.wait : ICON.void;
+    st === "passed" ? ICON.ball : st === "failed" ? ICON.miss : st === "broken" ? ICON.lost : st === "pending" || st === "running" ? ICON.wait : ICON.void;
 
   // Mezzo campo, 1500 × 1600 unità: canestro in (750, 157), arco da tre di raggio 675.
   const COURT_SVG =
@@ -1743,6 +1755,7 @@
       <ul class="qlp-court-key">
         <li><span class="qlp-key-icon">${ICON.ball}</span>${esc(T.court.made)}</li>
         <li><span class="qlp-key-icon">${ICON.miss}</span>${esc(T.court.missed)}</li>
+        ${tests.some((t) => Object.values(t.browsers || {}).includes("broken")) ? `<li><span class="qlp-key-icon">${ICON.lost}</span>${esc(T.court.lost)}</li>` : ""}
         <li><span class="qlp-key-icon">${ICON.void}</span>${esc(T.court.void)}</li>
         <li><button type="button" class="qlp-legend-link" aria-haspopup="dialog">${esc(T.legendMore)}</button></li>
       </ul>`;

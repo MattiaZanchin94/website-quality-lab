@@ -301,7 +301,8 @@
 .qlp-icon { display: inline-block; width: 22px; height: 22px; text-align: center; font-weight: 700; }
 .qlp-icon svg { display: block; width: 100%; height: 100%; }
 .qlp-t-passed .qlp-icon { color: var(--qlp-ok); }
-.qlp-t-failed .qlp-icon, .qlp-t-broken .qlp-icon { color: var(--qlp-ko); }
+.qlp-t-failed .qlp-icon { color: var(--qlp-ko); }
+.qlp-t-broken .qlp-icon { color: var(--qlp-ink); }
 .qlp-t-skipped .qlp-icon { color: var(--qlp-muted); }
 .qlp-t-skipped .qlp-name { color: var(--qlp-muted); }
 
@@ -378,7 +379,9 @@
   font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 0;
   color: var(--qlp-ok); background: var(--qlp-ok-bg);
 }
-.qlp-b-failed, .qlp-b-broken { color: var(--qlp-ko); background: var(--qlp-ko-bg); }
+.qlp-b-failed { color: var(--qlp-ko); background: var(--qlp-ko-bg); }
+/* Errore nel test (palla persa): blu notte, per distinguerlo dalla verifica non superata in rosso. */
+.qlp-b-broken { color: #fff; background: var(--qlp-ink); }
 .qlp-b-skipped { color: var(--qlp-muted); background: #f1f2f4; }
 @media (max-width: 600px) {
   /* Su mobile: nome e durata sulla prima riga, i browser sotto il nome. */
