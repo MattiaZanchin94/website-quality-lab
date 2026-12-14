@@ -34,6 +34,6 @@ public partial class WebsiteAvailabilityTests : QualityLabTest
 
         // ...e la home deve mostrare davvero il suo contenuto: il titolo principale e il testo.
         // È il controllo più importante: è la prima pagina che vede chi arriva sul sito.
-        await ExpectPageShowsContentAsync("Software testing");
+        await ExpectPageShowsContentAsync(HomeHeading);
     }
 }

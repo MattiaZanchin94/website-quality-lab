@@ -21,6 +21,12 @@ public abstract partial class QualityLabTest : PageTest
 {
     protected const string BaseUrl = "https://mattiazanchin.com";
 
+    /// <summary>
+    /// Il titolo principale (H1) della Home, come lo vede il visitatore. Lo usano il controllo di disponibilità
+    /// e quello del menu «Home»: quando cambia lo slogan della Home, si aggiorna solo qui.
+    /// </summary>
+    protected const string HomeHeading = "Il tuo prossimo bug lo trovo io. Prima dei tuoi utenti.";
+
     // Nomi in inglese per la versione /en/ del sito, salvati come label Allure.
     // Si usano con [AllureLabel(NameEn, "...")] su un test o [AllureLabel(FeatureEn, "...")] su una classe.
     protected const string NameEn = "name_en";
