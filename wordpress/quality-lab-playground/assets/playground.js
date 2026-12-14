@@ -45,8 +45,14 @@
       chartTitle: "Durata per browser",
       chartTitleMobile: "Durata per dispositivo",
       resultsTitle: "Risultati dell'ultima esecuzione",
-      casesTitle: (n) => `Casi di test (${n})`,
+      casesTitle: (n) => `Tutti i controlli (${n})`,
       legendTypes: "Tipologia di test",
+      legendTitle: "Come si legge la partita",
+      legendMore: "Tutta la legenda",
+      legendHint: "Prima volta qui? Parti da qui: in un minuto capisci come si legge il campo.",
+      legendHintClose: "Nascondi il suggerimento",
+      legendIntro: "Ogni pallone sul campo è un controllo del sito. Il simbolo dice com'è andato; la posizione dice quanto è importante: i più importanti si tirano da tre.",
+      legendScore: "Il punteggio",
       legendPriorities: "Priorità",
       slowest: "il più lento",
       chartNote: "I browser vengono controllati contemporaneamente, ognuno su un computer separato: la verifica dura quanto il browser più lento.",
@@ -80,13 +86,57 @@
         seo: "I segnali che Google e i social leggono per capire e mostrare le pagine.",
       },
       areasLabel: "Scegli il campetto",
-      // Apertura della pagina: il racconto del villaggio dei test.
-      heroEyebrow: "Il villaggio dei miei test",
-      heroTitle: "Il mio sito in allenamento, come uno sportivo.",
+      // Apertura della pagina: il racconto della palestra dei test.
+      heroEyebrow: "Quality Lab",
+      heroTitle: "Il mio sito si allena ogni giorno.",
       heroStory: [
-        "A Barcellona c'è la Ciutat Esportiva: un unico centro dove si allenano tutte le squadre del club, dai ragazzi della Masia alla prima squadra. In Inghilterra la federazione ha fatto lo stesso con St George's Park, la casa delle nazionali inglesi, e in Italia la Fiorentina con il Viola Park.",
-        "Questo è il mio, in versione testing. Ogni campetto è una parte del sito e i test sono le partite: si giocano più volte al giorno, su 9 browser e dispositivi. I risultati sono quelli veri, anche quando una partita va male. E il calcio d'inizio puoi darlo tu.",
+        "Come in palestra: gli stessi tiri, ripetuti più volte al giorno su 9 browser e dispositivi. Ogni controllo è un tiro: canestro se il sito fa quello che deve, errore se no. I risultati sono quelli veri, anche quando la palla non entra. E la palla a due puoi alzarla tu.",
       ],
+      // La carta di tiro: un tiro sul campo per ogni controllo. Da tre i Blocker, da due i Major.
+      court: {
+        label: "Carta di tiro: un tiro per ogni controllo, da tre i Blocker e da due i Major",
+        site: "Sito",
+        bug: "Bug",
+        made: "Canestro: superato",
+        missed: "Errore: da sistemare",
+        void: "Non verificabile",
+        zone: { blocker: "Da tre (Blocker)", major: "Da due (Major)" },
+        state: {
+          passed: "canestro, controllo superato",
+          failed: "errore, da sistemare",
+          broken: "errore, da sistemare",
+          skipped: "non verificabile",
+          running: "in corso",
+          pending: "in attesa",
+        },
+        line: (name, made, total) => `${name}: ${made} canestri su ${total} tiri.`,
+        // Tabellone da palazzetto: punti (3 per i Blocker, 2 per i Major), quarti, falli e cronometro.
+        led: {
+          label: (site, bug) => `Tabellone: Sito ${site}, Bug ${bug}`,
+          points: "punti",
+          clock: "Tempo di gioco",
+          period: "Quarti",
+          periodOne: "Quarto",
+          fouls: "Falli",
+          foulsHint: "Falli: tiri fermati dalla protezione anti-bot dell'hosting. Non contano nel punteggio.",
+          rules: "Un punto per ogni controllo: al Sito se è superato, ai Bug se va sistemato.",
+          periodsTitle: "Punti per quarto",
+          total: "Tot.",
+        },
+        postponed: (name) => `${name}: partita rinviata. La protezione anti-bot dell'hosting ha fermato il browser di test: non è un errore del sito.`,
+        missedTitle: "Tiri sbagliati",
+        noMisses: "Nessun tiro sbagliato: percorso netto.",
+        missedHint: "Tocca un tiro per vederlo sul campo.",
+      },
+      box: {
+        title: "Il tabellino",
+        intro: "Ogni dispositivo gioca la sua partita. I tiri da tre sono i controlli Blocker: se li sbagli, il sito ha un problema serio. Quelli da due sono i Major: importanti, ma si continua a giocare.",
+        cols: ["Dispositivo", "Punti Sito – Bug", "Da tre", "Da due", "Durata"],
+        score: (site, bugs) => `${site} – ${bugs}`,
+        of: (a, b) => `${a} su ${b}`,
+        postponed: "Rinviata",
+        open: (name) => `Apri la carta di tiro di ${name}`,
+      },
       statusLabel: "Stato del sito",
       // Legenda: i tre esiti possibili di un controllo.
       legendStates: "Esito",
@@ -146,7 +196,7 @@
       tabsLabel: "Scegli il browser",
       tabsLabelMobile: "Scegli il dispositivo",
       noResults: "Nessun risultato ancora per questo browser: avvia i controlli per ottenerli.",
-      runOn: (name) => `Avvia i controlli su ${name}`,
+      runOn: (name) => `Palla a due su ${name}`,
       passed: "superato",
       notVerifiable: "non verificabile",
       blockedNote: (n) => `${n === 1 ? "1 controllo non verificabile" : `${n} controlli non verificabili`}: la protezione anti-bot dell'hosting ha bloccato il browser di test con un CAPTCHA. Non è un errore del sito.`,
@@ -165,16 +215,17 @@
       allPriorities: "Tutte",
       priorities: {
         blocker: [
-          "Blocker, cartellino rosso: se fallisce, il sito o una sua funzione principale non è utilizzabile",
-          "cartellino rosso: se fallisce, il sito ha un problema serio e la partita si ferma",
+          "Blocker, tiro da tre: se è un errore, il sito o una sua funzione principale non è utilizzabile",
+          "tiro da tre: se è un errore, il sito ha un problema serio",
         ],
         major: [
-          "Major, cartellino giallo: importante, ma un errore non impedisce di usare il sito",
-          "cartellino giallo: importante, si gioca ancora ma va sistemato",
+          "Major, tiro da due: importante, ma un errore non impedisce di usare il sito",
+          "tiro da due: importante, si gioca ancora ma va sistemato",
         ],
       },
       other: "Altro",
-      runNow: "Avvia i controlli ora",
+      runNow: "Palla a due: avvia i controlli",
+      kickoff: (min) => `Gioca una partita vera: i controlli partono adesso sul sito e la segui qui, in circa ${min === 1 ? "1 minuto" : `${min} minuti`}.`,
       // Il Playground è un campetto: una partita alla volta, poi una pausa per pulire il parquet.
       running: "Partita in corso…",
       availableIn: (min) => `Pulizia del parquet: libero tra ${min} min`,
@@ -188,30 +239,30 @@
       whyCleaning: (min) =>
         `Una partita ogni ${min} minuti, uguale per tutti i visitatori: tra una partita e l'altra si pulisce il parquet, così il sito non si affatica e il campetto resta aperto a tutti.`,
       live: {
-        starting: "Richiesta inviata",
-        setup: "Preparazione dei browser",
-        tests: (done, total) => `Verifica in corso: ${done} di ${total} controlli completati`,
-        other: "Verifica in corso",
-        publish: "Pubblicazione dei risultati",
-        runningNow: "In esecuzione",
-        on: "su",
+        title: "In campo ora",
+        steps: ["Preparazione del campo", "Riscaldamento", "Partita", "Fine partita"],
+        stepsLabel: "Fasi della partita",
+        arrive: "Si accendono le luci ed entrano i giocatori: la richiesta è arrivata a GitHub, che fa partire i controlli.",
+        bench: "I giocatori aspettano a bordo campo: c'è ancora un'altra partita in corso, questa comincia subito dopo.",
+        wheel: "I giocatori fanno la ruota mentre GitHub accende i browser che giocheranno la partita. Di solito ci vuole circa un minuto.",
+        between: "Il prossimo tiro sta per partire.",
+        publish: "Fine partita: i risultati vanno sul tabellone. Ancora qualche secondo.",
+        other: "La partita si gioca sull'altra sezione: qui i risultati restano quelli dell'ultima volta.",
+        now: "Controllo in corso",
+        shooting: "Tiro in corso",
+        on: (list) => `su ${list}`,
+        tests: (done, total) => `${done} di ${total} controlli giocati`,
         pending: "in attesa",
         running: "in esecuzione",
-        progressLabel: "Avanzamento della verifica",
+        progressLabel: "Avanzamento della partita",
+        announceNow: (title) => `Controllo in corso: ${title}`,
+        announceShot: (made, title, where) => (made ? `Canestro: «${title}» su ${where} è passato` : `Ferro: «${title}» su ${where} non è passato`),
       },
       // Ogni controllo che finisce durante una partita è un tiro: canestro se passa, ferro se no.
       shot: {
-        made: (title, where) => `🏀 Canestro! «${title}» su ${where}`,
-        missed: (title, where) => `🔔 Ferro! «${title}» su ${where} non è passato`,
+        made: (title, where) => `Canestro! «${title}» su ${where}`,
+        missed: (title, where) => `Ferro! «${title}» su ${where} non è passato`,
         score: (made, missed) => `Canestri ${made} · Ferri ${missed}`,
-        // Didascalia tra un tiro e l'altro: segue le fasi dell'esecuzione su GitHub.
-        phase: {
-          starting: "📨 Richiesta inviata: il giocatore entra in campo",
-          waiting: "⏳ In coda: aspetta a bordo campo la fine della partita precedente",
-          setup: "🔧 Riscaldamento: GitHub prepara i browser",
-          playing: (title, where) => `▶ In campo: «${title}» su ${where}`,
-          publish: "🏁 Fine partita: pubblicazione dei risultati",
-        },
       },
       steps: {
         starting: "Richiesta inviata",
@@ -255,8 +306,14 @@
       chartTitle: "Duration per browser",
       chartTitleMobile: "Duration per device",
       resultsTitle: "Latest run results",
-      casesTitle: (n) => `Test cases (${n})`,
+      casesTitle: (n) => `All checks (${n})`,
       legendTypes: "Test type",
+      legendTitle: "How to read the game",
+      legendMore: "Full legend",
+      legendHint: "First time here? Start here: in a minute you'll know how to read the court.",
+      legendHintClose: "Hide the tip",
+      legendIntro: "Every ball on the court is a check of the site. The symbol tells how it went; the position tells how much it matters: the most important ones are three-pointers.",
+      legendScore: "The score",
       legendPriorities: "Priority",
       slowest: "the slowest",
       chartNote: "The browsers are checked at the same time, each on a separate computer: the run lasts as long as the slowest browser.",
@@ -289,12 +346,54 @@
         seo: "The signals Google and social networks read to understand and show the pages.",
       },
       areasLabel: "Choose the court",
-      heroEyebrow: "The village of my tests",
-      heroTitle: "My website in training, like an athlete.",
+      heroEyebrow: "Quality Lab",
+      heroTitle: "My website trains every day.",
       heroStory: [
-        "Barcelona has the Ciutat Esportiva: one place where every team of the club trains, from the La Masia youngsters to the first team. In England the FA did the same with St George's Park, home of the England national teams, and in Italy Fiorentina did it with the Viola Park.",
-        "This is mine, for testing. Each court is a part of the site and the tests are the games: they're played several times a day, on 9 browsers and devices. The results are the real ones, even when a game goes badly. And you can take the kick-off.",
+        "Like at the gym: the same shots, repeated several times a day on 9 browsers and devices. Every check is a shot: a basket if the site does what it should, a miss if it doesn't. The results are the real ones, even when the ball doesn't go in. And you can take the tip-off.",
       ],
+      court: {
+        label: "Shot chart: one shot for each check, Blockers are three-pointers and Majors two-pointers",
+        site: "Site",
+        bug: "Bugs",
+        made: "Basket: passed",
+        missed: "Miss: needs fixing",
+        void: "Can't be verified",
+        zone: { blocker: "Three-pointer (Blocker)", major: "Two-pointer (Major)" },
+        state: {
+          passed: "basket, check passed",
+          failed: "miss, needs fixing",
+          broken: "miss, needs fixing",
+          skipped: "can't be verified",
+          running: "running",
+          pending: "waiting",
+        },
+        line: (name, made, total) => `${name}: ${made} baskets out of ${total} shots.`,
+        led: {
+          label: (site, bug) => `Scoreboard: Site ${site}, Bugs ${bug}`,
+          points: "points",
+          clock: "Game time",
+          period: "Quarters",
+          periodOne: "Quarter",
+          fouls: "Fouls",
+          foulsHint: "Fouls: shots stopped by the hosting's anti-bot protection. They don't count towards the score.",
+          rules: "One point for every check: to the Site if it passes, to the Bugs if it needs fixing.",
+          periodsTitle: "Points per quarter",
+          total: "Tot.",
+        },
+        postponed: (name) => `${name}: game postponed. The hosting's anti-bot protection stopped the test browser: it's not a site error.`,
+        missedTitle: "Missed shots",
+        noMisses: "No missed shots: a clean game.",
+        missedHint: "Tap a shot to see it on the court.",
+      },
+      box: {
+        title: "The box score",
+        intro: "Every device plays its own game. Three-pointers are the Blocker checks: miss one and the site has a serious problem. Two-pointers are the Majors: important, but the game goes on.",
+        cols: ["Device", "Points Site – Bugs", "Threes", "Twos", "Duration"],
+        score: (site, bugs) => `${site} – ${bugs}`,
+        of: (a, b) => `${a} of ${b}`,
+        postponed: "Postponed",
+        open: (name) => `Open the shot chart for ${name}`,
+      },
       statusLabel: "Site status",
       legendStates: "Result",
       states: {
@@ -351,7 +450,7 @@
       tabsLabel: "Choose the browser",
       tabsLabelMobile: "Choose the device",
       noResults: "No results yet for this browser: run the checks to get them.",
-      runOn: (name) => `Run the checks on ${name}`,
+      runOn: (name) => `Tip-off on ${name}`,
       passed: "passed",
       notVerifiable: "not verifiable",
       blockedNote: (n) => `${n === 1 ? "1 check" : `${n} checks`} could not be verified: the host's anti-bot protection blocked the test browser with a CAPTCHA. This is not a site error.`,
@@ -370,16 +469,17 @@
       allPriorities: "All",
       priorities: {
         blocker: [
-          "Blocker, red card: if it fails, the site or one of its main functions can't be used",
-          "red card: if it fails, the site has a serious problem and the game stops",
+          "Blocker, three-pointer: if it's a miss, the site or one of its main functions can't be used",
+          "three-pointer: if it's a miss, the site has a serious problem",
         ],
         major: [
-          "Major, yellow card: important, but a failure doesn't stop people from using the site",
-          "yellow card: important, the game goes on but it needs fixing",
+          "Major, two-pointer: important, but a miss doesn't stop people from using the site",
+          "two-pointer: important, the game goes on but it needs fixing",
         ],
       },
       other: "Other",
-      runNow: "Run the checks now",
+      runNow: "Tip-off: run the checks",
+      kickoff: (min) => `Play a real game: the checks start now on the site and you follow it here, in about ${min === 1 ? "1 minute" : `${min} minutes`}.`,
       running: "Game in progress…",
       availableIn: (min) => `Mopping the court: free in ${min} min`,
       courtBusy: "The court is busy: a game is on. When it ends, you can play too; meanwhile, you can follow it below.",
@@ -391,28 +491,29 @@
       whyCleaning: (min) =>
         `One game every ${min} minutes, the same for every visitor: between games the court gets mopped, so the site doesn't get tired and the court stays open to everyone.`,
       live: {
-        starting: "Request sent",
-        setup: "Preparing the browsers",
-        tests: (done, total) => `Checking the site: ${done} of ${total} checks done`,
-        other: "Check in progress",
-        publish: "Publishing the results",
-        runningNow: "Running",
-        on: "on",
+        title: "On court now",
+        steps: ["Getting the court ready", "Warm-up", "Game", "Game over"],
+        stepsLabel: "Stages of the game",
+        arrive: "The lights come on and the players walk in: the request reached GitHub, which starts the checks.",
+        bench: "The players wait courtside: another game is still on, this one starts right after.",
+        wheel: "The players run the layup lines while GitHub starts the browsers that will play the game. It usually takes about a minute.",
+        between: "The next shot is about to go up.",
+        publish: "Game over: the results go up on the scoreboard. A few more seconds.",
+        other: "The game is being played in the other section: the results here stay those of last time.",
+        now: "Check in progress",
+        shooting: "Shot in the air",
+        on: (list) => `on ${list}`,
+        tests: (done, total) => `${done} of ${total} checks played`,
         pending: "waiting",
         running: "running",
-        progressLabel: "Run progress",
+        progressLabel: "Game progress",
+        announceNow: (title) => `Check in progress: ${title}`,
+        announceShot: (made, title, where) => (made ? `Basket: “${title}” on ${where} passed` : `Off the rim: “${title}” on ${where} didn't pass`),
       },
       shot: {
-        made: (title, where) => `🏀 Swish! “${title}” on ${where}`,
-        missed: (title, where) => `🔔 Off the rim! “${title}” on ${where} didn't pass`,
+        made: (title, where) => `Swish! “${title}” on ${where}`,
+        missed: (title, where) => `Off the rim! “${title}” on ${where} didn't pass`,
         score: (made, missed) => `Baskets ${made} · Rims ${missed}`,
-        phase: {
-          starting: "📨 Request sent: the player walks onto the court",
-          waiting: "⏳ Queued: waiting courtside for the previous game to end",
-          setup: "🔧 Warming up: GitHub is preparing the browsers",
-          playing: (title, where) => `▶ On court: “${title}” on ${where}`,
-          publish: "🏁 Game over: publishing the results",
-        },
       },
       steps: {
         starting: "Request sent",
@@ -438,6 +539,7 @@
     lastFunctionalSection: "desktop", // sezione a cui tornare passando da Sicurezza a Funzionalità
     view: "all", // scheda selezionata: "all" oppure un browser o dispositivo della sezione
     priority: "all", // filtro dei controlli: "all", "blocker" oppure "major"
+    shot: {}, // tiro scelto sulla carta di tiro, per campetto (chiave del controllo)
     openGroups: {}, // gruppi aperti o chiusi a mano dal visitatore (chiave: campetto|sezione|scheda|gruppo)
   };
 
@@ -473,10 +575,12 @@
     showWhy: false, // spiegazione "Perché devo aspettare?" aperta
     live: { seen: {}, allDoneAt: null, shown: 0, target: 0, startedAt: 0, since: 0, lastFrame: 0 },
     shots: newShots(),
+    stage: newStage(), // il campo animato della partita seguita
+    spots: null, // posizione di tiro di ogni controllo nella vista aperta
   });
   // Tiri a canestro della partita seguita: già visti, in coda, punteggio.
   function newShots() {
-    return { seen: {}, results: {}, primed: false, queue: [], playing: false, last: null, lastAt: 0, node: null, dribble: null };
+    return { seen: {}, results: {}, primed: false, queue: [], playing: false, last: null, lastAt: 0, hold: {}, made: 0, missed: 0 };
   }
   // L'ordine delle schede nella pagina: Funzionalità, Sicurezza, Marketing, SEO.
   const courts = { functional: newCourt(), security: newCourt(), marketing: newCourt(), seo: newCourt() };
@@ -564,47 +668,9 @@
     return runs.length ? Math.max(...runs.map((r) => r.durationMs || 0)) : s.durationMs;
   }
 
-  // Grafico a barre: una barra per browser, tutte da zero, lunghezza proporzionale alla durata.
-  function renderChart(s) {
-    const rows = Object.keys(BROWSER_NAMES)
-      .filter((b) => s.runs && s.runs[b] && s.runs[b].durationMs)
-      .map((b) => {
-        const statuses = s.tests.filter((t) => t.browsers && b in t.browsers).map((t) => t.browsers[b]);
-        return {
-          b,
-          ms: s.runs[b].durationMs,
-          passed: statuses.filter((st) => st === "passed").length,
-          verified: statuses.filter((st) => st !== "skipped").length,
-          ok: statuses.every(isOk),
-        };
-      });
-    if (rows.length < 2) return "";
-    const max = Math.max(...rows.map((r) => r.ms));
-    return `<div class="qlp-chart">
-      <h4>${esc(isMobileSection() ? T.chartTitleMobile : T.chartTitle)}</h4>
-      ${rows
-        .map(
-          (r) => `<div class="qlp-bar-row">
-            <span class="qlp-bar-name">${BROWSER_NAMES[r.b]}</span>
-            <span class="qlp-bar-track"><span class="qlp-bar ${r.ms === max ? "qlp-bar-slowest" : ""}" style="width:${Math.max(4, (r.ms / max) * 100).toFixed(1)}%"></span></span>
-            <span class="qlp-bar-value">
-              <span class="qlp-res ${r.ok ? "qlp-ok" : "qlp-ko"}">${r.ok ? "✓" : "✗"} ${r.passed}/${r.verified}</span>
-              ${minutes(r.ms)}${r.ms === max ? ` · <em>${esc(T.slowest)}</em>` : ""}
-            </span>
-          </div>`,
-        )
-        .join("")}
-      <p class="qlp-chart-note">${esc(isMobileSection() ? T.chartNoteMobile : T.chartNote)}${
-        s.totalMs && s.totalMs > max ? " " + esc(T.overhead(minutes(s.totalMs - max))) : ""
-      }</p>
-      <button type="button" class="qlp-how-link" aria-haspopup="dialog">${esc(T.howTitle)}</button>
-    </div>`;
-  }
-
   // "skipped" = bloccato dalla protezione anti-bot: non verificabile, ma non è un errore del sito.
   const isOk = (status) => status === "passed" || status === "skipped";
 
-  const STATUS_ICON = { passed: "✓", failed: "✗", broken: "!", skipped: "–" };
 
   // Due sezioni: i browser per computer e i dispositivi emulati. Ogni voce mostrata (scheda, badge,
   // riga del grafico) raggruppa una o più configurazioni di summary.json: l'iPad comprende
@@ -748,7 +814,7 @@
   const priorityOf = (t) => (t.priority === "blocker" ? "blocker" : "major");
 
   function renderPriority(priority) {
-    return `<span class="qlp-prio qlp-prio-${priority}" title="${esc(T.priorities[priority][0])}"><span class="qlp-flag" aria-hidden="true"></span>${PRIORITY_NAMES[priority]}</span>`;
+    return `<span class="qlp-prio qlp-prio-${priority}" title="${esc(T.priorities[priority][0])}"><span class="qlp-pts qlp-pts-${priority}" aria-hidden="true">${priority === "blocker" ? 3 : 2}</span>${PRIORITY_NAMES[priority]}</span>`;
   }
 
   // Filtro per priorità: Tutte / Blocker / Major, con il numero di controlli di ciascuna.
@@ -768,12 +834,12 @@
 
   // Legenda come elenco: un tipo o una priorità per riga, con la sua spiegazione.
   // Legenda in due gruppi con il loro titolo: tipologia di test e priorità.
-  function renderLegend(s) {
+  function renderLegend(s, h = "h5") {
     const groups = [];
     // I tre esiti: verde, rosso e «non verificabile» (la protezione anti-bot ha bloccato il controllo).
     groups.push([
       T.legendStates,
-      ["passed", "failed", "skipped"].map((st) => [`<span class="qlp-state qlp-t-${st}"><span class="qlp-icon">${STATUS_ICON[st]}</span></span>`, T.states[st]]),
+      ["passed", "failed", "skipped"].map((st) => [`<span class="qlp-state">${shotIcon(st)}</span>`, T.states[st]]),
     ]);
     // Solo le tipologie presenti nella sezione (es. la Sicurezza non ha controlli Smoke).
     const types = Object.keys(TYPE_NAMES).filter((type) => s.tests.some((t) => t.type === type));
@@ -787,7 +853,7 @@
     return `<div class="qlp-legend">${groups
       .map(
         ([title, items]) => `<div class="qlp-legend-group">
-          <h5>${esc(title)}</h5>
+          <${h}>${esc(title)}</${h}>
           <ul>${items.map(([chip, text]) => `<li>${chip}<span>${esc(text)}</span></li>`).join("")}</ul>
         </div>`,
       )
@@ -840,6 +906,57 @@
     return dialog;
   }
 
+  // Finestra "Come si legge la partita": la legenda completa e le regole del punteggio, in un posto solo.
+  // Sotto il campo resta la mini-legenda dei tre simboli, che serve a colpo d'occhio.
+  let legendBox = null;
+  function legendDialog(s) {
+    if (!legendBox) {
+      legendBox = document.createElement("dialog");
+      legendBox.className = "qlp qlp-modal qlp-modal-legend";
+      legendBox.setAttribute("aria-labelledby", "qlp-legend-title");
+      legendBox.setAttribute("data-no-translation", "");
+      legendBox.addEventListener("click", (e) => {
+        if (e.target === legendBox) legendBox.close();
+      });
+      // La pagina si ridisegna mentre la finestra è aperta: alla chiusura il fuoco torna al pulsante nuovo.
+      legendBox.addEventListener("close", () => {
+        if (!document.activeElement || document.activeElement === document.body) {
+          const b = root.querySelector(".qlp-legend-btn");
+          if (b) b.focus();
+        }
+      });
+      document.body.appendChild(legendBox);
+    }
+    const L = T.court.led;
+    legendBox.innerHTML = `
+      <h3 id="qlp-legend-title" tabindex="-1">${esc(T.legendTitle)}</h3>
+      <p class="qlp-legend-intro">${esc(T.legendIntro)}</p>
+      ${renderLegend(s, "h4")}
+      <h4>${esc(T.legendScore)}</h4>
+      <p>${esc(L.rules)} ${esc(L.foulsHint)}</p>
+      <form method="dialog"><button type="submit" class="qlp-run">${esc(T.close)}</button></form>`;
+    return legendBox;
+  }
+  const legendIcon = () => svg(ICONS.info, 18);
+  // Alla prima visita, un suggerimento accanto al pulsante; sparisce per sempre quando si apre la legenda
+  // o lo si chiude. Si ricorda solo questo, nel browser del visitatore (nessun cookie, nessun dato personale).
+  const HINT_KEY = "qlp-legend-seen";
+  const hintSeen = () => {
+    try {
+      return localStorage.getItem(HINT_KEY) === "1";
+    } catch (e) {
+      return true; // memoria del browser non disponibile: meglio non mostrarlo a ogni visita
+    }
+  };
+  function hideHint() {
+    try {
+      localStorage.setItem(HINT_KEY, "1");
+    } catch (e) {
+      // niente da fare: il suggerimento sparisce comunque per questa visita
+    }
+    state.hintHidden = true;
+  }
+
   // Finestra ⓘ: spiegazione di un controllo in parole semplici (cosa verifica e perché conta).
   // Come "Come funziona?", è creata una volta sola e aggiunta a <body>.
   let explainBox = null;
@@ -882,7 +999,7 @@
     live.target = 0;
     live.startedAt = Date.now();
     live.since = since || 0;
-    if (c.shots) stopDribble(c.shots);
+    if (c.stage) stopStage(c);
     c.shots = newShots(); // nuova partita: punteggio da zero
   }
 
@@ -957,141 +1074,340 @@
     return Math.min(99, 95 + ((now - live.allDoneAt) / PUBLISH_MS) * 4); // pubblicazione: 95% → 99%
   }
 
-  function livePhaseText(info) {
-    const c = C();
-    if (c.phase === "starting") return T.live.starting;
-    if (c.phase === "refreshing") return T.live.publish;
-    if (c.waiting) return T.waiting;
-    if (!info || info.done + info.current.length === 0) return T.live.setup;
-    if (info.done >= info.total) return T.live.publish;
-    // L'esecuzione riguarda solo l'altra sezione: niente conteggio dei controlli di questa.
-    if (!info.checksTotal) return T.live.other;
-    return T.live.tests(info.checksDone, info.checksTotal);
+  // In che momento della partita siamo: le quattro fasi mostrate nel pannello e giocate sul campo.
+  // arrive: richiesta inviata, si accendono le luci ed entrano i giocatori. bench: in coda dietro un'altra partita.
+  // wheel: GitHub prepara i browser, i giocatori fanno la ruota. game: i controlli, un tiro ciascuno. end: pubblicazione.
+  function livePhase(c, info) {
+    if (c.phase === "starting") return "arrive";
+    if (c.phase === "refreshing") return "end";
+    if (!info) return "arrive"; // GitHub non mostra ancora l'esecuzione
+    if (c.waiting) return "bench";
+    if (info.done + info.current.length === 0) return "wheel";
+    if (info.done >= info.total) return "end";
+    return "game";
+  }
+  const STEP_OF = { arrive: 0, bench: 0, wheel: 1, game: 2, end: 3 };
+
+  // Il controllo da raccontare: quello del tiro in volo, altrimenti il primo in corso nella vista aperta.
+  function featuredCheck(c, info) {
+    const sh = c.shots;
+    if (sh.playing && sh.last && shotInView(sh.last.b)) {
+      const t = state.summary.tests.find((x) => x.key === sh.last.key);
+      if (t) return { t, browsers: [sh.last.b], shooting: true };
+    }
+    if (!info) return null;
+    const now = info.current.filter((x) => shotInView(x.b));
+    if (!now.length) return null;
+    const t = now[0].t;
+    return { t, browsers: now.filter((x) => x.t === t).map((x) => x.b), shooting: false };
   }
 
+  const browserList = (bs) =>
+    [...new Set(bs.map((b) => (isMobileSection() ? SHOT_NAMES[b] : BROWSER_NAMES[FAMILY_OF[b]] || SHOT_NAMES[b])))].join(", ");
+
+  // Il pannello "In campo ora": le fasi, il controllo in corso in parole semplici, l'avanzamento e l'ultimo tiro.
   function renderLiveProgress() {
     const c = C();
     const live = c.live;
     if (c.phase === "idle") return "";
     const info = liveInfo();
+    const phase = livePhase(c, info);
+    const step = STEP_OF[phase];
     const pct = Math.round(live.shown);
-    const now = info && info.current.length
-      ? `<p class="qlp-live-now"><span class="qlp-pulse"></span>${esc(T.live.runningNow)}: ${info.current
-          .filter((c) => FAMILY_OF[c.b]) // solo le configurazioni della sezione aperta
-          .slice(0, 2)
-          .filter((c, i, all) => all.findIndex((x) => x.t === c.t && FAMILY_OF[x.b] === FAMILY_OF[c.b]) === i)
-          .map((c) => `«${esc(titleOf(c.t))}» ${esc(T.live.on)} ${BROWSER_NAMES[FAMILY_OF[c.b]]}`)
-          .join(" · ")}</p>`
+    const steps = T.live.steps
+      .map((name, i) => {
+        const s = i < step ? "done" : i === step ? "now" : "todo";
+        return `<li class="qlp-step qlp-step-${s}"${i === step ? ' aria-current="step"' : ""}>${esc(name)}</li>`;
+      })
+      .join("");
+    let main;
+    const f = phase === "game" ? featuredCheck(c, info) : null;
+    if (f) {
+      const e = explainOf(f.t);
+      main = `<p class="qlp-now-kicker">${esc(f.shooting ? T.live.shooting : T.live.now)}</p>
+        <p class="qlp-now-title">${esc(titleOf(f.t))}</p>
+        <p class="qlp-now-meta">${esc(T.court.zone[priorityOf(f.t)])}${isCourtSection() ? "" : ` · ${esc(T.live.on(browserList(f.browsers)))}`}</p>
+        ${e ? `<p class="qlp-now-what">${esc(e.what)}</p>` : ""}`;
+    } else {
+      const text = phase === "arrive" ? T.live.arrive : phase === "bench" ? T.live.bench : phase === "wheel" ? T.live.wheel : phase === "end" ? T.live.publish : info && !info.checksTotal ? T.live.other : T.live.between;
+      main = `<p class="qlp-now-kicker">${esc(T.live.steps[step])}</p><p class="qlp-now-text">${esc(text)}</p>`;
+    }
+    const sh = c.shots;
+    countShots(c);
+    const last = sh.last && shotInView(sh.last.b) && !(sh.playing && f && f.shooting)
+      ? `<p class="qlp-now-last"><span class="qlp-now-last-icon">${shotIcon(sh.last.result)}</span>${esc((sh.last.result === "passed" ? T.shot.made : T.shot.missed)(sh.last.title, sh.last.where))}</p>`
       : "";
-    return `<div class="qlp-live">
-      <div class="qlp-live-head"><span class="qlp-live-phase">${esc(livePhaseText(info))}</span><span class="qlp-live-pct">${pct}%</span></div>
-      <div class="qlp-live-track" role="progressbar" aria-label="${esc(T.live.progressLabel)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
-        <span class="qlp-live-fill" style="width:${live.shown.toFixed(2)}%"></span>
+    const count = info && info.checksTotal ? T.live.tests(info.checksDone, info.checksTotal) : T.live.steps[step];
+    return `<section class="qlp-now" aria-label="${esc(T.live.title)}">
+      <div class="qlp-now-head"><span class="qlp-now-live"><span class="qlp-pulse"></span>${esc(T.live.title)}</span>
+        <ol class="qlp-steps" aria-label="${esc(T.live.stepsLabel)}">${steps}</ol></div>
+      <div class="qlp-now-main">${main}</div>
+      <div class="qlp-live">
+        <div class="qlp-live-head"><span class="qlp-live-phase">${esc(count)}</span><span class="qlp-live-pct">${pct}%</span></div>
+        <div class="qlp-live-track" role="progressbar" aria-label="${esc(T.live.progressLabel)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+          <span class="qlp-live-fill" style="width:${live.shown.toFixed(2)}%"></span>
+        </div>
+        <p class="qlp-live-score">${esc(T.shot.score(sh.made, sh.missed))}</p>
       </div>
-      ${now}
-      ${["starting", "queued", "in_progress"].includes(c.phase) || Object.keys(c.shots.results).length ? '<div class="qlp-shot-slot"></div>' : ""}
-    </div>`;
+      ${last}
+    </section>`;
   }
 
-  /* ---------- Tiri a canestro durante la partita ---------- */
-  // Ogni controllo che finisce su un browser è un tiro: se passa, canestro pulito; se non passa,
-  // la palla prende il ferro ed esce. Il riquadro è un elemento solo, che sopravvive ai ridisegni
-  // della pagina (ogni 5 secondi), così un'animazione in corso non riparte da capo.
+  /* ---------- La partita sul campo ---------- */
+  // Il campo grande è il palcoscenico: cinque giocatori visti dall'alto, come su una lavagna tattica.
+  // Il disegno (.qlp-stage) è un elemento solo per campetto, che sopravvive ai ridisegni della pagina
+  // (ogni 5 secondi), così un movimento in corso non riparte da capo. Coordinate del campo: 1500 × 1600.
 
   const SHOT_NAMES = {
     chromium: "Chrome", msedge: "Edge", firefox: "Firefox", webkit: "Safari",
     iphone: "iPhone", android: "Android", ipad: "iPad", ipadland: "iPad", fold: "Galaxy Fold",
   };
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HOOP = [750, 157];
+  const NUMBERS = [4, 6, 8, 10, 12];
+  // La fila della ruota, sull'ala destra: il primo parte in terzo tempo, poi torna in fondo dal lato sinistro.
+  const LINE = [[1110, 650], [1190, 765], [1270, 880], [1350, 995], [1430, 1110]];
+  // Dove aspettano i giocatori senza un tiro da fare: attorno al cerchio di metà campo.
+  const REST = [[560, 1320], [940, 1320], [750, 1490], [380, 1480], [1120, 1480]];
+  const BENCH = [[430, 1530], [590, 1530], [750, 1530], [910, 1530], [1070, 1530]];
+  const HUDDLE = [0, 1, 2, 3, 4].map((i) => {
+    const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+    return [750 + 135 * Math.cos(a), 1390 + 135 * Math.sin(a)];
+  });
+  const tr = ([x, y]) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  // Il tiratore sta appena dietro la sua posizione (rispetto al canestro), così il segnaposto resta visibile.
+  function shooterSpot([x, y]) {
+    const d = Math.hypot(x - HOOP[0], y - HOOP[1]) || 1;
+    return [Math.min(1445, Math.max(55, x + ((x - HOOP[0]) / d) * 112)), Math.min(1545, Math.max(55, y + ((y - HOOP[1]) / d) * 112))];
+  }
 
-  function shotWidget(c) {
-    const sh = c.shots;
-    if (!sh.node) {
-      sh.node = document.createElement("div");
-      sh.node.className = "qlp-shot";
-      sh.node.dataset.pose = "dribble";
-      sh.node.innerHTML = `
-        <svg viewBox="0 0 240 130" aria-hidden="true" focusable="false">
-          <line x1="0" y1="124" x2="240" y2="124" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
-          <line x1="210" y1="14" x2="210" y2="76" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-          <g class="qlp-shot-net" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.4" stroke-linecap="round">
-            <path d="M170 54 L177 82 M178 54 L181.5 82 M186 54 L186 82 M194 54 L190.5 82 M202 54 L195 82"/>
-            <path d="M170 54 L179.8 68 L177 82 M178 54 L173.5 68 L181.5 82 M178 54 L186.0 68 L181.5 82 M186 54 L179.8 68 L186 82 M186 54 L192.2 68 L186 82 M194 54 L186.0 68 L190.5 82 M194 54 L198.5 68 L190.5 82 M202 54 L192.2 68 L195 82" stroke-opacity="0.6"/>
-            <path d="M172.3 63.2 H199.7 M174.6 72.5 H197.4 M177.0 82.0 H195.0" stroke-opacity="0.5"/>
-          </g>
-          <line class="qlp-shot-rim" x1="168" y1="52" x2="204" y2="52" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+  function newStage() {
+    return { node: null, mode: null, busyUntil: 0, pos: [], anim: [], key: [], order: [0, 1, 2, 3, 4], wheel: null, ball: null, ballAt: null, checkedAt: 0 };
+  }
 
-          <!-- Il giocatore: palleggia in attesa, tira a ogni controllo, poi esulta o si dispera.
-               Le braccia cambiano con la "posa" (attributo data-pose sul riquadro). -->
-          <g class="qlp-player" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <g class="qlp-head"><circle cx="104" cy="76" r="6" fill="#ffffff" stroke="none"/></g>
-            <path d="M104 84 V104 M104 104 L99 123 M104 104 L110 123"/>
-            <path class="qlp-arms qlp-arms-dribble" d="M101 88 L92 99 M107 88 L113 97"/>
-            <path class="qlp-arms qlp-arms-gather" d="M101 88 L110 96 L114 92 M107 88 L116 93"/>
-            <path class="qlp-arms qlp-arms-shoot" d="M101 88 L97 66 M107 88 L112 66"/>
-            <path class="qlp-arms qlp-arms-cheer" d="M101 88 L89 65 M107 88 L120 65"/>
-            <path class="qlp-arms qlp-arms-sad" d="M101 88 L91 81 L98 75 M107 88 L117 81 L110 75"/>
-          </g>
-          <!-- Palla del palleggio (accanto al giocatore) e palla del tiro (in volo) -->
-          <g class="qlp-dribble-ball" style="transform: translate(89px, 106px)">
-            <circle r="7.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>
-            <path d="M-7.5 0 H7.5 M0 -7.5 V7.5" stroke="#7c2d12" stroke-width="1" fill="none"/>
-          </g>
-          <g class="qlp-shot-ball" style="transform: translate(105px, 57px); opacity: 0">
-            <circle r="7.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>
-            <path d="M-7.5 0 H7.5 M0 -7.5 V7.5" stroke="#7c2d12" stroke-width="1" fill="none"/>
-          </g>
-        </svg>
-        <div class="qlp-shot-text">
-          <p class="qlp-shot-caption"></p>
-          <p class="qlp-shot-score"></p>
-        </div>`;
+  function stageNode(c) {
+    const st = c.stage;
+    if (st.node) return st.node;
+    const players = NUMBERS.map(
+      (n) => `<g class="qlp-pl"><ellipse cx="10" cy="16" rx="56" ry="48" fill="rgba(0,0,0,0.28)"/>
+        <circle r="52" fill="#12163a" stroke="#fff" stroke-width="9"/>
+        <text y="19" text-anchor="middle" font-size="54" font-weight="800" fill="#fff">${n}</text></g>`,
+    ).join("");
+    st.node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    st.node.setAttribute("class", "qlp-stage");
+    st.node.setAttribute("viewBox", "0 0 1500 1600");
+    st.node.setAttribute("aria-hidden", "true");
+    st.node.setAttribute("focusable", "false");
+    st.node.innerHTML = `
+      <rect class="qlp-stage-dark" width="1500" height="1600" fill="#05071a" opacity="0"/>
+      <circle class="qlp-stage-ripple" cx="${HOOP[0]}" cy="${HOOP[1]}" r="40" fill="none" stroke-width="12" opacity="0"/>
+      <g class="qlp-stage-players">${players}</g>
+      <g class="qlp-stage-ball" style="transform:${tr([750, 1400])}; opacity:0">
+        <ellipse class="qlp-ball-shadow" cx="8" cy="22" rx="30" ry="16" fill="rgba(0,0,0,0.3)"/>
+        <g class="qlp-ball-body"><circle r="33" fill="#ff7a1f" stroke="#12163a" stroke-width="5"/>
+          <path d="M-33 0H33M0-33V33M-23-23Q0 0-23 23M23-23Q0 0 23 23" stroke="#12163a" stroke-width="4" fill="none"/></g>
+      </g>
+      <text class="qlp-stage-plus" x="${HOOP[0] + 70}" y="${HOOP[1] + 20}" font-size="64" font-weight="800" fill="#fff" stroke="#12163a" stroke-width="5" paint-order="stroke" opacity="0">+1</text>`;
+    st.pls = [...st.node.querySelectorAll(".qlp-pl")];
+    st.ballEl = st.node.querySelector(".qlp-stage-ball");
+    st.ballBody = st.node.querySelector(".qlp-ball-body");
+    // I giocatori partono fuori dal campo, sotto la linea di fondo.
+    st.pos = st.pls.map((_, i) => [690 + i * 30, 1700]);
+    st.pls.forEach((el, i) => (el.style.transform = tr(st.pos[i])));
+    return st.node;
+  }
+
+  function stopStage(c) {
+    const st = c.stage;
+    if (st && st.wheel) clearInterval(st.wheel);
+    c.stage = newStage();
+  }
+
+  const animated = (c) => c.stage.node && c.stage.node.isConnected && !reducedMotion() && c.stage.node.animate;
+
+  // Sposta un giocatore lungo un percorso (punti del campo); senza animazioni, ci va e basta.
+  function movePlayer(c, i, path, duration, delay = 0) {
+    const st = c.stage;
+    const el = st.pls[i];
+    const to = path[path.length - 1];
+    if (st.anim[i]) st.anim[i].cancel();
+    const from = st.pos[i];
+    st.pos[i] = to;
+    if (!animated(c)) {
+      el.style.transform = tr(to);
+      return;
     }
-    updateShotText(c);
-    return sh.node;
+    const a = el.animate([from, ...path].map((p) => ({ transform: tr(p) })), { duration, delay, easing: "ease-in-out", fill: "both" });
+    st.anim[i] = a;
+    a.finished
+      .then(() => {
+        el.style.transform = tr(to);
+        a.cancel();
+      })
+      .catch(() => {});
   }
+  const runTime = (a, b) => Math.min(1500, Math.max(450, dist(a, b) / 0.75));
 
-  // Il riquadro racconta solo la parte di partita che si sta guardando: la sezione aperta
-  // (es. Computer: Chrome, Edge, Firefox, Safari) e, se scelta, la scheda di un solo browser.
-  function shotInView(b) {
-    const f = FAMILY_OF[b];
-    return Boolean(f) && (state.view === "all" || state.view === f);
-  }
-
-  function updateShotText(c) {
-    const sh = c.shots;
-    if (!sh.node) return;
-    let made = 0;
-    let missed = 0;
-    for (const r of Object.values(sh.results)) {
-      if (!shotInView(r.b)) continue;
-      if (r.result === "passed") made++;
-      else missed++;
+  // La palla: posata, oppure in mano a un giocatore che palleggia.
+  function ballTo(c, p, dribble) {
+    const st = c.stage;
+    if (st.ball) st.ball.forEach((a) => a.cancel());
+    st.ball = null;
+    st.ballAt = p;
+    st.ballEl.style.opacity = p ? "1" : "0";
+    if (!p) return;
+    const at = [p[0] + 46, p[1] - 34];
+    st.ballEl.style.transform = tr(at);
+    if (dribble && animated(c)) {
+      st.ball = [st.ballBody.animate([{ transform: "scale(1)" }, { transform: "scale(0.82)" }, { transform: "scale(1)" }], { duration: 560, iterations: Infinity, easing: "ease-in-out" })];
     }
-    sh.made = made;
-    sh.missed = missed;
-    const shot = sh.last && shotInView(sh.last.b) ? sh.last : null;
-    const recent = shot && (sh.playing || Date.now() - sh.lastAt < 2500);
-    sh.node.querySelector(".qlp-shot-caption").textContent = recent
-      ? (shot.result === "passed" ? T.shot.made : T.shot.missed)(shot.title, shot.where)
-      : phaseCaption(c) || (shot ? (shot.result === "passed" ? T.shot.made : T.shot.missed)(shot.title, shot.where) : T.shot.phase.setup);
-    sh.node.querySelector(".qlp-shot-score").textContent = T.shot.score(made, missed);
   }
 
-  // Cosa sta facendo l'esecuzione su GitHub, con le parole del campetto.
-  function phaseCaption(c) {
-    if (c.phase === "starting") return T.shot.phase.starting;
-    if (c.phase === "refreshing") return T.shot.phase.publish;
-    if (c.waiting) return T.shot.phase.waiting;
-    const info = c === C() ? liveInfo() : null;
-    if (!info || info.done + info.current.length === 0) return T.shot.phase.setup;
-    const now = info.current.find((x) => shotInView(x.b));
-    if (now) return T.shot.phase.playing(titleOf(now.t), SHOT_NAMES[now.b] || now.b);
-    if (info.total && info.done >= info.total) return T.shot.phase.publish;
-    return null; // tra un controllo e l'altro resta l'ultimo tiro
+  function ripple(c, color) {
+    if (!animated(c)) return;
+    const r = c.stage.node.querySelector(".qlp-stage-ripple");
+    r.setAttribute("stroke", color);
+    r.animate([{ opacity: 0.95, transform: "scale(0.7)" }, { opacity: 0, transform: "scale(2.3)" }], { duration: 650, easing: "ease-out" });
+  }
+
+  // Fase 1: si accendono le luci (tre lampi) ed entrano i giocatori, uno alla volta, fino alla fila della ruota.
+  function enterArrive(c) {
+    const st = c.stage;
+    if (animated(c)) {
+      st.node.querySelector(".qlp-stage-dark").animate(
+        [{ opacity: 0.7 }, { opacity: 0.25, offset: 0.2 }, { opacity: 0.6, offset: 0.3 }, { opacity: 0.15, offset: 0.5 }, { opacity: 0.45, offset: 0.6 }, { opacity: 0 }],
+        { duration: 1400, easing: "ease-out" },
+      );
+    }
+    st.pls.forEach((_, i) => movePlayer(c, i, [[750, 1420], LINE[i]], 1900, 900 + i * 350));
+    ballTo(c, null);
+    st.order = [0, 1, 2, 3, 4];
+    st.busyUntil = Date.now() + 900 + 4 * 350 + 1900;
+    setTimeout(() => st === c.stage && st.mode === "arrive" && ballTo(c, LINE[0], true), st.busyUntil - Date.now());
+  }
+
+  // In coda dietro un'altra partita: seduti a bordo campo.
+  function enterBench(c) {
+    const st = c.stage;
+    if (st.wheel) clearInterval(st.wheel);
+    st.wheel = null;
+    st.pls.forEach((_, i) => movePlayer(c, i, [BENCH[i]], runTime(st.pos[i], BENCH[i])));
+    ballTo(c, null);
+    st.busyUntil = Date.now() + 1200;
+  }
+
+  // Fase 2: la ruota. Il primo della fila va in terzo tempo e segna, poi torna in fondo dal lato sinistro;
+  // la fila avanza di un posto e la palla passa al nuovo primo.
+  function enterWheel(c) {
+    const st = c.stage;
+    st.pls.forEach((_, j) => {
+      const i = st.order.indexOf(j);
+      movePlayer(c, j, [LINE[i]], runTime(st.pos[j], LINE[i]));
+    });
+    ballTo(c, LINE[0], true);
+    st.busyUntil = Date.now() + 1500;
+    if (reducedMotion()) return;
+    const PERIOD = 1800;
+    const lap = () => {
+      if (st !== c.stage || st.mode !== "wheel" || !animated(c)) return;
+      const front = st.order.shift();
+      st.order.push(front);
+      // Il tiratore: terzo tempo, poi il giro lungo fino in fondo alla fila.
+      movePlayer(c, front, [[930, 360], [810, 250], [560, 330], [300, 700], [560, 1180], LINE[4]], PERIOD * 2);
+      // Gli altri avanzano di un posto.
+      st.order.slice(0, 4).forEach((j, i) => movePlayer(c, j, [LINE[i]], 650, 250));
+      // La palla: in mano fino al terzo tempo, appoggio al tabellone, dentro, rimbalzo e passaggio al nuovo primo.
+      if (st.ball) st.ball.forEach((a) => a.cancel());
+      st.ball = null;
+      const p0 = [LINE[0][0] + 46, LINE[0][1] - 34];
+      const k = [
+        [p0, 0, 1], [[930, 330], 0.32, 1.05], [[800, 200], 0.42, 1.35], [[750, 157], 0.52, 0.75],
+        [[770, 250], 0.62, 1], [[960, 470], 0.8, 1.15], [p0, 1, 1],
+      ];
+      st.ballEl.animate(k.map(([p, offset]) => ({ transform: tr(p), offset })), { duration: PERIOD - 100, easing: "linear" });
+      st.ballBody.animate(k.map(([, offset, s]) => ({ transform: `scale(${s})`, offset })), { duration: PERIOD - 100, easing: "linear" });
+      setTimeout(() => st.mode === "wheel" && ripple(c, "#ffffff"), (PERIOD - 100) * 0.52);
+    };
+    if (st.wheel) clearInterval(st.wheel);
+    setTimeout(lap, 600);
+    st.wheel = setInterval(lap, PERIOD);
+  }
+
+  // Fase 3: la partita. Un giocatore per ogni controllo in corso, sulla sua posizione di tiro; gli altri a metà campo.
+  function placeGame(c, info) {
+    const st = c.stage;
+    const spots = c.spots || new Map();
+    const keys = [];
+    for (const x of (info && info.current) || []) {
+      const k = shotKey(x.t);
+      if (shotInView(x.b) && spots.has(k) && !keys.includes(k)) keys.push(k);
+    }
+    // Chi sta tirando resta dov'è; chi ha ancora il suo controllo in corso pure.
+    const busy = st.shooter != null ? st.shooter : -1;
+    st.key = st.key.map((k, i) => (i === busy || keys.includes(k) ? k : null));
+    for (const k of keys) {
+      if (st.key.includes(k)) continue;
+      // Il giocatore libero più vicino a quella posizione.
+      const target = shooterSpot(spots.get(k));
+      const free = [0, 1, 2, 3, 4].filter((i) => !st.key[i] && i !== busy).sort((a, b) => dist(st.pos[a], target) - dist(st.pos[b], target));
+      if (free.length) st.key[free[0]] = k;
+    }
+    let r = 0;
+    st.pls.forEach((_, i) => {
+      if (i === busy) return;
+      const target = st.key[i] ? shooterSpot(spots.get(st.key[i])) : REST[r++ % REST.length];
+      if (dist(st.pos[i], target) > 4) movePlayer(c, i, [target], runTime(st.pos[i], target));
+    });
+    // La palla al primo tiratore (palleggia in attesa che il suo controllo finisca).
+    if (busy < 0) {
+      const first = st.key.findIndex(Boolean);
+      const at = first >= 0 ? shooterSpot(spots.get(st.key[first])) : REST[0];
+      if (!st.ballAt || dist(st.ballAt, at) > 4) ballTo(c, at, true);
+    }
+  }
+
+  // Fase 4: fine partita, tutti a metà campo in cerchio.
+  function enterEnd(c) {
+    const st = c.stage;
+    st.key = [];
+    st.pls.forEach((_, i) => movePlayer(c, i, [HUDDLE[i]], runTime(st.pos[i], HUDDLE[i])));
+    ballTo(c, [720, 1370], false);
+  }
+
+  // A ogni fotogramma (al massimo 3 volte al secondo): la fase del campo segue quella dell'esecuzione.
+  function syncStage(c, info) {
+    const st = c.stage;
+    if (!st.node || !st.node.isConnected) return;
+    const now = Date.now();
+    if (now - st.checkedAt < 300) return;
+    st.checkedAt = now;
+    if (now < st.busyUntil) return;
+    const want = livePhase(c, info);
+    if (want !== st.mode) {
+      const from = st.mode;
+      st.mode = want;
+      if (want !== "wheel" && st.wheel) {
+        clearInterval(st.wheel);
+        st.wheel = null;
+      }
+      if (!from && want !== "arrive") {
+        // Pagina aperta a partita iniziata: i giocatori sono già in campo, si accendono solo le luci.
+        enterArrive(c);
+        st.mode = "arrive";
+        return;
+      }
+      if (want === "arrive") enterArrive(c);
+      else if (want === "bench") enterBench(c);
+      else if (want === "wheel") enterWheel(c);
+      else if (want === "end") enterEnd(c);
+      return;
+    }
+    if (want === "game" && !c.shots.playing) placeGame(c, info);
   }
 
   // Controlli finiti dall'ultimo aggiornamento: diventano tiri in coda.
+  // Finché il tiro non arriva al ferro, il segnaposto resta "in corso" (hold), così il risultato si scopre con il tiro.
   function collectShots(area, st) {
     const c = courts[area];
     const sh = c.shots;
@@ -1108,129 +1424,133 @@
         if (sh.seen[id]) continue;
         sh.seen[id] = true;
         // Pagina aperta a partita iniziata: i tiri già fatti contano nel punteggio, ma non si rigiocano.
-        if (sh.primed) fresh.push({ b, result, title: t ? titleOf(t) : key, where: SHOT_NAMES[b] || b });
+        if (sh.primed) fresh.push({ b, key, result, title: t ? titleOf(t) : key, where: SHOT_NAMES[b] || b });
       }
     }
     sh.primed = true;
-    updateShotText(c);
-    // Gli aggiornamenti arrivano ogni 5 secondi, anche con più tiri insieme: ne teniamo in coda
-    // al massimo 3, così l'animazione resta al passo con la partita.
-    sh.queue = sh.queue.concat(fresh).slice(-3);
+    countShots(c);
+    for (const s of fresh) if (!reducedMotion()) sh.hold[s.key] = (sh.hold[s.key] || 0) + 1;
+    sh.queue = sh.queue.concat(fresh);
+    // Gli aggiornamenti arrivano ogni 5 secondi, anche con più tiri insieme: ne teniamo in coda al massimo 4,
+    // così l'animazione resta al passo con la partita. I tiri saltati si scoprono subito.
+    while (sh.queue.length > 4) release(c, sh.queue.shift());
     playNextShot(c);
   }
 
-  // In attesa dei risultati il giocatore palleggia: si vede subito che la partita è iniziata,
-  // anche nel minuto in cui GitHub prepara le macchine e non ci sono ancora tiri.
-  function startDribble(c) {
-    const sh = c.shots;
-    if (sh.dribble || sh.playing || !sh.node || !sh.node.isConnected || reducedMotion() || !sh.node.animate) return;
-    sh.node.dataset.pose = "dribble";
-    const at = (y, easing) => ({ transform: `translate(89px, ${y}px)`, easing });
-    const arm = (y, easing) => ({ d: `path("M101 88 L92 ${y} M107 88 L113 97")`, easing });
-    const timing = { duration: 620, iterations: Infinity };
-    sh.dribble = [
-      // la palla scende fino a terra (pavimento meno il raggio) e torna alla mano
-      sh.node.querySelector(".qlp-dribble-ball").animate([at(106, "ease-in"), at(116.5, "ease-out"), at(106, "linear")], timing),
-      // la mano accompagna la palla (dove il browser lo permette: Safari la lascia ferma)
-      sh.node.querySelector(".qlp-arms-dribble").animate([arm(99, "ease-in"), arm(104, "ease-out"), arm(99, "linear")], timing),
-    ];
-  }
-  function stopDribble(sh) {
-    if (sh.dribble) sh.dribble.forEach((a) => a.cancel());
-    sh.dribble = null;
+  function release(c, shot) {
+    const h = c.shots.hold;
+    if (h[shot.key] > 1) h[shot.key]--;
+    else delete h[shot.key];
   }
 
+  function countShots(c) {
+    const sh = c.shots;
+    sh.made = 0;
+    sh.missed = 0;
+    for (const r of Object.values(sh.results)) {
+      if (!shotInView(r.b)) continue;
+      if (r.result === "passed") sh.made++;
+      else sh.missed++;
+    }
+  }
+
+  // Il pannello racconta solo la parte di partita che si sta guardando: la sezione aperta
+  // (es. Computer: Chrome, Edge, Firefox, Safari) e, se scelta, la scheda di un solo browser.
+  function shotInView(b) {
+    const f = FAMILY_OF[b];
+    return Boolean(f) && (state.view === "all" || state.view === f);
+  }
+
+  // Un tiro: il giocatore va sulla posizione del controllo (se non c'è già), tira, e la palla
+  // entra pulita (canestro, +1 al sito) oppure prende il ferro ed esce. Poi il segnaposto mostra l'esito.
   function playNextShot(c) {
     const sh = c.shots;
+    const st = c.stage;
     // I tiri degli altri browser o dispositivi (es. gli smartphone mentre si guarda Computer) non si giocano.
-    while (sh.queue.length && !shotInView(sh.queue[0].b)) sh.queue.shift();
+    while (sh.queue.length && !shotInView(sh.queue[0].b)) release(c, sh.queue.shift());
     if (sh.playing || !sh.queue.length) return;
     const shot = sh.queue.shift();
+    const spot = c.spots && c.spots.get(shot.key);
     sh.playing = true;
     sh.last = shot;
     sh.lastAt = Date.now();
-    updateShotText(c);
     const done = () => {
       sh.playing = false;
-      sh.lastAt = Date.now();
-      setTimeout(() => updateShotText(c), 2600); // dopo il tiro la didascalia torna a seguire la CI
-      setTimeout(() => {
-        playNextShot(c);
-        startDribble(c); // nessun altro tiro in coda: si torna a palleggiare
-      }, 300);
+      st.shooter = null;
+      release(c, shot);
+      if (c === C()) {
+        announce(T.live.announceShot(shot.result === "passed", shot.title, shot.where));
+        render();
+      }
+      setTimeout(() => playNextShot(c), 250);
     };
-    // Campetto non visibile o animazioni ridotte nelle preferenze del sistema: solo il testo.
-    if (!sh.node || !sh.node.isConnected || reducedMotion() || !sh.node.animate) {
-      setTimeout(done, 400);
+    if (!spot || !animated(c) || st.mode !== "game") {
+      setTimeout(done, 300);
       return;
     }
-    const node = sh.node;
-    const player = node.querySelector(".qlp-player");
-    const made = shot.result === "passed";
-
-    // 1. Si ferma e raccoglie la palla al petto, poi la alza sopra la testa, salta e la rilascia.
-    //    La palla resta tra le sue mani fino al rilascio, nel punto più alto del salto.
-    const DURATION = 1700;
-    stopDribble(sh);
-    node.dataset.pose = "gather";
-    setTimeout(() => node.isConnected && (node.dataset.pose = "shoot"), 170);
-    player.animate([{ transform: "translateY(0)" }, { transform: "translateY(-8px)" }, { transform: "translateY(0)" }], {
-      duration: 440, delay: 360, easing: "ease-out",
-    });
-
-    // 2. La palla: dal palleggio al petto (mani in avanti), sopra la testa (mani alzate),
-    //    su con il salto e, dal punto più alto, la parabola verso il ferro.
-    const at = (x, y, offset, opacity = 1) => ({ transform: `translate(${x}px, ${y}px)`, offset, opacity });
-    const RELEASE = 0.34; // istante del rilascio, in proporzione alla durata
-    const arc = (x1, y1, upto) =>
-      Array.from({ length: 10 }, (_, i) => {
-        const k = (i + 1) / 10;
-        return at(105 + (x1 - 105) * k, 50 + (y1 - 50) * k - 120 * k * (1 - k), RELEASE + (upto - RELEASE) * k);
-      });
-    const start = [at(89, 106, 0), at(115, 89, 0.1), at(105, 58, 0.22), at(105, 50, RELEASE)];
-    const frames = made
-      ? [...start, ...arc(186, 42, 0.66), at(186, 66, 0.78), at(186, 100, 0.9), at(186, 116, 1, 0)]
-      : [...start, ...arc(166, 40, 0.62), at(150, 18, 0.74), at(142, 112, 0.88), at(134, 100, 0.94), at(126, 114, 1, 0)];
-    const ball = node.querySelector(".qlp-shot-ball").animate(frames, { duration: DURATION, easing: "linear" });
-    if (made) {
-      node.querySelector(".qlp-shot-net").animate([{ transform: "scaleY(1)" }, { transform: "scaleY(1.3)" }, { transform: "scaleY(1)" }], {
-        duration: 380, delay: DURATION * 0.68, easing: "ease-out",
-      });
-    } else {
-      node.querySelector(".qlp-shot-rim").animate(
-        [{ transform: "rotate(0deg)" }, { transform: "rotate(-7deg)" }, { transform: "rotate(5deg)" }, { transform: "rotate(0deg)" }],
-        { duration: 360, delay: DURATION * 0.62, easing: "ease-out" },
-      );
-    }
-
-    // 3. Appena si vede com'è andata: esulta (braccia a V e due saltelli)
-    //    oppure si dispera (mani sulla testa, si abbassa e scuote la testa).
-    let reaction = null;
+    const from = shooterSpot(spot);
+    // Chi tira: il giocatore di quella posizione, altrimenti il più vicino.
+    let i = st.key.indexOf(shot.key);
+    if (i < 0) i = [0, 1, 2, 3, 4].sort((a, b) => dist(st.pos[a], from) - dist(st.pos[b], from))[0];
+    st.key[i] = shot.key;
+    st.shooter = i;
+    const walk = dist(st.pos[i], from) > 4 ? runTime(st.pos[i], from) : 0;
+    if (walk) movePlayer(c, i, [from], walk);
+    ballTo(c, null); // la palla riappare nelle sue mani al momento del tiro
+    render(); // il pannello mostra subito il tiro
     setTimeout(() => {
-      if (!node.isConnected) return;
-      node.dataset.pose = made ? "cheer" : "sad";
-      reaction = made
-        ? player.animate(
-            [0, -7, 0, -7, 0].map((y) => ({ transform: `translateY(${y}px)` })),
-            { duration: 900, easing: "ease-in-out" },
-          )
-        : Promise.all([
-            player.animate([{ transform: "translateY(0)" }, { transform: "translateY(4px)" }, { transform: "translateY(4px)" }], {
-              duration: 1000, easing: "ease-out",
-            }).finished,
-            node.querySelector(".qlp-head").animate(
-              [0, -14, 12, -10, 6, 0].map((deg) => ({ transform: `translateY(3px) rotate(${deg}deg)` })),
-              { duration: 1000, easing: "ease-in-out" },
-            ).finished,
-          ]);
-    }, DURATION * 0.66);
+      if (!st.node.isConnected) return done();
+      const made = shot.result === "passed";
+      const p0 = [from[0] + 46, from[1] - 34];
+      const steps = 12;
+      const end = made ? HOOP : [HOOP[0] + 28, HOOP[1] + 22];
+      const arc = Array.from({ length: steps + 1 }, (_, s) => {
+        const k = s / steps;
+        return { p: [p0[0] + (end[0] - p0[0]) * k, p0[1] + (end[1] - p0[1]) * k], k, h: 1 + 0.75 * Math.sin(Math.PI * k) };
+      });
+      const FLY = 950;
+      const tail = made
+        ? [{ p: HOOP, k: 1.12, h: 0.6, o: 0 }]
+        : [{ p: [HOOP[0] + 150, HOOP[1] + 170], k: 1.3, h: 1.2 }, { p: [HOOP[0] + 300, HOOP[1] + 420], k: 1.55, h: 1, o: 0 }];
+      const all = [...arc, ...tail];
+      const last = all[all.length - 1].k;
+      const total = FLY * last;
+      st.ballEl.style.opacity = "1";
+      st.ballEl.style.transform = tr(p0);
+      const a = st.ballEl.animate(all.map((f) => ({ transform: tr(f.p), opacity: f.o ?? 1, offset: f.k / last })), { duration: total, easing: "linear" });
+      st.ballBody.animate(all.map((f) => ({ transform: `scale(${f.h})`, offset: f.k / last })), { duration: total, easing: "linear" });
+      setTimeout(() => {
+        ripple(c, made ? "#ffffff" : "#ff5a5f");
+        if (made && animated(c))
+          st.node.querySelector(".qlp-stage-plus").animate(
+            [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(-20px)", offset: 0.25 }, { opacity: 0, transform: "translateY(-70px)" }],
+            { duration: 1000, easing: "ease-out" },
+          );
+      }, FLY);
+      a.finished
+        .catch(() => {})
+        .then(() => {
+          st.ballEl.style.opacity = "0";
+          st.ballAt = null;
+          setTimeout(done, 350);
+        });
+    }, walk + 150);
+  }
 
-    // 4. Finita la reazione si riprende a palleggiare (o si tira di nuovo, se ci sono altri risultati).
-    ball.finished
-      .then(() => new Promise((r) => setTimeout(r, 450)))
-      .then(() => (reaction && reaction.finished ? reaction.finished : reaction))
-      .catch(() => {})
-      .then(done);
+  // Una regione nascosta annuncia ai lettori di schermo il controllo in corso e i tiri, una volta sola.
+  let announcer = null;
+  let announced = "";
+  function announce(text) {
+    if (!announcer || !text || text === announced) return;
+    announced = text;
+    announcer.textContent = text;
+  }
+  function announcePhase(c, info) {
+    if (c.phase === "idle") return;
+    const phase = livePhase(c, info);
+    const f = phase === "game" ? featuredCheck(c, info) : null;
+    if (f && !f.shooting) announce(T.live.announceNow(titleOf(f.t)));
+    else if (phase !== "game") announce(T.live.steps[STEP_OF[phase]]);
   }
 
   // Animazione continua: a ogni passo la barra si avvicina al valore vero, senza mai tornare indietro.
@@ -1240,6 +1560,7 @@
     const live = c.live;
     if (c.phase === "idle") return;
     const info = liveInfo();
+    syncStage(c, info);
     live.target = Math.max(live.target, liveTarget(info));
     const now = Date.now();
     const dt = now - live.lastFrame; // millisecondi dall'ultimo aggiornamento
@@ -1327,17 +1648,270 @@
     };
   }
 
+  /* ---------- La partita: carta di tiro, tabellone, tiri sbagliati e tabellino ---------- */
+  // Ogni controllo è un tiro sul mezzo campo: i Blocker fuori dall'arco (da tre), i Major dentro (da due).
+  // Il pallone è un canestro (superato), la ✕ un errore (da sistemare), il ? tratteggiato un tiro non verificabile.
+
+  const ICON = {
+    ball: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.5" fill="#ff7a1f" stroke="#12163a" stroke-width="2.5"/><path d="M20 1.5v37M1.5 20h37M7 7c8 7 8 19 0 26M33 7c-8 7-8 19 0 26" fill="none" stroke="#12163a" stroke-width="2"/></svg>',
+    miss: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="5" fill="#fff" stroke="#b3151b" stroke-width="3"/><path d="M11 11l18 18M29 11L11 29" stroke="#b3151b" stroke-width="6" stroke-linecap="round"/></svg>',
+    void: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.5" fill="#fff" stroke="#12163a" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M15 15.5a5 5 0 118 4c-2 1.4-3 2.2-3 4.5M20 28.5v.1" stroke="#12163a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+    wait: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17" fill="rgba(255,255,255,0.55)" stroke="#12163a" stroke-width="2.5" stroke-dasharray="3 5"/></svg>',
+  };
+  const shotIcon = (st) =>
+    st === "passed" ? ICON.ball : st === "failed" || st === "broken" ? ICON.miss : st === "pending" || st === "running" ? ICON.wait : ICON.void;
+
+  // Mezzo campo, 1500 × 1600 unità: canestro in (750, 157), arco da tre di raggio 675.
+  const COURT_SVG =
+    '<svg class="qlp-court-lines" viewBox="0 0 1500 1600" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="#fff" stroke-width="10">' +
+    '<rect class="qlp-paint" x="505" y="5" width="490" height="575"/><path d="M570 580a180 180 0 00360 0"/>' +
+    '<path d="M90 0v298A675 675 0 001410 298V0"/><path d="M625 157a125 125 0 00250 0"/><path d="M0 1400h1500M570 1400a180 180 0 01360 0M570 1400a180 180 0 00360 0"/>' +
+    '<path d="M660 118h180" stroke-width="16"/><circle cx="750" cy="157" r="32" stroke="#ff7a1f" stroke-width="14"/><rect x="5" y="5" width="1490" height="1590"/></svg>';
+
+  // Posizioni dei tiri: archi concentrici attorno al canestro, i Blocker fuori dall'arco da tre, i Major dentro.
+  // Ogni arco ha una capienza; se i controlli sono di più, si dividono tra gli archi in proporzione.
+  const RINGS = {
+    blocker: [{ rx: 680, ry: 880, a0: 26, a1: 154, cap: 9 }, { rx: 690, ry: 1130, a0: 42, a1: 138, cap: 7 }],
+    major: [{ rx: 310, ry: 310, a0: 22, a1: 158, cap: 5 }, { rx: 520, ry: 520, a0: 12, a1: 168, cap: 7 }, { rx: 410, ry: 410, a0: 30, a1: 150, cap: 6 }],
+  };
+  function shotSpots(n, rings) {
+    // Si usano solo gli archi che servono (il più piccolo numero che contiene tutti i tiri),
+    // e i tiri si dividono tra loro in proporzione alla capienza.
+    let m = 1;
+    while (m < rings.length && rings.slice(0, m).reduce((a, r) => a + r.cap, 0) < n) m++;
+    const used = rings.slice(0, m);
+    const capTotal = used.reduce((a, r) => a + r.cap, 0);
+    let left = n;
+    const counts = used.map((r, i) => {
+      const k = i === m - 1 ? left : Math.min(left, Math.round((n * r.cap) / capTotal));
+      left -= k;
+      return k;
+    });
+    return used.flatMap((r, i) =>
+      Array.from({ length: counts[i] }, (_, j) => {
+        const k = counts[i] === 1 ? 0.5 : j / (counts[i] - 1);
+        const a = ((r.a0 + (r.a1 - r.a0) * k) * Math.PI) / 180;
+        return [750 + r.rx * Math.cos(a), 157 + r.ry * Math.sin(a)];
+      }),
+    );
+  }
+
+  // Esito di un controllo nella vista aperta (tutti i browser o uno solo), con lo stato in diretta se c'è una partita.
+  function shotState(t, info) {
+    let st = state.view === "all" ? t.status : t.browsers[state.view];
+    if (info && C().shots.hold[shotKey(t)]) return "running"; // il tiro è ancora in volo
+    if (!info && C().phase !== "idle") return "pending"; // partita appena chiesta: campo pulito
+    if (info) {
+      const shown = state.view === "all" ? info.families : [state.view];
+      const states = shown.map((f) => liveStateOf(info, t, f)).filter(Boolean);
+      if (states.includes("running")) return "running";
+      if (states.includes("pending")) return "pending";
+      if (states.length) st = states.includes("failed") ? "failed" : states.includes("skipped") ? "skipped" : "passed";
+    }
+    return st || "skipped";
+  }
+  const isMiss = (st) => st === "failed" || st === "broken";
+  const shotKey = (t) => t.key || t.title;
+
+  // Il tiro scelto (per campetto): quello toccato, altrimenti il primo errore, altrimenti il primo tiro.
+  function selectedShot(tests, info) {
+    const chosen = state.shot[currentArea()];
+    return (
+      tests.find((t) => shotKey(t) === chosen) ||
+      tests.find((t) => priorityOf(t) === "blocker" && isMiss(shotState(t, info))) ||
+      tests.find((t) => isMiss(shotState(t, info))) ||
+      tests[0]
+    );
+  }
+
+  function renderCourt(tests, info) {
+    const by = { blocker: tests.filter((t) => priorityOf(t) === "blocker"), major: tests.filter((t) => priorityOf(t) === "major") };
+    const sel = selectedShot(tests, info);
+    C().spots = new Map();
+    const marks = ["blocker", "major"].flatMap((p) => {
+      const spots = shotSpots(by[p].length, RINGS[p]);
+      return by[p].map((t, i) => {
+        const st = shotState(t, info);
+        const [x, y] = spots[i];
+        C().spots.set(shotKey(t), [x, y]);
+        const name = `${titleOf(t)}. ${T.court.zone[p]}: ${T.court.state[st] || st}`;
+        return `<button type="button" class="qlp-mk qlp-mk-${esc(st)}" data-shot="${esc(shotKey(t))}" aria-pressed="${t === sel}"
+          style="left:${((x / 1500) * 100).toFixed(2)}%;top:${((y / 1600) * 100).toFixed(2)}%" aria-label="${esc(name)}" title="${esc(name)}">${shotIcon(st)}</button>`;
+      });
+    });
+    return `<div class="qlp-court" data-court="${currentArea()}" role="group" aria-label="${esc(T.court.label)}">${COURT_SVG}${marks.join("")}</div>
+      <ul class="qlp-court-key">
+        <li><span class="qlp-key-icon">${ICON.ball}</span>${esc(T.court.made)}</li>
+        <li><span class="qlp-key-icon">${ICON.miss}</span>${esc(T.court.missed)}</li>
+        <li><span class="qlp-key-icon">${ICON.void}</span>${esc(T.court.void)}</li>
+        <li><button type="button" class="qlp-legend-link" aria-haspopup="dialog">${esc(T.legendMore)}</button></li>
+      </ul>`;
+  }
+
+  // Il tiro scelto, in parole: titolo, zona (da tre o da due), esito e, se serve, su quale dispositivo non è passato.
+  function renderShotInfo(tests, info) {
+    const t = selectedShot(tests, info);
+    if (!t) return "";
+    const st = shotState(t, info);
+    const p = priorityOf(t);
+    // Dove non è passato: il browser, oppure il dispositivo quando il browser ne ha più d'uno (es. iPhone e iPad).
+    const families = state.view === "all" ? Object.keys(t.failedVariants || {}) : [state.view];
+    const failed = families.flatMap((f) => {
+      const vs = (t.failedVariants && t.failedVariants[f]) || [];
+      return !vs.length ? [] : FAMILIES[f].length > 1 ? vs.map((v) => T.variantNames[v]) : [BROWSER_NAMES[f]];
+    });
+    const where = failed.length && isMiss(st) && !isCourtSection() ? ` · ${T.failedOn(failed.join(", "))}` : "";
+    return `<div class="qlp-shot-info" aria-live="polite">
+      <p class="qlp-shot-title">${esc(titleOf(t))}${explainOf(t) ? ` <button type="button" class="qlp-info" data-key="${esc(t.key)}" aria-haspopup="dialog" aria-label="${esc(T.explainButton(titleOf(t)))}" title="${esc(T.explainButton(titleOf(t)))}">i</button>` : ""}</p>
+      <p class="qlp-shot-zone">${esc(T.court.zone[p])}: ${esc(T.court.state[st] || st)}${esc(where)}</p>
+    </div>`;
+  }
+
+  // Punteggio semplice: 1 punto per controllo. Canestro: un punto al Sito. Errore: un punto ai Bug.
+  // Non verificabile: fallo, non conta. Così il tabellone dice gli stessi numeri del resto della pagina.
+  function score(cells) {
+    const r = { site: 0, bug: 0, fouls: 0 };
+    for (const [, st] of cells) {
+      if (st === "passed") r.site++;
+      else if (isMiss(st)) r.bug++;
+      else if (st === "skipped") r.fouls++;
+    }
+    return r;
+  }
+  const cellsOf = (tests, f) => tests.filter((t) => t.browsers && f in t.browsers).map((t) => [priorityOf(t), t.browsers[f]]);
+  const clock = (ms) => {
+    const sec = Math.round((ms || 0) / 1000);
+    return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+  };
+
+  // Tabellone: canestri del sito contro errori (bug) nella vista aperta. Sotto, gli stessi numeri come statistiche.
+  function renderScoreboard(d, pillClass, pillText, s) {
+    const verified = d.total - (d.skipped || 0);
+    const none = d.status === "unverified";
+    const name = state.view === "all" ? (isCourtSection() ? "Chrome" : isMobileSection() ? T.allDevices : T.allBrowsers) : BROWSER_NAMES[state.view];
+    const line = none ? T.court.postponed(name) : T.court.line(name, d.passed, verified);
+    // Un quarto per browser o dispositivo; nella scheda di uno solo, si accende il suo.
+    const fams = (s.browsers || []).filter((f) => s.tests.some((t) => t.browsers && f in t.browsers));
+    const shown = state.view === "all" ? fams : [state.view];
+    const per = fams.map((f) => [f, score(cellsOf(s.tests, f))]);
+    const tot = score(shown.flatMap((f) => cellsOf(s.tests, f)));
+    const L = T.court.led;
+    const num = (n) => (none ? "–" : n);
+    const current = state.view === "all" ? null : fams.indexOf(state.view) + 1;
+    const periods =
+      fams.length > 1
+        ? `<table class="qlp-periods">
+            <caption class="qlp-sr">${esc(L.periodsTitle)}</caption>
+            <thead><tr><td></td>${per.map(([f], i) => `<th scope="col"${state.view === f ? ' class="qlp-q-on"' : ""} title="${esc(BROWSER_NAMES[f])}">${i + 1}<span>${esc(BROWSER_NAMES[f])}</span></th>`).join("")}<th scope="col">${esc(L.total)}</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">${esc(T.court.site)}</th>${per.map(([f, r]) => `<td${state.view === f ? ' class="qlp-q-on"' : ""}>${r.site}</td>`).join("")}<td>${score(fams.flatMap((f) => cellsOf(s.tests, f))).site}</td></tr>
+              <tr><th scope="row">${esc(T.court.bug)}</th>${per.map(([f, r]) => `<td${state.view === f ? ' class="qlp-q-on"' : ""}>${r.bug}</td>`).join("")}<td>${score(fams.flatMap((f) => cellsOf(s.tests, f))).bug}</td></tr>
+            </tbody>
+          </table>`
+        : "";
+    return `<section class="qlp-score" aria-label="${esc(T.statusLabel)}">
+      <div class="qlp-led" role="group" aria-label="${esc(L.label(num(tot.site), num(tot.bug)))}">
+        <div class="qlp-led-team qlp-led-site">
+          <span class="qlp-led-name">${esc(T.court.site)}</span>
+          <span class="qlp-led-pts" aria-hidden="true">${num(tot.site)}</span>
+          <span class="qlp-led-small" title="${esc(L.foulsHint)}">${esc(L.fouls)} <b>${tot.fouls}</b></span>
+        </div>
+        <div class="qlp-led-mid">
+          <span class="qlp-led-small">${esc(L.clock)}</span>
+          <span class="qlp-led-clock">${clock(d.durationMs)}</span>
+          <span class="qlp-led-small">${esc(current ? L.periodOne : L.period)} <b>${current || fams.length || 1}</b></span>
+        </div>
+        <div class="qlp-led-team qlp-led-bug">
+          <span class="qlp-led-name">${esc(T.court.bug)}</span>
+          <span class="qlp-led-pts" aria-hidden="true">${num(tot.bug)}</span>
+        </div>
+      </div>
+      ${periods}
+      <p class="qlp-led-rules">${esc(L.rules)}${tot.fouls ? " " + esc(L.foulsHint) : ""}</p>
+      <p class="qlp-scoreline">${esc(line)}</p>
+      <div class="qlp-head"><span class="qlp-pill ${pillClass}"><span class="qlp-dot"></span>${esc(pillText)}</span></div>
+      <div class="qlp-stats">
+        <div class="qlp-stat"><span class="qlp-num">${d.passed}/${verified}</span><span class="qlp-label">${esc(T.checksPassed)}</span>${
+          d.skipped ? `<span class="qlp-sub qlp-sub-skipped">${esc(T.notVerifiedCount(d.skipped))}</span>` : ""
+        }</div>
+        <div class="qlp-stat"><span class="qlp-num">${none ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span></div>
+        ${renderDurationStat(d)}
+      </div>
+      <p class="qlp-meta qlp-last">${esc(T.lastRun(timeAgo(d.startedAt), T.triggers[d.trigger] || d.trigger))}</p>
+    </section>`;
+  }
+
+  // Tiri sbagliati della vista aperta: prima quelli da tre. Toccandoli si vedono sul campo.
+  function renderMissed(tests, info) {
+    const missed = tests
+      .filter((t) => isMiss(shotState(t, info)))
+      .sort((a, b) => (priorityOf(a) === "blocker" ? 0 : 1) - (priorityOf(b) === "blocker" ? 0 : 1));
+    return `<section class="qlp-missed" aria-labelledby="qlp-missed-title">
+      <h3 id="qlp-missed-title" class="qlp-missed-title">${esc(T.court.missedTitle)}</h3>
+      ${
+        missed.length
+          ? `<p class="qlp-missed-hint">${esc(T.court.missedHint)}</p><ul>${missed
+              .map(
+                (t) => `<li><button type="button" class="qlp-missed-item" data-shot="${esc(shotKey(t))}">
+                  <span class="qlp-pts qlp-pts-${priorityOf(t)}" aria-hidden="true">${priorityOf(t) === "blocker" ? 3 : 2}</span>
+                  <span class="qlp-missed-name">${esc(titleOf(t))}</span>
+                  <span class="qlp-missed-prio">${PRIORITY_NAMES[priorityOf(t)]}</span></button></li>`,
+              )
+              .join("")}</ul>`
+          : `<p class="qlp-missed-none">${esc(T.court.noMisses)}</p>`
+      }
+    </section>`;
+  }
+
+  // Tabellino: una riga per browser o dispositivo, con il punteggio, i tiri da tre e da due a segno e la durata.
+  function renderBoxScore(s) {
+    const rows = Object.keys(BROWSER_NAMES)
+      .filter((f) => s.tests.some((t) => t.browsers && f in t.browsers))
+      .map((f) => {
+        const cells = s.tests.filter((t) => t.browsers && f in t.browsers).map((t) => [priorityOf(t), t.browsers[f]]);
+        const verified = cells.filter(([, st]) => st !== "skipped");
+        const made = verified.filter(([, st]) => st === "passed").length;
+        const pts = score(cells);
+        const of = (p) => {
+          const v = verified.filter(([q]) => q === p);
+          return v.length ? T.box.of(v.filter(([, st]) => st === "passed").length, v.length) : "–";
+        };
+        const run = s.runs && s.runs[f];
+        const ms = isCourtSection() ? s.tests.reduce((sum, t) => sum + ((t.durations && t.durations[f]) || 0), 0) : run && run.durationMs;
+        const result = !verified.length
+          ? `<span class="qlp-box-postponed">${esc(T.box.postponed)}</span>`
+          : `<span class="${made === verified.length ? "" : "qlp-box-ko"}">${esc(T.box.score(pts.site, pts.bug))}</span>`;
+        const name = isCourtSection()
+          ? esc(BROWSER_NAMES[f])
+          : `<button type="button" class="qlp-box-open" data-view="${esc(f)}" aria-label="${esc(T.box.open(BROWSER_NAMES[f]))}">${esc(BROWSER_NAMES[f])}</button>`;
+        return `<tr${state.view === f ? ' class="qlp-box-current"' : ""}><th scope="row">${name}</th><td>${result}</td><td>${of("blocker")}</td><td>${of("major")}</td><td>${ms ? minutes(ms) : "–"}</td></tr>`;
+      });
+    if (!rows.length) return "";
+    const max = Math.max(0, ...Object.values(s.runs || {}).map((r) => r.durationMs || 0));
+    const note = isCourtSection()
+      ? ""
+      : `<p class="qlp-box-note">${esc(isMobileSection() ? T.chartNoteMobile : T.chartNote)}${s.totalMs && s.totalMs > max ? " " + esc(T.overhead(minutes(s.totalMs - max))) : ""}</p>`;
+    return `<section class="qlp-box" aria-labelledby="qlp-box-title">
+      <div class="qlp-box-text">
+        <h3 id="qlp-box-title" class="qlp-box-title">${esc(T.box.title)}</h3>
+        <p>${esc(T.box.intro)}</p>
+        <button type="button" class="qlp-how-link" aria-haspopup="dialog">${esc(T.howTitle)}</button>
+      </div>
+      <div class="qlp-box-table" role="region" tabindex="0" aria-label="${esc(T.box.title)}">
+        <table><thead><tr>${T.box.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>
+        ${note}
+      </div>
+    </section>`;
+  }
+
   // Primo livello: Funzionalità oppure Sicurezza.
   function renderAreas() {
-    return `<h2 class="qlp-areas-title">${esc(T.areasLabel)}</h2>
-      <div class="qlp-areas" role="group" aria-label="${esc(T.areasLabel)}">${AREAS.map(
+    return `<nav class="qlp-areas" aria-label="${esc(T.areasLabel)}">${AREAS.map(
       (area) =>
-        `<button type="button" class="qlp-area" data-area="${area}" aria-pressed="${currentArea() === area}">
-          <span class="qlp-area-name">${svg(ICONS[area])}${esc(T.areas[area])}</span>
-          <span class="qlp-area-desc">${esc(T.areaDesc[area])}</span>
-        </button>`,
-    ).join("")}</div>`;
+        `<button type="button" class="qlp-area" data-area="${area}" aria-pressed="${currentArea() === area}">${esc(T.areas[area])}</button>`,
+    ).join("")}</nav>`;
   }
+
 
   // Indirizzo della scheda Sicurezza, da condividere. Due forme:
   //   ?campo=sicurezza  (consigliata nei link: sopravvive a redirect, CAPTCHA e browser delle app,
@@ -1404,10 +1978,10 @@
         let dot = "";
         if (key !== "all" && s.tests.some((t) => t.browsers && key in t.browsers)) {
           const ok = s.tests.every((t) => !t.browsers || !(key in t.browsers) || isOk(t.browsers[key]));
-          dot = `<span class="qlp-tab-dot ${ok ? "qlp-ok" : "qlp-ko"}"></span>`;
+          dot = ok ? "" : `<span class="qlp-tab-ko" aria-hidden="true">✕</span><span class="qlp-sr"> (${esc(T.notPassed)})</span>`;
         }
         const hint = key === "all" ? "" : ` title="${esc(T.engines[key])}"`;
-        return `<button type="button" role="tab" class="qlp-tab" data-view="${esc(key)}" aria-selected="${selected}"${hint}>${dot}${esc(name)}</button>`;
+        return `<button type="button" role="tab" class="qlp-tab" data-view="${esc(key)}" aria-selected="${selected}"${hint}>${esc(name)}${dot}</button>`;
       })
       .join("")}</div>`;
   }
@@ -1445,64 +2019,52 @@
     // Esito in alto: verde, rosso oppure giallo quando l'hosting ha bloccato tutti i controlli.
     const [pillClass, pillText] =
       d.status === "unverified" ? ["qlp-unk", T.siteUnverified] : ok ? ["qlp-ok", T.siteOk] : ["qlp-ko", T.siteKo];
+    const deviceNote = isCourtSection()
+      ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote }[state.section])}</p>`
+      : isMobileSection()
+        ? `<p class="qlp-device-note">${esc(T.mobileNote)}</p>`
+        : isMobileVisitor()
+          ? `<p class="qlp-device-note">${esc(T.mobileVisitor)}</p>`
+          : "";
     const byFeature = {};
     const listed = state.priority === "all" ? d.tests : d.tests.filter((t) => priorityOf(t) === state.priority);
     for (const t of listed) (byFeature[featureOf(t)] ||= []).push(t);
 
-    // Riquadro dello stato, accanto al racconto: esito, anello con la percentuale e numeri principali.
-    const rate = d.status === "unverified" ? 0 : d.successRate;
-    const ring = 2 * Math.PI * 50;
-    // Prove verificate (superate + fallite) e non verificabili: il conteggio dice «superati su verificati»,
-    // i non verificabili stanno a parte, così «32/32» e «100%» raccontano la stessa cosa.
+    // La partita: carta di tiro a sinistra, tabellone, palla a due e tiri sbagliati a destra.
     const verified = d.total - (d.skipped || 0);
-    const failedCount = verified - d.passed;
-    const arc = (n) => (d.total ? (n / d.total) * ring : 0);
-    const segment = (cls, len, offset) =>
-      len > 0
-        ? `<circle cx="60" cy="60" r="50" class="${cls}" stroke-dasharray="${len.toFixed(1)} ${ring.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 60 60)"/>`
-        : "";
-    const statusPanel = d.tests.length
-      ? `<section class="qlp-status" aria-label="${esc(T.statusLabel)}">
-          <h3 class="qlp-results-title">${esc(T.resultsTitle)}</h3>
-          <div class="qlp-head">
-            <span class="qlp-pill ${pillClass}">
-              <span class="qlp-dot"></span>${esc(pillText)}
-            </span>
+    const game = d.tests.length
+      ? `<div class="qlp-game">
+          <div class="qlp-game-court">
+            ${renderCourt(d.tests, info)}
+            ${C().phase === "idle" ? renderShotInfo(d.tests, info) : ""}
           </div>
-          <p class="qlp-meta qlp-last">${esc(T.lastRun(timeAgo(d.startedAt), T.triggers[d.trigger] || d.trigger))}</p>
-          <div class="qlp-status-main">
-            <svg class="qlp-ring ${pillClass}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <circle cx="60" cy="60" r="50" class="qlp-ring-track"/>
-              ${segment("qlp-ring-fill qlp-ring-passed", arc(d.passed), 0)}
-              ${segment("qlp-ring-fill qlp-ring-failed", arc(failedCount), arc(d.passed))}
-              ${segment("qlp-ring-fill qlp-ring-skipped", arc(d.skipped || 0), arc(d.passed) + arc(failedCount))}
-              <text x="60" y="67" text-anchor="middle">${d.status === "unverified" ? "—" : Math.round(rate) + "%"}</text>
-            </svg>
-            <div class="qlp-stats">
-              <div class="qlp-stat"><span class="qlp-num">${d.passed}/${verified}</span><span class="qlp-label">${esc(T.checksPassed)}</span>${
-                d.skipped ? `<span class="qlp-sub qlp-sub-skipped">${esc(T.notVerifiedCount(d.skipped))}</span>` : ""
-              }</div>
-              <div class="qlp-stat"><span class="qlp-num">${d.status === "unverified" ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span>${
-                d.skipped && d.status !== "unverified" ? `<span class="qlp-sub">${esc(T.ofVerified)}</span>` : ""
-              }</div>
-              ${renderDurationStat(d)}
-            </div>
+          <div class="qlp-game-side">
+            ${renderLiveProgress()}
+            ${renderScoreboard(d, pillClass, pillText, s)}
+            ${deviceNote}
+            ${d.skipped && verified > 0 ? `<p class="qlp-blocked">${esc(T.blockedNote(d.skipped))}</p>` : ""}
+            ${renderMissed(d.tests, info)}
           </div>
-          ${d.skipped ? `<p class="qlp-blocked">${esc(T.blockedNote(d.skipped))}</p>` : ""}
-          ${
-            state.view === "all" && s.browsers && s.browsers.length > 1
-              ? `<p class="qlp-meta qlp-matrix">${esc(
-                  (isMobileSection() ? T.matrixMobile : T.matrix)(s.checks, s.browsers.map((b) => BROWSER_NAMES[b] || b)),
-                )}</p>`
-              : ""
-          }
-        </section>`
+        </div>
+        ${state.view === "all" ? renderBoxScore(s) : ""}`
+      : `<div class="qlp-actions">${renderButton()}</div>${deviceNote}${renderLiveProgress()}`;
+
+    // Palla a due in alto, subito sotto le schede: il primo invito della pagina è giocare una partita vera.
+    const button = renderButton();
+    // Sicurezza: accanto al pulsante, il perché solo il proprietario può avviarla.
+    const ownerOnly = isSecuritySection() && courtStatus("security") && courtStatus("security").manualOnly
+      ? `<div class="qlp-owner-only" role="note"><p class="qlp-owner-only-title">${esc(T.ownerOnlyTitle)}</p><p>${esc(T.ownerOnly)}</p></div>`
+      : "";
+    const note = ownerOnly + (C().message ? `<p class="qlp-message qlp-message-${C().messageKind}" role="status">${esc(C().message)}</p>` : renderCourtNote());
+    const kickoff = d.tests.length && (button || note)
+      ? `<div class="qlp-kickoff">
+          ${button ? `${button.includes("disabled") ? "" : `<p class="qlp-kickoff-text">${esc(T.kickoff(GAME_MINUTES[currentArea()]))}</p>`}<div class="qlp-actions">${button}</div>` : ""}
+          ${note}
+        </div>`
       : "";
 
     const body = d.tests.length
       ? `
-        ${state.view === "all" ? renderChart(s) : ""}
-        ${renderLegend(s)}
         <h3 class="qlp-results-title qlp-cases-title">${esc(T.casesTitle(listed.length))}</h3>
         ${renderPriorityFilter(d.tests)}
         <div class="qlp-tests">
@@ -1540,9 +2102,9 @@
                       }
                     }
                     const rowClass = liveRow ? `qlp-t-${liveRow}` : `qlp-t-${esc(st)}`;
-                    const icon = liveRow === "running" ? '<span class="qlp-spin" aria-hidden="true"></span>' : liveRow === "pending" ? "○" : STATUS_ICON[st] || "?";
+                    const icon = liveRow === "running" ? '<span class="qlp-spin" aria-hidden="true"></span>' : liveRow === "pending" ? "○" : shotIcon(st);
                     return `<li class="${rowClass}">
-                      <span class="qlp-icon" aria-label="${esc(liveRow || st)}">${icon}</span>
+                      <span class="qlp-icon" role="img" aria-label="${esc(T.court.state[liveRow || st] || st)}">${icon}</span>
                       <span class="qlp-name">${esc(titleOf(t))}${mixed ? renderType(t.type) : ""}${t.priority ? ` ${renderPriority(priorityOf(t))}` : ""}${
                         explainOf(t)
                           ? ` <button type="button" class="qlp-info" data-key="${esc(t.key)}" aria-haspopup="dialog" aria-label="${esc(T.explainButton(titleOf(t)))}" title="${esc(T.explainButton(titleOf(t)))}">i</button>`
@@ -1567,38 +2129,34 @@
           <h2 class="qlp-hero-title">${esc(T.heroTitle)}</h2>
           ${T.heroStory.map((p) => `<p class="qlp-story">${esc(p)}</p>`).join("")}
         </div>
-        ${statusPanel}
-      </div>
-      <div class="qlp-card ${C().justUpdated ? "qlp-updated" : ""}">
         ${renderAreas()}
+      </div>
+      <div class="qlp-card ${C().justUpdated ? "qlp-updated" : ""}" data-court="${currentArea()}">
+        <div class="qlp-card-top">
+          <p class="qlp-area-desc">${esc(T.areaDesc[currentArea()])}</p>
+          ${s.tests.length ? `<button type="button" class="qlp-legend-btn" aria-haspopup="dialog">${legendIcon()}${esc(T.legendTitle)}</button>` : ""}
+          ${s.tests.length && !state.hintHidden && !hintSeen()
+            ? `<p class="qlp-legend-hint"><span>${esc(T.legendHint)}</span><button type="button" class="qlp-hint-close" aria-label="${esc(T.legendHintClose)}">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 16)}</button></p>`
+            : ""}
+        </div>
         ${renderSections()}
         ${renderTabs(s)}
-        <div class="qlp-actions">
-          ${renderButton()}
-        </div>
-        ${
-          isCourtSection()
-            ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote }[state.section])}</p>${
-                isSecuritySection() && courtStatus("security") && courtStatus("security").manualOnly
-                  ? `<div class="qlp-owner-only" role="note"><p class="qlp-owner-only-title">${esc(T.ownerOnlyTitle)}</p><p>${esc(T.ownerOnly)}</p></div>`
-                  : ""
-              }`
-            : isMobileSection()
-            ? `<p class="qlp-device-note">${esc(T.mobileNote)}</p>`
-            : isMobileVisitor()
-              ? `<p class="qlp-device-note">${esc(T.mobileVisitor)}</p>`
-              : ""
-        }
-        ${renderLiveProgress()}
-        ${C().message ? `<p class="qlp-message qlp-message-${C().messageKind}" role="status">${esc(C().message)}</p>` : renderCourtNote()}
+        ${kickoff}
+        ${game}
         ${body}
       </div>`;
 
-    const shotSlot = root.querySelector(".qlp-shot-slot");
-    if (shotSlot) {
-      shotSlot.replaceWith(shotWidget(C()));
-      startDribble(C());
+    // Il campo animato della partita (sopravvive ai ridisegni) e l'annuncio per i lettori di schermo.
+    for (const a of AREAS) if (courts[a].phase === "idle" && courts[a].stage.node) stopStage(courts[a]);
+    const courtEl = root.querySelector(".qlp-court");
+    if (C().phase !== "idle" && courtEl) courtEl.appendChild(stageNode(C()));
+    if (!announcer) {
+      announcer = document.createElement("p");
+      announcer.className = "qlp-sr";
+      announcer.setAttribute("aria-live", "polite");
     }
+    root.appendChild(announcer);
+    announcePhase(C(), info);
     const btn = root.querySelector(".qlp-run");
     if (btn) btn.addEventListener("click", startRun);
     const whyLink = root.querySelector(".qlp-why-link");
@@ -1615,6 +2173,48 @@
         explainDialog(t).showModal();
       }),
     );
+    const pickShot = (key) => {
+      state.shot[currentArea()] = key;
+      render();
+      const mk = [...root.querySelectorAll(".qlp-mk")].find((m) => m.dataset.shot === key);
+      if (mk) mk.focus({ preventScroll: true });
+    };
+    root.querySelectorAll(".qlp-mk").forEach((b) => b.addEventListener("click", () => pickShot(b.dataset.shot)));
+    root.querySelectorAll(".qlp-missed-item").forEach((b) =>
+      b.addEventListener("click", () => {
+        pickShot(b.dataset.shot);
+        const court = root.querySelector(".qlp-court");
+        if (court && court.getBoundingClientRect().top < 0) court.scrollIntoView({ block: "start", behavior: "smooth" });
+      }),
+    );
+    root.querySelectorAll(".qlp-box-open").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.view = b.dataset.view;
+        render();
+        const tab = root.querySelector(`.qlp-tab[data-view="${b.dataset.view}"]`);
+        if (tab) tab.focus();
+      }),
+    );
+    root.querySelectorAll(".qlp-legend-btn, .qlp-legend-link").forEach((b) =>
+      b.addEventListener("click", () => {
+        track("playground_legend", { area: currentArea(), hint: !state.hintHidden && !hintSeen() });
+        hideHint();
+        const hint = root.querySelector(".qlp-legend-hint");
+        if (hint) hint.remove();
+        const d = legendDialog(s);
+        d.showModal();
+        d.querySelector("h3").focus(); // si parte dall'inizio, non dal pulsante Chiudi in fondo
+        d.scrollTop = 0;
+      }),
+    );
+    const hintClose = root.querySelector(".qlp-hint-close");
+    if (hintClose)
+      hintClose.addEventListener("click", () => {
+        hideHint();
+        render();
+        const b = root.querySelector(".qlp-legend-btn");
+        if (b) b.focus();
+      });
     const how = root.querySelector(".qlp-how-link");
     if (how) how.addEventListener("click", () => howDialog().showModal());
     root.querySelectorAll("details.qlp-group").forEach((g) =>
