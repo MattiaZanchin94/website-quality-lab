@@ -45,7 +45,7 @@
       chartTitle: "Durata per browser",
       chartTitleMobile: "Durata per dispositivo",
       resultsTitle: "Risultati dell'ultima esecuzione",
-      casesTitle: (n) => `Casi di test (${n})`,
+      casesTitle: (n) => `Tutti i controlli (${n})`,
       legendTypes: "Tipologia di test",
       legendPriorities: "Priorità",
       slowest: "il più lento",
@@ -80,13 +80,57 @@
         seo: "I segnali che Google e i social leggono per capire e mostrare le pagine.",
       },
       areasLabel: "Scegli il campetto",
-      // Apertura della pagina: il racconto del villaggio dei test.
-      heroEyebrow: "Il villaggio dei miei test",
-      heroTitle: "Il mio sito in allenamento, come uno sportivo.",
+      // Apertura della pagina: il racconto della palestra dei test.
+      heroEyebrow: "Quality Lab",
+      heroTitle: "Il mio sito si allena ogni giorno.",
       heroStory: [
-        "A Barcellona c'è la Ciutat Esportiva: un unico centro dove si allenano tutte le squadre del club, dai ragazzi della Masia alla prima squadra. In Inghilterra la federazione ha fatto lo stesso con St George's Park, la casa delle nazionali inglesi, e in Italia la Fiorentina con il Viola Park.",
-        "Questo è il mio, in versione testing. Ogni campetto è una parte del sito e i test sono le partite: si giocano più volte al giorno, su 9 browser e dispositivi. I risultati sono quelli veri, anche quando una partita va male. E il calcio d'inizio puoi darlo tu.",
+        "Come in palestra: gli stessi tiri, ripetuti più volte al giorno su 9 browser e dispositivi. Ogni controllo è un tiro: canestro se il sito fa quello che deve, errore se no. I risultati sono quelli veri, anche quando la palla non entra. E la palla a due puoi alzarla tu.",
       ],
+      // La carta di tiro: un tiro sul campo per ogni controllo. Da tre i Blocker, da due i Major.
+      court: {
+        label: "Carta di tiro: un tiro per ogni controllo, da tre i Blocker e da due i Major",
+        site: "Sito",
+        bug: "Bug",
+        made: "Canestro: superato",
+        missed: "Errore: da sistemare",
+        void: "Non verificabile",
+        zone: { blocker: "Da tre (Blocker)", major: "Da due (Major)" },
+        state: {
+          passed: "canestro, controllo superato",
+          failed: "errore, da sistemare",
+          broken: "errore, da sistemare",
+          skipped: "non verificabile",
+          running: "in corso",
+          pending: "in attesa",
+        },
+        line: (name, made, total) => `${name}: ${made} canestri su ${total} tiri.`,
+        // Tabellone da palazzetto: punti (3 per i Blocker, 2 per i Major), quarti, falli e cronometro.
+        led: {
+          label: (site, bug) => `Tabellone: Sito ${site}, Bug ${bug}`,
+          points: "punti",
+          clock: "Tempo di gioco",
+          period: "Quarti",
+          periodOne: "Quarto",
+          fouls: "Falli",
+          foulsHint: "Falli: tiri fermati dalla protezione anti-bot dell'hosting. Non contano nel punteggio.",
+          rules: "Un punto per ogni controllo: al Sito se è superato, ai Bug se va sistemato.",
+          periodsTitle: "Punti per quarto",
+          total: "Tot.",
+        },
+        postponed: (name) => `${name}: partita rinviata. La protezione anti-bot dell'hosting ha fermato il browser di test: non è un errore del sito.`,
+        missedTitle: "Tiri sbagliati",
+        noMisses: "Nessun tiro sbagliato: percorso netto.",
+        missedHint: "Tocca un tiro per vederlo sul campo.",
+      },
+      box: {
+        title: "Il tabellino",
+        intro: "Ogni dispositivo gioca la sua partita. I tiri da tre sono i controlli Blocker: se li sbagli, il sito ha un problema serio. Quelli da due sono i Major: importanti, ma si continua a giocare.",
+        cols: ["Dispositivo", "Punti Sito – Bug", "Da tre", "Da due", "Durata"],
+        score: (site, bugs) => `${site} – ${bugs}`,
+        of: (a, b) => `${a} su ${b}`,
+        postponed: "Rinviata",
+        open: (name) => `Apri la carta di tiro di ${name}`,
+      },
       statusLabel: "Stato del sito",
       // Legenda: i tre esiti possibili di un controllo.
       legendStates: "Esito",
@@ -146,7 +190,7 @@
       tabsLabel: "Scegli il browser",
       tabsLabelMobile: "Scegli il dispositivo",
       noResults: "Nessun risultato ancora per questo browser: avvia i controlli per ottenerli.",
-      runOn: (name) => `Avvia i controlli su ${name}`,
+      runOn: (name) => `Palla a due su ${name}`,
       passed: "superato",
       notVerifiable: "non verificabile",
       blockedNote: (n) => `${n === 1 ? "1 controllo non verificabile" : `${n} controlli non verificabili`}: la protezione anti-bot dell'hosting ha bloccato il browser di test con un CAPTCHA. Non è un errore del sito.`,
@@ -165,16 +209,16 @@
       allPriorities: "Tutte",
       priorities: {
         blocker: [
-          "Blocker, cartellino rosso: se fallisce, il sito o una sua funzione principale non è utilizzabile",
-          "cartellino rosso: se fallisce, il sito ha un problema serio e la partita si ferma",
+          "Blocker, tiro da tre: se è un errore, il sito o una sua funzione principale non è utilizzabile",
+          "tiro da tre: se è un errore, il sito ha un problema serio",
         ],
         major: [
-          "Major, cartellino giallo: importante, ma un errore non impedisce di usare il sito",
-          "cartellino giallo: importante, si gioca ancora ma va sistemato",
+          "Major, tiro da due: importante, ma un errore non impedisce di usare il sito",
+          "tiro da due: importante, si gioca ancora ma va sistemato",
         ],
       },
       other: "Altro",
-      runNow: "Avvia i controlli ora",
+      runNow: "Palla a due: avvia i controlli",
       // Il Playground è un campetto: una partita alla volta, poi una pausa per pulire il parquet.
       running: "Partita in corso…",
       availableIn: (min) => `Pulizia del parquet: libero tra ${min} min`,
@@ -255,7 +299,7 @@
       chartTitle: "Duration per browser",
       chartTitleMobile: "Duration per device",
       resultsTitle: "Latest run results",
-      casesTitle: (n) => `Test cases (${n})`,
+      casesTitle: (n) => `All checks (${n})`,
       legendTypes: "Test type",
       legendPriorities: "Priority",
       slowest: "the slowest",
@@ -289,12 +333,54 @@
         seo: "The signals Google and social networks read to understand and show the pages.",
       },
       areasLabel: "Choose the court",
-      heroEyebrow: "The village of my tests",
-      heroTitle: "My website in training, like an athlete.",
+      heroEyebrow: "Quality Lab",
+      heroTitle: "My website trains every day.",
       heroStory: [
-        "Barcelona has the Ciutat Esportiva: one place where every team of the club trains, from the La Masia youngsters to the first team. In England the FA did the same with St George's Park, home of the England national teams, and in Italy Fiorentina did it with the Viola Park.",
-        "This is mine, for testing. Each court is a part of the site and the tests are the games: they're played several times a day, on 9 browsers and devices. The results are the real ones, even when a game goes badly. And you can take the kick-off.",
+        "Like at the gym: the same shots, repeated several times a day on 9 browsers and devices. Every check is a shot: a basket if the site does what it should, a miss if it doesn't. The results are the real ones, even when the ball doesn't go in. And you can take the tip-off.",
       ],
+      court: {
+        label: "Shot chart: one shot for each check, Blockers are three-pointers and Majors two-pointers",
+        site: "Site",
+        bug: "Bugs",
+        made: "Basket: passed",
+        missed: "Miss: needs fixing",
+        void: "Can't be verified",
+        zone: { blocker: "Three-pointer (Blocker)", major: "Two-pointer (Major)" },
+        state: {
+          passed: "basket, check passed",
+          failed: "miss, needs fixing",
+          broken: "miss, needs fixing",
+          skipped: "can't be verified",
+          running: "running",
+          pending: "waiting",
+        },
+        line: (name, made, total) => `${name}: ${made} baskets out of ${total} shots.`,
+        led: {
+          label: (site, bug) => `Scoreboard: Site ${site}, Bugs ${bug}`,
+          points: "points",
+          clock: "Game time",
+          period: "Quarters",
+          periodOne: "Quarter",
+          fouls: "Fouls",
+          foulsHint: "Fouls: shots stopped by the hosting's anti-bot protection. They don't count towards the score.",
+          rules: "One point for every check: to the Site if it passes, to the Bugs if it needs fixing.",
+          periodsTitle: "Points per quarter",
+          total: "Tot.",
+        },
+        postponed: (name) => `${name}: game postponed. The hosting's anti-bot protection stopped the test browser: it's not a site error.`,
+        missedTitle: "Missed shots",
+        noMisses: "No missed shots: a clean game.",
+        missedHint: "Tap a shot to see it on the court.",
+      },
+      box: {
+        title: "The box score",
+        intro: "Every device plays its own game. Three-pointers are the Blocker checks: miss one and the site has a serious problem. Two-pointers are the Majors: important, but the game goes on.",
+        cols: ["Device", "Points Site – Bugs", "Threes", "Twos", "Duration"],
+        score: (site, bugs) => `${site} – ${bugs}`,
+        of: (a, b) => `${a} of ${b}`,
+        postponed: "Postponed",
+        open: (name) => `Open the shot chart for ${name}`,
+      },
       statusLabel: "Site status",
       legendStates: "Result",
       states: {
@@ -351,7 +437,7 @@
       tabsLabel: "Choose the browser",
       tabsLabelMobile: "Choose the device",
       noResults: "No results yet for this browser: run the checks to get them.",
-      runOn: (name) => `Run the checks on ${name}`,
+      runOn: (name) => `Tip-off on ${name}`,
       passed: "passed",
       notVerifiable: "not verifiable",
       blockedNote: (n) => `${n === 1 ? "1 check" : `${n} checks`} could not be verified: the host's anti-bot protection blocked the test browser with a CAPTCHA. This is not a site error.`,
@@ -370,16 +456,16 @@
       allPriorities: "All",
       priorities: {
         blocker: [
-          "Blocker, red card: if it fails, the site or one of its main functions can't be used",
-          "red card: if it fails, the site has a serious problem and the game stops",
+          "Blocker, three-pointer: if it's a miss, the site or one of its main functions can't be used",
+          "three-pointer: if it's a miss, the site has a serious problem",
         ],
         major: [
-          "Major, yellow card: important, but a failure doesn't stop people from using the site",
-          "yellow card: important, the game goes on but it needs fixing",
+          "Major, two-pointer: important, but a miss doesn't stop people from using the site",
+          "two-pointer: important, the game goes on but it needs fixing",
         ],
       },
       other: "Other",
-      runNow: "Run the checks now",
+      runNow: "Tip-off: run the checks",
       running: "Game in progress…",
       availableIn: (min) => `Mopping the court: free in ${min} min`,
       courtBusy: "The court is busy: a game is on. When it ends, you can play too; meanwhile, you can follow it below.",
@@ -438,6 +524,7 @@
     lastFunctionalSection: "desktop", // sezione a cui tornare passando da Sicurezza a Funzionalità
     view: "all", // scheda selezionata: "all" oppure un browser o dispositivo della sezione
     priority: "all", // filtro dei controlli: "all", "blocker" oppure "major"
+    shot: {}, // tiro scelto sulla carta di tiro, per campetto (chiave del controllo)
     openGroups: {}, // gruppi aperti o chiusi a mano dal visitatore (chiave: campetto|sezione|scheda|gruppo)
   };
 
@@ -564,47 +651,9 @@
     return runs.length ? Math.max(...runs.map((r) => r.durationMs || 0)) : s.durationMs;
   }
 
-  // Grafico a barre: una barra per browser, tutte da zero, lunghezza proporzionale alla durata.
-  function renderChart(s) {
-    const rows = Object.keys(BROWSER_NAMES)
-      .filter((b) => s.runs && s.runs[b] && s.runs[b].durationMs)
-      .map((b) => {
-        const statuses = s.tests.filter((t) => t.browsers && b in t.browsers).map((t) => t.browsers[b]);
-        return {
-          b,
-          ms: s.runs[b].durationMs,
-          passed: statuses.filter((st) => st === "passed").length,
-          verified: statuses.filter((st) => st !== "skipped").length,
-          ok: statuses.every(isOk),
-        };
-      });
-    if (rows.length < 2) return "";
-    const max = Math.max(...rows.map((r) => r.ms));
-    return `<div class="qlp-chart">
-      <h4>${esc(isMobileSection() ? T.chartTitleMobile : T.chartTitle)}</h4>
-      ${rows
-        .map(
-          (r) => `<div class="qlp-bar-row">
-            <span class="qlp-bar-name">${BROWSER_NAMES[r.b]}</span>
-            <span class="qlp-bar-track"><span class="qlp-bar ${r.ms === max ? "qlp-bar-slowest" : ""}" style="width:${Math.max(4, (r.ms / max) * 100).toFixed(1)}%"></span></span>
-            <span class="qlp-bar-value">
-              <span class="qlp-res ${r.ok ? "qlp-ok" : "qlp-ko"}">${r.ok ? "✓" : "✗"} ${r.passed}/${r.verified}</span>
-              ${minutes(r.ms)}${r.ms === max ? ` · <em>${esc(T.slowest)}</em>` : ""}
-            </span>
-          </div>`,
-        )
-        .join("")}
-      <p class="qlp-chart-note">${esc(isMobileSection() ? T.chartNoteMobile : T.chartNote)}${
-        s.totalMs && s.totalMs > max ? " " + esc(T.overhead(minutes(s.totalMs - max))) : ""
-      }</p>
-      <button type="button" class="qlp-how-link" aria-haspopup="dialog">${esc(T.howTitle)}</button>
-    </div>`;
-  }
-
   // "skipped" = bloccato dalla protezione anti-bot: non verificabile, ma non è un errore del sito.
   const isOk = (status) => status === "passed" || status === "skipped";
 
-  const STATUS_ICON = { passed: "✓", failed: "✗", broken: "!", skipped: "–" };
 
   // Due sezioni: i browser per computer e i dispositivi emulati. Ogni voce mostrata (scheda, badge,
   // riga del grafico) raggruppa una o più configurazioni di summary.json: l'iPad comprende
@@ -748,7 +797,7 @@
   const priorityOf = (t) => (t.priority === "blocker" ? "blocker" : "major");
 
   function renderPriority(priority) {
-    return `<span class="qlp-prio qlp-prio-${priority}" title="${esc(T.priorities[priority][0])}"><span class="qlp-flag" aria-hidden="true"></span>${PRIORITY_NAMES[priority]}</span>`;
+    return `<span class="qlp-prio qlp-prio-${priority}" title="${esc(T.priorities[priority][0])}"><span class="qlp-pts qlp-pts-${priority}" aria-hidden="true">${priority === "blocker" ? 3 : 2}</span>${PRIORITY_NAMES[priority]}</span>`;
   }
 
   // Filtro per priorità: Tutte / Blocker / Major, con il numero di controlli di ciascuna.
@@ -773,7 +822,7 @@
     // I tre esiti: verde, rosso e «non verificabile» (la protezione anti-bot ha bloccato il controllo).
     groups.push([
       T.legendStates,
-      ["passed", "failed", "skipped"].map((st) => [`<span class="qlp-state qlp-t-${st}"><span class="qlp-icon">${STATUS_ICON[st]}</span></span>`, T.states[st]]),
+      ["passed", "failed", "skipped"].map((st) => [`<span class="qlp-state">${shotIcon(st)}</span>`, T.states[st]]),
     ]);
     // Solo le tipologie presenti nella sezione (es. la Sicurezza non ha controlli Smoke).
     const types = Object.keys(TYPE_NAMES).filter((type) => s.tests.some((t) => t.type === type));
@@ -1019,7 +1068,7 @@
             <path d="M170 54 L179.8 68 L177 82 M178 54 L173.5 68 L181.5 82 M178 54 L186.0 68 L181.5 82 M186 54 L179.8 68 L186 82 M186 54 L192.2 68 L186 82 M194 54 L186.0 68 L190.5 82 M194 54 L198.5 68 L190.5 82 M202 54 L192.2 68 L195 82" stroke-opacity="0.6"/>
             <path d="M172.3 63.2 H199.7 M174.6 72.5 H197.4 M177.0 82.0 H195.0" stroke-opacity="0.5"/>
           </g>
-          <line class="qlp-shot-rim" x1="168" y1="52" x2="204" y2="52" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+          <line class="qlp-shot-rim" x1="168" y1="52" x2="204" y2="52" stroke="#ff7a1f" stroke-width="5" stroke-linecap="round"/>
 
           <!-- Il giocatore: palleggia in attesa, tira a ogni controllo, poi esulta o si dispera.
                Le braccia cambiano con la "posa" (attributo data-pose sul riquadro). -->
@@ -1034,12 +1083,12 @@
           </g>
           <!-- Palla del palleggio (accanto al giocatore) e palla del tiro (in volo) -->
           <g class="qlp-dribble-ball" style="transform: translate(89px, 106px)">
-            <circle r="7.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>
-            <path d="M-7.5 0 H7.5 M0 -7.5 V7.5" stroke="#7c2d12" stroke-width="1" fill="none"/>
+            <circle r="7.5" fill="#ff7a1f" stroke="#12163a" stroke-width="1.2"/>
+            <path d="M-7.5 0 H7.5 M0 -7.5 V7.5" stroke="#12163a" stroke-width="1" fill="none"/>
           </g>
           <g class="qlp-shot-ball" style="transform: translate(105px, 57px); opacity: 0">
-            <circle r="7.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>
-            <path d="M-7.5 0 H7.5 M0 -7.5 V7.5" stroke="#7c2d12" stroke-width="1" fill="none"/>
+            <circle r="7.5" fill="#ff7a1f" stroke="#12163a" stroke-width="1.2"/>
+            <path d="M-7.5 0 H7.5 M0 -7.5 V7.5" stroke="#12163a" stroke-width="1" fill="none"/>
           </g>
         </svg>
         <div class="qlp-shot-text">
@@ -1327,17 +1376,265 @@
     };
   }
 
+  /* ---------- La partita: carta di tiro, tabellone, tiri sbagliati e tabellino ---------- */
+  // Ogni controllo è un tiro sul mezzo campo: i Blocker fuori dall'arco (da tre), i Major dentro (da due).
+  // Il pallone è un canestro (superato), la ✕ un errore (da sistemare), il ? tratteggiato un tiro non verificabile.
+
+  const ICON = {
+    ball: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.5" fill="#ff7a1f" stroke="#12163a" stroke-width="2.5"/><path d="M20 1.5v37M1.5 20h37M7 7c8 7 8 19 0 26M33 7c-8 7-8 19 0 26" fill="none" stroke="#12163a" stroke-width="2"/></svg>',
+    miss: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="5" fill="#fff" stroke="#b3151b" stroke-width="3"/><path d="M11 11l18 18M29 11L11 29" stroke="#b3151b" stroke-width="6" stroke-linecap="round"/></svg>',
+    void: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.5" fill="#fff" stroke="#12163a" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M15 15.5a5 5 0 118 4c-2 1.4-3 2.2-3 4.5M20 28.5v.1" stroke="#12163a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+    wait: '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17" fill="rgba(255,255,255,0.55)" stroke="#12163a" stroke-width="2.5" stroke-dasharray="3 5"/></svg>',
+  };
+  const shotIcon = (st) =>
+    st === "passed" ? ICON.ball : st === "failed" || st === "broken" ? ICON.miss : st === "pending" || st === "running" ? ICON.wait : ICON.void;
+
+  // Mezzo campo, 1500 × 1600 unità: canestro in (750, 157), arco da tre di raggio 675.
+  const COURT_SVG =
+    '<svg class="qlp-court-lines" viewBox="0 0 1500 1600" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="#fff" stroke-width="10">' +
+    '<rect class="qlp-paint" x="505" y="5" width="490" height="575"/><path d="M570 580a180 180 0 00360 0"/>' +
+    '<path d="M90 0v298A675 675 0 001410 298V0"/><path d="M625 157a125 125 0 00250 0"/><path d="M0 1400h1500M570 1400a180 180 0 01360 0M570 1400a180 180 0 00360 0"/>' +
+    '<path d="M660 118h180" stroke-width="16"/><circle cx="750" cy="157" r="32" stroke="#ff7a1f" stroke-width="14"/><rect x="5" y="5" width="1490" height="1590"/></svg>';
+
+  // Posizioni dei tiri: archi concentrici attorno al canestro, i Blocker fuori dall'arco da tre, i Major dentro.
+  // Ogni arco ha una capienza; se i controlli sono di più, si dividono tra gli archi in proporzione.
+  const RINGS = {
+    blocker: [{ rx: 680, ry: 880, a0: 26, a1: 154, cap: 9 }, { rx: 690, ry: 1130, a0: 42, a1: 138, cap: 7 }],
+    major: [{ rx: 310, ry: 310, a0: 22, a1: 158, cap: 5 }, { rx: 520, ry: 520, a0: 12, a1: 168, cap: 7 }, { rx: 410, ry: 410, a0: 30, a1: 150, cap: 6 }],
+  };
+  function shotSpots(n, rings) {
+    // Si usano solo gli archi che servono (il più piccolo numero che contiene tutti i tiri),
+    // e i tiri si dividono tra loro in proporzione alla capienza.
+    let m = 1;
+    while (m < rings.length && rings.slice(0, m).reduce((a, r) => a + r.cap, 0) < n) m++;
+    const used = rings.slice(0, m);
+    const capTotal = used.reduce((a, r) => a + r.cap, 0);
+    let left = n;
+    const counts = used.map((r, i) => {
+      const k = i === m - 1 ? left : Math.min(left, Math.round((n * r.cap) / capTotal));
+      left -= k;
+      return k;
+    });
+    return used.flatMap((r, i) =>
+      Array.from({ length: counts[i] }, (_, j) => {
+        const k = counts[i] === 1 ? 0.5 : j / (counts[i] - 1);
+        const a = ((r.a0 + (r.a1 - r.a0) * k) * Math.PI) / 180;
+        return [750 + r.rx * Math.cos(a), 157 + r.ry * Math.sin(a)];
+      }),
+    );
+  }
+
+  // Esito di un controllo nella vista aperta (tutti i browser o uno solo), con lo stato in diretta se c'è una partita.
+  function shotState(t, info) {
+    let st = state.view === "all" ? t.status : t.browsers[state.view];
+    if (info) {
+      const shown = state.view === "all" ? info.families : [state.view];
+      const states = shown.map((f) => liveStateOf(info, t, f)).filter(Boolean);
+      if (states.includes("running")) return "running";
+      if (states.includes("pending")) return "pending";
+      if (states.length) st = states.includes("failed") ? "failed" : states.includes("skipped") ? "skipped" : "passed";
+    }
+    return st || "skipped";
+  }
+  const isMiss = (st) => st === "failed" || st === "broken";
+  const shotKey = (t) => t.key || t.title;
+
+  // Il tiro scelto (per campetto): quello toccato, altrimenti il primo errore, altrimenti il primo tiro.
+  function selectedShot(tests, info) {
+    const chosen = state.shot[currentArea()];
+    return (
+      tests.find((t) => shotKey(t) === chosen) ||
+      tests.find((t) => priorityOf(t) === "blocker" && isMiss(shotState(t, info))) ||
+      tests.find((t) => isMiss(shotState(t, info))) ||
+      tests[0]
+    );
+  }
+
+  function renderCourt(tests, info) {
+    const by = { blocker: tests.filter((t) => priorityOf(t) === "blocker"), major: tests.filter((t) => priorityOf(t) === "major") };
+    const sel = selectedShot(tests, info);
+    const marks = ["blocker", "major"].flatMap((p) => {
+      const spots = shotSpots(by[p].length, RINGS[p]);
+      return by[p].map((t, i) => {
+        const st = shotState(t, info);
+        const [x, y] = spots[i];
+        const name = `${titleOf(t)}. ${T.court.zone[p]}: ${T.court.state[st] || st}`;
+        return `<button type="button" class="qlp-mk qlp-mk-${esc(st)}" data-shot="${esc(shotKey(t))}" aria-pressed="${t === sel}"
+          style="left:${((x / 1500) * 100).toFixed(2)}%;top:${((y / 1600) * 100).toFixed(2)}%" aria-label="${esc(name)}" title="${esc(name)}">${shotIcon(st)}</button>`;
+      });
+    });
+    return `<div class="qlp-court" data-court="${currentArea()}" role="group" aria-label="${esc(T.court.label)}">${COURT_SVG}${marks.join("")}</div>
+      <ul class="qlp-court-key">
+        <li><span class="qlp-key-icon">${ICON.ball}</span>${esc(T.court.made)}</li>
+        <li><span class="qlp-key-icon">${ICON.miss}</span>${esc(T.court.missed)}</li>
+        <li><span class="qlp-key-icon">${ICON.void}</span>${esc(T.court.void)}</li>
+      </ul>`;
+  }
+
+  // Il tiro scelto, in parole: titolo, zona (da tre o da due), esito e, se serve, su quale dispositivo non è passato.
+  function renderShotInfo(tests, info) {
+    const t = selectedShot(tests, info);
+    if (!t) return "";
+    const st = shotState(t, info);
+    const p = priorityOf(t);
+    // Dove non è passato: il browser, oppure il dispositivo quando il browser ne ha più d'uno (es. iPhone e iPad).
+    const families = state.view === "all" ? Object.keys(t.failedVariants || {}) : [state.view];
+    const failed = families.flatMap((f) => {
+      const vs = (t.failedVariants && t.failedVariants[f]) || [];
+      return !vs.length ? [] : FAMILIES[f].length > 1 ? vs.map((v) => T.variantNames[v]) : [BROWSER_NAMES[f]];
+    });
+    const where = failed.length && isMiss(st) && !isCourtSection() ? ` · ${T.failedOn(failed.join(", "))}` : "";
+    return `<div class="qlp-shot-info" aria-live="polite">
+      <p class="qlp-shot-title">${esc(titleOf(t))}${explainOf(t) ? ` <button type="button" class="qlp-info" data-key="${esc(t.key)}" aria-haspopup="dialog" aria-label="${esc(T.explainButton(titleOf(t)))}" title="${esc(T.explainButton(titleOf(t)))}">i</button>` : ""}</p>
+      <p class="qlp-shot-zone">${esc(T.court.zone[p])}: ${esc(T.court.state[st] || st)}${esc(where)}</p>
+    </div>`;
+  }
+
+  // Punteggio semplice: 1 punto per controllo. Canestro: un punto al Sito. Errore: un punto ai Bug.
+  // Non verificabile: fallo, non conta. Così il tabellone dice gli stessi numeri del resto della pagina.
+  function score(cells) {
+    const r = { site: 0, bug: 0, fouls: 0 };
+    for (const [, st] of cells) {
+      if (st === "passed") r.site++;
+      else if (isMiss(st)) r.bug++;
+      else if (st === "skipped") r.fouls++;
+    }
+    return r;
+  }
+  const cellsOf = (tests, f) => tests.filter((t) => t.browsers && f in t.browsers).map((t) => [priorityOf(t), t.browsers[f]]);
+  const clock = (ms) => {
+    const sec = Math.round((ms || 0) / 1000);
+    return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+  };
+
+  // Tabellone: canestri del sito contro errori (bug) nella vista aperta. Sotto, gli stessi numeri come statistiche.
+  function renderScoreboard(d, pillClass, pillText, s) {
+    const verified = d.total - (d.skipped || 0);
+    const none = d.status === "unverified";
+    const name = state.view === "all" ? (isCourtSection() ? "Chrome" : isMobileSection() ? T.allDevices : T.allBrowsers) : BROWSER_NAMES[state.view];
+    const line = none ? T.court.postponed(name) : T.court.line(name, d.passed, verified);
+    // Un quarto per browser o dispositivo; nella scheda di uno solo, si accende il suo.
+    const fams = (s.browsers || []).filter((f) => s.tests.some((t) => t.browsers && f in t.browsers));
+    const shown = state.view === "all" ? fams : [state.view];
+    const per = fams.map((f) => [f, score(cellsOf(s.tests, f))]);
+    const tot = score(shown.flatMap((f) => cellsOf(s.tests, f)));
+    const L = T.court.led;
+    const num = (n) => (none ? "–" : n);
+    const current = state.view === "all" ? null : fams.indexOf(state.view) + 1;
+    const periods =
+      fams.length > 1
+        ? `<table class="qlp-periods">
+            <caption class="qlp-sr">${esc(L.periodsTitle)}</caption>
+            <thead><tr><td></td>${per.map(([f], i) => `<th scope="col"${state.view === f ? ' class="qlp-q-on"' : ""} title="${esc(BROWSER_NAMES[f])}">${i + 1}<span>${esc(BROWSER_NAMES[f])}</span></th>`).join("")}<th scope="col">${esc(L.total)}</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">${esc(T.court.site)}</th>${per.map(([f, r]) => `<td${state.view === f ? ' class="qlp-q-on"' : ""}>${r.site}</td>`).join("")}<td>${score(fams.flatMap((f) => cellsOf(s.tests, f))).site}</td></tr>
+              <tr><th scope="row">${esc(T.court.bug)}</th>${per.map(([f, r]) => `<td${state.view === f ? ' class="qlp-q-on"' : ""}>${r.bug}</td>`).join("")}<td>${score(fams.flatMap((f) => cellsOf(s.tests, f))).bug}</td></tr>
+            </tbody>
+          </table>`
+        : "";
+    return `<section class="qlp-score" aria-label="${esc(T.statusLabel)}">
+      <div class="qlp-led" role="group" aria-label="${esc(L.label(num(tot.site), num(tot.bug)))}">
+        <div class="qlp-led-team qlp-led-site">
+          <span class="qlp-led-name">${esc(T.court.site)}</span>
+          <span class="qlp-led-pts" aria-hidden="true">${num(tot.site)}</span>
+          <span class="qlp-led-small" title="${esc(L.foulsHint)}">${esc(L.fouls)} <b>${tot.fouls}</b></span>
+        </div>
+        <div class="qlp-led-mid">
+          <span class="qlp-led-small">${esc(L.clock)}</span>
+          <span class="qlp-led-clock">${clock(d.durationMs)}</span>
+          <span class="qlp-led-small">${esc(current ? L.periodOne : L.period)} <b>${current || fams.length || 1}</b></span>
+        </div>
+        <div class="qlp-led-team qlp-led-bug">
+          <span class="qlp-led-name">${esc(T.court.bug)}</span>
+          <span class="qlp-led-pts" aria-hidden="true">${num(tot.bug)}</span>
+        </div>
+      </div>
+      ${periods}
+      <p class="qlp-led-rules">${esc(L.rules)}${tot.fouls ? " " + esc(L.foulsHint) : ""}</p>
+      <p class="qlp-scoreline">${esc(line)}</p>
+      <div class="qlp-head"><span class="qlp-pill ${pillClass}"><span class="qlp-dot"></span>${esc(pillText)}</span></div>
+      <div class="qlp-stats">
+        <div class="qlp-stat"><span class="qlp-num">${d.passed}/${verified}</span><span class="qlp-label">${esc(T.checksPassed)}</span>${
+          d.skipped ? `<span class="qlp-sub qlp-sub-skipped">${esc(T.notVerifiedCount(d.skipped))}</span>` : ""
+        }</div>
+        <div class="qlp-stat"><span class="qlp-num">${none ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span></div>
+        ${renderDurationStat(d)}
+      </div>
+      <p class="qlp-meta qlp-last">${esc(T.lastRun(timeAgo(d.startedAt), T.triggers[d.trigger] || d.trigger))}</p>
+    </section>`;
+  }
+
+  // Tiri sbagliati della vista aperta: prima quelli da tre. Toccandoli si vedono sul campo.
+  function renderMissed(tests, info) {
+    const missed = tests
+      .filter((t) => isMiss(shotState(t, info)))
+      .sort((a, b) => (priorityOf(a) === "blocker" ? 0 : 1) - (priorityOf(b) === "blocker" ? 0 : 1));
+    return `<section class="qlp-missed" aria-labelledby="qlp-missed-title">
+      <h3 id="qlp-missed-title" class="qlp-missed-title">${esc(T.court.missedTitle)}</h3>
+      ${
+        missed.length
+          ? `<p class="qlp-missed-hint">${esc(T.court.missedHint)}</p><ul>${missed
+              .map(
+                (t) => `<li><button type="button" class="qlp-missed-item" data-shot="${esc(shotKey(t))}">
+                  <span class="qlp-pts qlp-pts-${priorityOf(t)}" aria-hidden="true">${priorityOf(t) === "blocker" ? 3 : 2}</span>
+                  <span class="qlp-missed-name">${esc(titleOf(t))}</span>
+                  <span class="qlp-missed-prio">${PRIORITY_NAMES[priorityOf(t)]}</span></button></li>`,
+              )
+              .join("")}</ul>`
+          : `<p class="qlp-missed-none">${esc(T.court.noMisses)}</p>`
+      }
+    </section>`;
+  }
+
+  // Tabellino: una riga per browser o dispositivo, con il punteggio, i tiri da tre e da due a segno e la durata.
+  function renderBoxScore(s) {
+    const rows = Object.keys(BROWSER_NAMES)
+      .filter((f) => s.tests.some((t) => t.browsers && f in t.browsers))
+      .map((f) => {
+        const cells = s.tests.filter((t) => t.browsers && f in t.browsers).map((t) => [priorityOf(t), t.browsers[f]]);
+        const verified = cells.filter(([, st]) => st !== "skipped");
+        const made = verified.filter(([, st]) => st === "passed").length;
+        const pts = score(cells);
+        const of = (p) => {
+          const v = verified.filter(([q]) => q === p);
+          return v.length ? T.box.of(v.filter(([, st]) => st === "passed").length, v.length) : "–";
+        };
+        const run = s.runs && s.runs[f];
+        const ms = isCourtSection() ? s.tests.reduce((sum, t) => sum + ((t.durations && t.durations[f]) || 0), 0) : run && run.durationMs;
+        const result = !verified.length
+          ? `<span class="qlp-box-postponed">${esc(T.box.postponed)}</span>`
+          : `<span class="${made === verified.length ? "" : "qlp-box-ko"}">${esc(T.box.score(pts.site, pts.bug))}</span>`;
+        const name = isCourtSection()
+          ? esc(BROWSER_NAMES[f])
+          : `<button type="button" class="qlp-box-open" data-view="${esc(f)}" aria-label="${esc(T.box.open(BROWSER_NAMES[f]))}">${esc(BROWSER_NAMES[f])}</button>`;
+        return `<tr${state.view === f ? ' class="qlp-box-current"' : ""}><th scope="row">${name}</th><td>${result}</td><td>${of("blocker")}</td><td>${of("major")}</td><td>${ms ? minutes(ms) : "–"}</td></tr>`;
+      });
+    if (!rows.length) return "";
+    const max = Math.max(0, ...Object.values(s.runs || {}).map((r) => r.durationMs || 0));
+    const note = isCourtSection()
+      ? ""
+      : `<p class="qlp-box-note">${esc(isMobileSection() ? T.chartNoteMobile : T.chartNote)}${s.totalMs && s.totalMs > max ? " " + esc(T.overhead(minutes(s.totalMs - max))) : ""}</p>`;
+    return `<section class="qlp-box" aria-labelledby="qlp-box-title">
+      <div class="qlp-box-text">
+        <h3 id="qlp-box-title" class="qlp-box-title">${esc(T.box.title)}</h3>
+        <p>${esc(T.box.intro)}</p>
+        <button type="button" class="qlp-how-link" aria-haspopup="dialog">${esc(T.howTitle)}</button>
+      </div>
+      <div class="qlp-box-table">
+        <table><thead><tr>${T.box.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>
+        ${note}
+      </div>
+    </section>`;
+  }
+
   // Primo livello: Funzionalità oppure Sicurezza.
   function renderAreas() {
-    return `<h2 class="qlp-areas-title">${esc(T.areasLabel)}</h2>
-      <div class="qlp-areas" role="group" aria-label="${esc(T.areasLabel)}">${AREAS.map(
+    return `<nav class="qlp-areas" aria-label="${esc(T.areasLabel)}">${AREAS.map(
       (area) =>
-        `<button type="button" class="qlp-area" data-area="${area}" aria-pressed="${currentArea() === area}">
-          <span class="qlp-area-name">${svg(ICONS[area])}${esc(T.areas[area])}</span>
-          <span class="qlp-area-desc">${esc(T.areaDesc[area])}</span>
-        </button>`,
-    ).join("")}</div>`;
+        `<button type="button" class="qlp-area" data-area="${area}" aria-pressed="${currentArea() === area}">${esc(T.areas[area])}</button>`,
+    ).join("")}</nav>`;
   }
+
 
   // Indirizzo della scheda Sicurezza, da condividere. Due forme:
   //   ?campo=sicurezza  (consigliata nei link: sopravvive a redirect, CAPTCHA e browser delle app,
@@ -1404,10 +1701,10 @@
         let dot = "";
         if (key !== "all" && s.tests.some((t) => t.browsers && key in t.browsers)) {
           const ok = s.tests.every((t) => !t.browsers || !(key in t.browsers) || isOk(t.browsers[key]));
-          dot = `<span class="qlp-tab-dot ${ok ? "qlp-ok" : "qlp-ko"}"></span>`;
+          dot = ok ? "" : `<span class="qlp-tab-ko" aria-hidden="true">✕</span><span class="qlp-sr"> (${esc(T.notPassed)})</span>`;
         }
         const hint = key === "all" ? "" : ` title="${esc(T.engines[key])}"`;
-        return `<button type="button" role="tab" class="qlp-tab" data-view="${esc(key)}" aria-selected="${selected}"${hint}>${dot}${esc(name)}</button>`;
+        return `<button type="button" role="tab" class="qlp-tab" data-view="${esc(key)}" aria-selected="${selected}"${hint}>${esc(name)}${dot}</button>`;
       })
       .join("")}</div>`;
   }
@@ -1445,63 +1742,44 @@
     // Esito in alto: verde, rosso oppure giallo quando l'hosting ha bloccato tutti i controlli.
     const [pillClass, pillText] =
       d.status === "unverified" ? ["qlp-unk", T.siteUnverified] : ok ? ["qlp-ok", T.siteOk] : ["qlp-ko", T.siteKo];
+    const deviceNote = isCourtSection()
+      ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote }[state.section])}</p>${
+          isSecuritySection() && courtStatus("security") && courtStatus("security").manualOnly
+            ? `<div class="qlp-owner-only" role="note"><p class="qlp-owner-only-title">${esc(T.ownerOnlyTitle)}</p><p>${esc(T.ownerOnly)}</p></div>`
+            : ""
+        }`
+      : isMobileSection()
+        ? `<p class="qlp-device-note">${esc(T.mobileNote)}</p>`
+        : isMobileVisitor()
+          ? `<p class="qlp-device-note">${esc(T.mobileVisitor)}</p>`
+          : "";
     const byFeature = {};
     const listed = state.priority === "all" ? d.tests : d.tests.filter((t) => priorityOf(t) === state.priority);
     for (const t of listed) (byFeature[featureOf(t)] ||= []).push(t);
 
-    // Riquadro dello stato, accanto al racconto: esito, anello con la percentuale e numeri principali.
-    const rate = d.status === "unverified" ? 0 : d.successRate;
-    const ring = 2 * Math.PI * 50;
-    // Prove verificate (superate + fallite) e non verificabili: il conteggio dice «superati su verificati»,
-    // i non verificabili stanno a parte, così «32/32» e «100%» raccontano la stessa cosa.
+    // La partita: carta di tiro a sinistra, tabellone, palla a due e tiri sbagliati a destra.
     const verified = d.total - (d.skipped || 0);
-    const failedCount = verified - d.passed;
-    const arc = (n) => (d.total ? (n / d.total) * ring : 0);
-    const segment = (cls, len, offset) =>
-      len > 0
-        ? `<circle cx="60" cy="60" r="50" class="${cls}" stroke-dasharray="${len.toFixed(1)} ${ring.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 60 60)"/>`
-        : "";
-    const statusPanel = d.tests.length
-      ? `<section class="qlp-status" aria-label="${esc(T.statusLabel)}">
-          <h3 class="qlp-results-title">${esc(T.resultsTitle)}</h3>
-          <div class="qlp-head">
-            <span class="qlp-pill ${pillClass}">
-              <span class="qlp-dot"></span>${esc(pillText)}
-            </span>
+    const game = d.tests.length
+      ? `<div class="qlp-game">
+          <div class="qlp-game-court">
+            ${renderCourt(d.tests, info)}
+            ${renderShotInfo(d.tests, info)}
           </div>
-          <p class="qlp-meta qlp-last">${esc(T.lastRun(timeAgo(d.startedAt), T.triggers[d.trigger] || d.trigger))}</p>
-          <div class="qlp-status-main">
-            <svg class="qlp-ring ${pillClass}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <circle cx="60" cy="60" r="50" class="qlp-ring-track"/>
-              ${segment("qlp-ring-fill qlp-ring-passed", arc(d.passed), 0)}
-              ${segment("qlp-ring-fill qlp-ring-failed", arc(failedCount), arc(d.passed))}
-              ${segment("qlp-ring-fill qlp-ring-skipped", arc(d.skipped || 0), arc(d.passed) + arc(failedCount))}
-              <text x="60" y="67" text-anchor="middle">${d.status === "unverified" ? "—" : Math.round(rate) + "%"}</text>
-            </svg>
-            <div class="qlp-stats">
-              <div class="qlp-stat"><span class="qlp-num">${d.passed}/${verified}</span><span class="qlp-label">${esc(T.checksPassed)}</span>${
-                d.skipped ? `<span class="qlp-sub qlp-sub-skipped">${esc(T.notVerifiedCount(d.skipped))}</span>` : ""
-              }</div>
-              <div class="qlp-stat"><span class="qlp-num">${d.status === "unverified" ? "—" : d.successRate.toLocaleString(LANG) + "%"}</span><span class="qlp-label">${esc(T.successRate)}</span>${
-                d.skipped && d.status !== "unverified" ? `<span class="qlp-sub">${esc(T.ofVerified)}</span>` : ""
-              }</div>
-              ${renderDurationStat(d)}
-            </div>
+          <div class="qlp-game-side">
+            ${renderScoreboard(d, pillClass, pillText, s)}
+            <div class="qlp-actions">${renderButton()}</div>
+            ${deviceNote}
+            ${renderLiveProgress()}
+            ${C().message ? `<p class="qlp-message qlp-message-${C().messageKind}" role="status">${esc(C().message)}</p>` : renderCourtNote()}
+            ${d.skipped && verified > 0 ? `<p class="qlp-blocked">${esc(T.blockedNote(d.skipped))}</p>` : ""}
+            ${renderMissed(d.tests, info)}
           </div>
-          ${d.skipped ? `<p class="qlp-blocked">${esc(T.blockedNote(d.skipped))}</p>` : ""}
-          ${
-            state.view === "all" && s.browsers && s.browsers.length > 1
-              ? `<p class="qlp-meta qlp-matrix">${esc(
-                  (isMobileSection() ? T.matrixMobile : T.matrix)(s.checks, s.browsers.map((b) => BROWSER_NAMES[b] || b)),
-                )}</p>`
-              : ""
-          }
-        </section>`
-      : "";
+        </div>
+        ${state.view === "all" ? renderBoxScore(s) : ""}`
+      : `<div class="qlp-actions">${renderButton()}</div>${deviceNote}${renderLiveProgress()}`;
 
     const body = d.tests.length
       ? `
-        ${state.view === "all" ? renderChart(s) : ""}
         ${renderLegend(s)}
         <h3 class="qlp-results-title qlp-cases-title">${esc(T.casesTitle(listed.length))}</h3>
         ${renderPriorityFilter(d.tests)}
@@ -1540,9 +1818,9 @@
                       }
                     }
                     const rowClass = liveRow ? `qlp-t-${liveRow}` : `qlp-t-${esc(st)}`;
-                    const icon = liveRow === "running" ? '<span class="qlp-spin" aria-hidden="true"></span>' : liveRow === "pending" ? "○" : STATUS_ICON[st] || "?";
+                    const icon = liveRow === "running" ? '<span class="qlp-spin" aria-hidden="true"></span>' : liveRow === "pending" ? "○" : shotIcon(st);
                     return `<li class="${rowClass}">
-                      <span class="qlp-icon" aria-label="${esc(liveRow || st)}">${icon}</span>
+                      <span class="qlp-icon" role="img" aria-label="${esc(T.court.state[liveRow || st] || st)}">${icon}</span>
                       <span class="qlp-name">${esc(titleOf(t))}${mixed ? renderType(t.type) : ""}${t.priority ? ` ${renderPriority(priorityOf(t))}` : ""}${
                         explainOf(t)
                           ? ` <button type="button" class="qlp-info" data-key="${esc(t.key)}" aria-haspopup="dialog" aria-label="${esc(T.explainButton(titleOf(t)))}" title="${esc(T.explainButton(titleOf(t)))}">i</button>`
@@ -1567,30 +1845,13 @@
           <h2 class="qlp-hero-title">${esc(T.heroTitle)}</h2>
           ${T.heroStory.map((p) => `<p class="qlp-story">${esc(p)}</p>`).join("")}
         </div>
-        ${statusPanel}
-      </div>
-      <div class="qlp-card ${C().justUpdated ? "qlp-updated" : ""}">
         ${renderAreas()}
+      </div>
+      <div class="qlp-card ${C().justUpdated ? "qlp-updated" : ""}" data-court="${currentArea()}">
+        <p class="qlp-area-desc">${esc(T.areaDesc[currentArea()])}</p>
         ${renderSections()}
         ${renderTabs(s)}
-        <div class="qlp-actions">
-          ${renderButton()}
-        </div>
-        ${
-          isCourtSection()
-            ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote }[state.section])}</p>${
-                isSecuritySection() && courtStatus("security") && courtStatus("security").manualOnly
-                  ? `<div class="qlp-owner-only" role="note"><p class="qlp-owner-only-title">${esc(T.ownerOnlyTitle)}</p><p>${esc(T.ownerOnly)}</p></div>`
-                  : ""
-              }`
-            : isMobileSection()
-            ? `<p class="qlp-device-note">${esc(T.mobileNote)}</p>`
-            : isMobileVisitor()
-              ? `<p class="qlp-device-note">${esc(T.mobileVisitor)}</p>`
-              : ""
-        }
-        ${renderLiveProgress()}
-        ${C().message ? `<p class="qlp-message qlp-message-${C().messageKind}" role="status">${esc(C().message)}</p>` : renderCourtNote()}
+        ${game}
         ${body}
       </div>`;
 
@@ -1613,6 +1874,28 @@
         if (!t) return;
         track("playground_explain", { area: t.area || "functional", check: t.method || t.key });
         explainDialog(t).showModal();
+      }),
+    );
+    const pickShot = (key) => {
+      state.shot[currentArea()] = key;
+      render();
+      const mk = [...root.querySelectorAll(".qlp-mk")].find((m) => m.dataset.shot === key);
+      if (mk) mk.focus({ preventScroll: true });
+    };
+    root.querySelectorAll(".qlp-mk").forEach((b) => b.addEventListener("click", () => pickShot(b.dataset.shot)));
+    root.querySelectorAll(".qlp-missed-item").forEach((b) =>
+      b.addEventListener("click", () => {
+        pickShot(b.dataset.shot);
+        const court = root.querySelector(".qlp-court");
+        if (court && court.getBoundingClientRect().top < 0) court.scrollIntoView({ block: "start", behavior: "smooth" });
+      }),
+    );
+    root.querySelectorAll(".qlp-box-open").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.view = b.dataset.view;
+        render();
+        const tab = root.querySelector(`.qlp-tab[data-view="${b.dataset.view}"]`);
+        if (tab) tab.focus();
       }),
     );
     const how = root.querySelector(".qlp-how-link");

@@ -20,11 +20,13 @@ public partial class PlaygroundTests : QualityLabTest
     protected static partial Regex StatusEn { get; }
     [GeneratedRegex("^The ")]
     protected static partial Regex EnglishName { get; }
-    [GeneratedRegex("Avvia i controlli su Firefox|Pulizia del parquet|Partita in corso")]
+    // "Palla a due" è il testo del Playground a tema basket; "Avvia i controlli" quello precedente,
+    // accettato finché sul sito non è pubblicata la nuova versione del plugin.
+    [GeneratedRegex("(Palla a due|Avvia i controlli) su Firefox|Pulizia del parquet|Partita in corso")]
     protected static partial Regex RunOnFirefoxOrBusy { get; }
     [GeneratedRegex("^Blocker")]
     protected static partial Regex BlockerButton { get; }
-    [GeneratedRegex("Avvia i controlli (ora|su )|Pulizia del parquet|Partita in corso")]
+    [GeneratedRegex("Palla a due|Avvia i controlli (ora|su )|Pulizia del parquet|Partita in corso")]
     protected static partial Regex RunOrBusy { get; }
 
     private const string PlaygroundUrl = BaseUrl + "/playground/";
@@ -126,7 +128,7 @@ public partial class PlaygroundTests : QualityLabTest
 
         // Non lo clicchiamo: questo test gira ogni ora e avvierebbe un'altra esecuzione all'infinito.
         // Verifichiamo solo che ci sia, in uno dei suoi stati possibili. Da smartphone e tablet
-        // la pagina apre il proprio dispositivo, es. "Avvia i controlli su iPhone".
+        // la pagina apre il proprio dispositivo, es. "Palla a due su iPhone".
         await Expect(Page.GetByRole(AriaRole.Button, new()
             {
                 NameRegex = RunOrBusy,
