@@ -443,29 +443,35 @@
 .qlp-modal h4 { margin: 16px 0 4px; font-size: 15px; text-transform: none; letter-spacing: normal; color: var(--qlp-ink); }
 .qlp-modal h4 + p { margin: 0; line-height: 1.55; }
 
-/* Tiri a canestro durante la partita: un piccolo campo scuro sotto la barra di avanzamento. */
-.qlp-shot {
-  display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 10px 14px;
-  background: var(--qlp-night); border-radius: 0; color: #fff;
-}
-.qlp-shot svg { width: 190px; height: auto; flex: none; overflow: visible; }
-.qlp-shot-net { transform-box: fill-box; transform-origin: center top; }
-.qlp-shot-rim { transform-box: fill-box; transform-origin: right center; }
-.qlp-shot-text { min-width: 0; }
-.qlp-shot-caption { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
-.qlp-shot-score { margin: 4px 0 0; font-size: 13px; color: #d9dcf0; }
-@media (max-width: 420px) { .qlp-shot svg { width: 110px; } .qlp-shot { gap: 10px; } }
+/* La partita sul campo: giocatori visti dall'alto, palla e luci, sopra il campo e senza intercettare i clic. */
+.qlp-stage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.qlp-stage text { font-family: var(--qlp-display); }
+.qlp-stage-ripple, .qlp-ball-body { transform-box: fill-box; transform-origin: center; }
 
-/* Il giocatore: una posa alla volta (palleggio, tiro, esultanza, delusione). */
-.qlp-shot .qlp-arms { display: none; }
-.qlp-shot[data-pose="dribble"] .qlp-arms-dribble,
-.qlp-shot[data-pose="gather"] .qlp-arms-gather,
-.qlp-shot[data-pose="shoot"] .qlp-arms-shoot,
-.qlp-shot[data-pose="cheer"] .qlp-arms-cheer,
-.qlp-shot[data-pose="sad"] .qlp-arms-sad { display: inline; }
-/* La palla del palleggio si vede solo mentre palleggia: durante il tiro vola l'altra. */
-.qlp-shot:not([data-pose="dribble"]) .qlp-dribble-ball { opacity: 0; }
-.qlp-head { transform-box: fill-box; transform-origin: center bottom; }
+/* Il pannello "In campo ora": fasi, controllo in corso, avanzamento, ultimo tiro. */
+.qlp-now { margin: 0 0 20px; background: var(--qlp-night); color: #fff; border: 3px solid var(--qlp-ink); }
+.qlp-now-head { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 0; }
+.qlp-now-live { display: inline-flex; align-items: center; gap: 8px; font: 800 20px/1 var(--qlp-display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--qlp-orange); }
+.qlp-now-live .qlp-pulse { background: var(--qlp-orange); }
+.qlp .qlp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; counter-reset: qlp-step; }
+.qlp .qlp-step { margin: 0; padding: 6px 0 0; border-top: 4px solid #3a3f6b; font-size: 12px; line-height: 1.25; color: #aeb3d6; counter-increment: qlp-step; }
+.qlp .qlp-step::before { content: counter(qlp-step) ". "; font-weight: 700; }
+.qlp .qlp-step-done { border-top-color: #8f95c4; color: #d9dcf0; }
+.qlp .qlp-step-now { border-top-color: var(--qlp-orange); color: #fff; font-weight: 700; }
+.qlp-now-main { padding: 14px 16px; margin-top: 10px; background: rgba(255, 255, 255, 0.06); min-height: 92px; }
+.qlp-now-main p { margin: 0; }
+.qlp-now-kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #ffb27a; }
+.qlp-now-title { margin-top: 4px !important; font: 800 24px/1.1 var(--qlp-display); }
+.qlp-now-meta { margin-top: 4px !important; font-size: 14px; color: #d9dcf0; }
+.qlp-now-what { margin-top: 8px !important; font-size: 14px; line-height: 1.5; color: #fff; }
+.qlp-now-text { margin-top: 6px !important; font-size: 15px; line-height: 1.5; }
+.qlp-now .qlp-live { margin: 0; padding: 12px 16px; }
+.qlp-now .qlp-live-pct { color: #fff; }
+.qlp-now .qlp-live-track { background: #2a2f5c; }
+.qlp-live-score { margin: 6px 0 0; font-size: 13px; color: #d9dcf0; }
+.qlp-now-last { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 16px 12px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; }
+.qlp-now-last-icon { flex: none; width: 22px; height: 22px; }
+.qlp-now-last-icon svg { display: block; width: 100%; height: 100%; }
 
 /* Sicurezza: riquadro che spiega perché solo il proprietario può avviare i controlli. */
 .qlp-owner-only { margin: 12px 0 0; padding: 12px 14px; border-radius: 0; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; font-size: 14px; line-height: 1.5; }
