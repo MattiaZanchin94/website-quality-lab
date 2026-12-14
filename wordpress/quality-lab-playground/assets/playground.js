@@ -47,6 +47,12 @@
       resultsTitle: "Risultati dell'ultima esecuzione",
       casesTitle: (n) => `Tutti i controlli (${n})`,
       legendTypes: "Tipologia di test",
+      legendTitle: "Come si legge la partita",
+      legendMore: "Tutta la legenda",
+      legendHint: "Prima volta qui? Parti da qui: in un minuto capisci come si legge il campo.",
+      legendHintClose: "Nascondi il suggerimento",
+      legendIntro: "Ogni pallone sul campo è un controllo del sito. Il simbolo dice com'è andato; la posizione dice quanto è importante: i più importanti si tirano da tre.",
+      legendScore: "Il punteggio",
       legendPriorities: "Priorità",
       slowest: "il più lento",
       chartNote: "I browser vengono controllati contemporaneamente, ognuno su un computer separato: la verifica dura quanto il browser più lento.",
@@ -219,6 +225,7 @@
       },
       other: "Altro",
       runNow: "Palla a due: avvia i controlli",
+      kickoff: (min) => `Gioca una partita vera: i controlli partono adesso sul sito e la segui qui, in circa ${min === 1 ? "1 minuto" : `${min} minuti`}.`,
       // Il Playground è un campetto: una partita alla volta, poi una pausa per pulire il parquet.
       running: "Partita in corso…",
       availableIn: (min) => `Pulizia del parquet: libero tra ${min} min`,
@@ -301,6 +308,12 @@
       resultsTitle: "Latest run results",
       casesTitle: (n) => `All checks (${n})`,
       legendTypes: "Test type",
+      legendTitle: "How to read the game",
+      legendMore: "Full legend",
+      legendHint: "First time here? Start here: in a minute you'll know how to read the court.",
+      legendHintClose: "Hide the tip",
+      legendIntro: "Every ball on the court is a check of the site. The symbol tells how it went; the position tells how much it matters: the most important ones are three-pointers.",
+      legendScore: "The score",
       legendPriorities: "Priority",
       slowest: "the slowest",
       chartNote: "The browsers are checked at the same time, each on a separate computer: the run lasts as long as the slowest browser.",
@@ -466,6 +479,7 @@
       },
       other: "Other",
       runNow: "Tip-off: run the checks",
+      kickoff: (min) => `Play a real game: the checks start now on the site and you follow it here, in about ${min === 1 ? "1 minute" : `${min} minutes`}.`,
       running: "Game in progress…",
       availableIn: (min) => `Mopping the court: free in ${min} min`,
       courtBusy: "The court is busy: a game is on. When it ends, you can play too; meanwhile, you can follow it below.",
@@ -820,7 +834,7 @@
 
   // Legenda come elenco: un tipo o una priorità per riga, con la sua spiegazione.
   // Legenda in due gruppi con il loro titolo: tipologia di test e priorità.
-  function renderLegend(s) {
+  function renderLegend(s, h = "h5") {
     const groups = [];
     // I tre esiti: verde, rosso e «non verificabile» (la protezione anti-bot ha bloccato il controllo).
     groups.push([
@@ -839,7 +853,7 @@
     return `<div class="qlp-legend">${groups
       .map(
         ([title, items]) => `<div class="qlp-legend-group">
-          <h5>${esc(title)}</h5>
+          <${h}>${esc(title)}</${h}>
           <ul>${items.map(([chip, text]) => `<li>${chip}<span>${esc(text)}</span></li>`).join("")}</ul>
         </div>`,
       )
@@ -890,6 +904,57 @@
       <ul>${lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>
       <form method="dialog"><button type="submit" class="qlp-run">${esc(T.close)}</button></form>`;
     return dialog;
+  }
+
+  // Finestra "Come si legge la partita": la legenda completa e le regole del punteggio, in un posto solo.
+  // Sotto il campo resta la mini-legenda dei tre simboli, che serve a colpo d'occhio.
+  let legendBox = null;
+  function legendDialog(s) {
+    if (!legendBox) {
+      legendBox = document.createElement("dialog");
+      legendBox.className = "qlp qlp-modal qlp-modal-legend";
+      legendBox.setAttribute("aria-labelledby", "qlp-legend-title");
+      legendBox.setAttribute("data-no-translation", "");
+      legendBox.addEventListener("click", (e) => {
+        if (e.target === legendBox) legendBox.close();
+      });
+      // La pagina si ridisegna mentre la finestra è aperta: alla chiusura il fuoco torna al pulsante nuovo.
+      legendBox.addEventListener("close", () => {
+        if (!document.activeElement || document.activeElement === document.body) {
+          const b = root.querySelector(".qlp-legend-btn");
+          if (b) b.focus();
+        }
+      });
+      document.body.appendChild(legendBox);
+    }
+    const L = T.court.led;
+    legendBox.innerHTML = `
+      <h3 id="qlp-legend-title" tabindex="-1">${esc(T.legendTitle)}</h3>
+      <p class="qlp-legend-intro">${esc(T.legendIntro)}</p>
+      ${renderLegend(s, "h4")}
+      <h4>${esc(T.legendScore)}</h4>
+      <p>${esc(L.rules)} ${esc(L.foulsHint)}</p>
+      <form method="dialog"><button type="submit" class="qlp-run">${esc(T.close)}</button></form>`;
+    return legendBox;
+  }
+  const legendIcon = () => svg(ICONS.info, 18);
+  // Alla prima visita, un suggerimento accanto al pulsante; sparisce per sempre quando si apre la legenda
+  // o lo si chiude. Si ricorda solo questo, nel browser del visitatore (nessun cookie, nessun dato personale).
+  const HINT_KEY = "qlp-legend-seen";
+  const hintSeen = () => {
+    try {
+      return localStorage.getItem(HINT_KEY) === "1";
+    } catch (e) {
+      return true; // memoria del browser non disponibile: meglio non mostrarlo a ogni visita
+    }
+  };
+  function hideHint() {
+    try {
+      localStorage.setItem(HINT_KEY, "1");
+    } catch (e) {
+      // niente da fare: il suggerimento sparisce comunque per questa visita
+    }
+    state.hintHidden = true;
   }
 
   // Finestra ⓘ: spiegazione di un controllo in parole semplici (cosa verifica e perché conta).
@@ -1679,6 +1744,7 @@
         <li><span class="qlp-key-icon">${ICON.ball}</span>${esc(T.court.made)}</li>
         <li><span class="qlp-key-icon">${ICON.miss}</span>${esc(T.court.missed)}</li>
         <li><span class="qlp-key-icon">${ICON.void}</span>${esc(T.court.void)}</li>
+        <li><button type="button" class="qlp-legend-link" aria-haspopup="dialog">${esc(T.legendMore)}</button></li>
       </ul>`;
   }
 
@@ -1831,7 +1897,7 @@
         <p>${esc(T.box.intro)}</p>
         <button type="button" class="qlp-how-link" aria-haspopup="dialog">${esc(T.howTitle)}</button>
       </div>
-      <div class="qlp-box-table">
+      <div class="qlp-box-table" role="region" tabindex="0" aria-label="${esc(T.box.title)}">
         <table><thead><tr>${T.box.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>
         ${note}
       </div>
@@ -1954,11 +2020,7 @@
     const [pillClass, pillText] =
       d.status === "unverified" ? ["qlp-unk", T.siteUnverified] : ok ? ["qlp-ok", T.siteOk] : ["qlp-ko", T.siteKo];
     const deviceNote = isCourtSection()
-      ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote }[state.section])}</p>${
-          isSecuritySection() && courtStatus("security") && courtStatus("security").manualOnly
-            ? `<div class="qlp-owner-only" role="note"><p class="qlp-owner-only-title">${esc(T.ownerOnlyTitle)}</p><p>${esc(T.ownerOnly)}</p></div>`
-            : ""
-        }`
+      ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote }[state.section])}</p>`
       : isMobileSection()
         ? `<p class="qlp-device-note">${esc(T.mobileNote)}</p>`
         : isMobileVisitor()
@@ -1979,9 +2041,7 @@
           <div class="qlp-game-side">
             ${renderLiveProgress()}
             ${renderScoreboard(d, pillClass, pillText, s)}
-            <div class="qlp-actions">${renderButton()}</div>
             ${deviceNote}
-            ${C().message ? `<p class="qlp-message qlp-message-${C().messageKind}" role="status">${esc(C().message)}</p>` : renderCourtNote()}
             ${d.skipped && verified > 0 ? `<p class="qlp-blocked">${esc(T.blockedNote(d.skipped))}</p>` : ""}
             ${renderMissed(d.tests, info)}
           </div>
@@ -1989,9 +2049,22 @@
         ${state.view === "all" ? renderBoxScore(s) : ""}`
       : `<div class="qlp-actions">${renderButton()}</div>${deviceNote}${renderLiveProgress()}`;
 
+    // Palla a due in alto, subito sotto le schede: il primo invito della pagina è giocare una partita vera.
+    const button = renderButton();
+    // Sicurezza: accanto al pulsante, il perché solo il proprietario può avviarla.
+    const ownerOnly = isSecuritySection() && courtStatus("security") && courtStatus("security").manualOnly
+      ? `<div class="qlp-owner-only" role="note"><p class="qlp-owner-only-title">${esc(T.ownerOnlyTitle)}</p><p>${esc(T.ownerOnly)}</p></div>`
+      : "";
+    const note = ownerOnly + (C().message ? `<p class="qlp-message qlp-message-${C().messageKind}" role="status">${esc(C().message)}</p>` : renderCourtNote());
+    const kickoff = d.tests.length && (button || note)
+      ? `<div class="qlp-kickoff">
+          ${button ? `${button.includes("disabled") ? "" : `<p class="qlp-kickoff-text">${esc(T.kickoff(GAME_MINUTES[currentArea()]))}</p>`}<div class="qlp-actions">${button}</div>` : ""}
+          ${note}
+        </div>`
+      : "";
+
     const body = d.tests.length
       ? `
-        ${renderLegend(s)}
         <h3 class="qlp-results-title qlp-cases-title">${esc(T.casesTitle(listed.length))}</h3>
         ${renderPriorityFilter(d.tests)}
         <div class="qlp-tests">
@@ -2059,9 +2132,16 @@
         ${renderAreas()}
       </div>
       <div class="qlp-card ${C().justUpdated ? "qlp-updated" : ""}" data-court="${currentArea()}">
-        <p class="qlp-area-desc">${esc(T.areaDesc[currentArea()])}</p>
+        <div class="qlp-card-top">
+          <p class="qlp-area-desc">${esc(T.areaDesc[currentArea()])}</p>
+          ${s.tests.length ? `<button type="button" class="qlp-legend-btn" aria-haspopup="dialog">${legendIcon()}${esc(T.legendTitle)}</button>` : ""}
+          ${s.tests.length && !state.hintHidden && !hintSeen()
+            ? `<p class="qlp-legend-hint"><span>${esc(T.legendHint)}</span><button type="button" class="qlp-hint-close" aria-label="${esc(T.legendHintClose)}">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 16)}</button></p>`
+            : ""}
+        </div>
         ${renderSections()}
         ${renderTabs(s)}
+        ${kickoff}
         ${game}
         ${body}
       </div>`;
@@ -2115,6 +2195,26 @@
         if (tab) tab.focus();
       }),
     );
+    root.querySelectorAll(".qlp-legend-btn, .qlp-legend-link").forEach((b) =>
+      b.addEventListener("click", () => {
+        track("playground_legend", { area: currentArea(), hint: !state.hintHidden && !hintSeen() });
+        hideHint();
+        const hint = root.querySelector(".qlp-legend-hint");
+        if (hint) hint.remove();
+        const d = legendDialog(s);
+        d.showModal();
+        d.querySelector("h3").focus(); // si parte dall'inizio, non dal pulsante Chiudi in fondo
+        d.scrollTop = 0;
+      }),
+    );
+    const hintClose = root.querySelector(".qlp-hint-close");
+    if (hintClose)
+      hintClose.addEventListener("click", () => {
+        hideHint();
+        render();
+        const b = root.querySelector(".qlp-legend-btn");
+        if (b) b.focus();
+      });
     const how = root.querySelector(".qlp-how-link");
     if (how) how.addEventListener("click", () => howDialog().showModal());
     root.querySelectorAll("details.qlp-group").forEach((g) =>

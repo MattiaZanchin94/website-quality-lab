@@ -63,7 +63,32 @@
 
 .qlp-card { border: 1px solid var(--qlp-border); border-top: 0; padding: 24px 32px 32px; background: #fff; transition: box-shadow 0.4s; }
 .qlp-updated { box-shadow: 0 0 0 3px var(--qlp-orange); }
-.qlp-area-desc { margin: 0 0 16px; color: var(--qlp-muted); font-size: 15px; }
+.qlp-area-desc { margin: 0; color: var(--qlp-muted); font-size: 15px; }
+/* In cima alla scheda: la descrizione del campetto e, a destra, "Come si legge la partita" (secondario: bordo, niente arancione). */
+.qlp-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 16px; }
+.qlp .qlp-legend-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; margin: 0;
+  border: 2px solid var(--qlp-ink); border-radius: 0; background: #fff; color: var(--qlp-ink);
+  font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: normal; cursor: pointer;
+}
+.qlp .qlp-legend-btn:hover { background: var(--qlp-ink); color: #fff; }
+.qlp .qlp-legend-btn:focus-visible, .qlp .qlp-legend-link:focus-visible { outline: 3px solid var(--qlp-orange); outline-offset: 2px; }
+/* Suggerimento della prima visita: una nuvoletta che indica il pulsante della legenda. */
+.qlp-legend-hint {
+  position: relative; flex: 1 1 100%; display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--qlp-ink);
+}
+.qlp-legend-hint span { position: relative; padding: 8px 12px; background: #fff1e4; border: 2px solid var(--qlp-orange); }
+.qlp-legend-hint span::before {
+  content: ""; position: absolute; top: -9px; right: 28px; width: 14px; height: 14px;
+  background: #fff1e4; border-left: 2px solid var(--qlp-orange); border-top: 2px solid var(--qlp-orange); transform: rotate(45deg);
+}
+.qlp .qlp-hint-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; color: var(--qlp-ink); cursor: pointer; }
+.qlp .qlp-hint-close:hover { background: #fff1e4; color: var(--qlp-ink); }
+.qlp .qlp-hint-close:focus-visible { outline: 3px solid var(--qlp-orange); outline-offset: 2px; }
+@media (max-width: 600px) { .qlp-legend-hint { justify-content: flex-start; } .qlp-legend-hint span::before { right: auto; left: 28px; } }
+.qlp .qlp-legend-link { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; color: var(--qlp-ink); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: normal; }
+.qlp .qlp-legend-link:hover { background: none; color: var(--qlp-ink); text-decoration-thickness: 2px; }
 
 /* Computer oppure smartphone e tablet (solo Funzionalità). */
 .qlp-sections { display: flex; gap: 0; margin: 0 0 16px; border: 2px solid var(--qlp-ink); }
@@ -303,6 +328,13 @@
 .qlp-modal ul { margin: 0 0 20px; padding-left: 20px; }
 .qlp-modal li { margin: 8px 0; }
 .qlp-modal form { display: flex; justify-content: flex-end; margin: 0; }
+/* La legenda nella finestra: un gruppo sotto l'altro, senza riquadro. */
+.qlp-modal-legend { width: min(620px, calc(100% - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; }
+.qlp-modal-legend h3:focus { outline: none; }
+.qlp-legend-intro { margin: 0 0 16px; line-height: 1.55; }
+.qlp-modal-legend .qlp-legend { grid-template-columns: 1fr; padding: 0; border: 0; margin: 0 0 8px; color: var(--qlp-ink); font-size: 15px; }
+.qlp-modal-legend .qlp-legend h4 { margin: 8px 0 8px; }
+.qlp-modal-legend h4 + p { margin: 0 0 20px; }
 /* Tipo di test: icona del suo significato (fumo per Smoke, freccia indietro per Regression) e la parola. */
 .qlp-type {
   display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; vertical-align: -2px;
@@ -366,12 +398,17 @@
 .qlp-run:disabled { background: #c9ccdb; color: #3a4063; cursor: default; }
 .qlp-run:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 3px; }
 .qlp-link { font-size: 15px; }
-
-.qlp-progress { margin: -8px 0 20px; padding-left: 20px; color: var(--qlp-muted); font-size: 14px; }
-.qlp-progress .qlp-done { color: var(--qlp-ok); }
-.qlp-progress .qlp-done::after { content: " ✓"; }
-.qlp-progress .qlp-now { color: inherit; font-weight: 600; }
-.qlp-progress .qlp-now::after { content: " …"; }
+/* Palla a due in alto: una fascia arancione chiara con l'invito e il pulsante grande. */
+.qlp-kickoff {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  margin: 0 0 24px; padding: 16px 20px; background: #fff1e4; border: 3px solid var(--qlp-ink); border-left: 10px solid var(--qlp-orange);
+}
+.qlp-kickoff-text { flex: 1 1 260px; margin: 0; font-size: 16px; line-height: 1.45; color: var(--qlp-ink); }
+.qlp-kickoff .qlp-actions { margin: 0; }
+.qlp-kickoff .qlp-run { min-height: 58px; padding: 0 28px; font-size: 19px; box-shadow: 4px 4px 0 var(--qlp-ink); }
+.qlp-kickoff .qlp-run:disabled { box-shadow: none; }
+.qlp-kickoff .qlp-message, .qlp-kickoff .qlp-owner-only { flex: 1 1 100%; margin: 0; }
+@media (max-width: 600px) { .qlp-kickoff .qlp-actions, .qlp-kickoff .qlp-run-wrap, .qlp-kickoff .qlp-run { width: 100%; } .qlp-kickoff .qlp-run { justify-content: center; padding: 0 16px; font-size: 17px; } }
 
 .qlp-message { margin: 0 0 16px; font-size: 14px; }
 /* Avviso evidenziato: es. pulsante premuto mentre una verifica era già in corso. */
@@ -480,3 +517,4 @@
 
 /* Il tema (Neve) scrive in maiuscolo i titoli h2 e h3: i nostri restano come sono scritti. */
 .qlp .qlp-cases-title { font-family: var(--qlp-display); font-weight: 800; font-size: 36px; line-height: 1; text-transform: none; letter-spacing: normal; color: var(--qlp-ink); }
+.qlp-box-table:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 3px; }
