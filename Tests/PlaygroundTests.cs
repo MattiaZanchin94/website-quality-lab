@@ -12,11 +12,13 @@ namespace QualityLab.Tests;
 [AllureLabel(FeatureEn, "Playground")]
 public partial class PlaygroundTests : QualityLabTest
 {
-    [GeneratedRegex("Sito operativo|Problemi rilevati")]
+    // Anche «Non verificabile al momento»: sui dispositivi la cui ultima partita è stata fermata dall'anti-bot
+    // (es. Android e Galaxy Fold) il Playground lo dice, ed è il comportamento giusto, non un errore della pagina.
+    [GeneratedRegex("Sito operativo|Problemi rilevati|Non verificabile al momento")]
     protected static partial Regex StatusIt { get; }
     [GeneratedRegex(@"\d+/\d+")]
     protected static partial Regex Score { get; }
-    [GeneratedRegex("Site operational|Issues detected")]
+    [GeneratedRegex("Site operational|Issues detected|Can't be verified right now")]
     protected static partial Regex StatusEn { get; }
     [GeneratedRegex("^The ")]
     protected static partial Regex EnglishName { get; }
