@@ -22,18 +22,18 @@ on:
         type: choice
         required: false
         default: all
-        options: [all, desktop, mobile, chromium, msedge, firefox, webkit, iphone, android, ipad, fold, seo, marketing, security]
+        options: [all, desktop, mobile, chromium, msedge, firefox, webkit, iphone, android, ipad, fold, seo, marketing, accessibility, security]
       test_alert:
         description: "Manda un messaggio di prova su Telegram (per verificare la configurazione degli avvisi)"
         type: boolean
         required: false
         default: false
 
-# Quattro "campetti", ognuno con la sua coda: Funzionalità (tutto il resto), SEO, Marketing e Sicurezza
-# (browser = seo / marketing / security). Nello stesso campetto una nuova richiesta aspetta che finisca
+# Cinque "campetti", ognuno con la sua coda: Funzionalità (tutto il resto), SEO, Marketing, Accessibilità e Sicurezza
+# (browser = seo / marketing / accessibility / security). Nello stesso campetto una nuova richiesta aspetta che finisca
 # quella in corso; campetti diversi possono giocare insieme.
 concurrency:
-  group: e2e-${{ contains(fromJSON('["security","seo","marketing"]'), inputs.browser) && inputs.browser || 'functional' }}
+  group: e2e-${{ contains(fromJSON('["security","seo","marketing","accessibility"]'), inputs.browser) && inputs.browser || 'functional' }}
   cancel-in-progress: false
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false # se un browser fallisce, gli altri continuano
       matrix:
-        browser: ${{ fromJSON(contains(fromJSON('["security","seo","marketing"]'), inputs.browser) && '["chromium"]' || inputs.browser == 'desktop' && '["chromium","msedge","firefox","webkit"]' || inputs.browser == 'mobile' && '["iphone","android","ipad","ipadland"]' || inputs.browser == 'ipad' && '["ipad","ipadland"]' || (inputs.browser && inputs.browser != 'all') && format('["{0}"]', inputs.browser) || '["chromium","msedge","firefox","webkit","iphone","android","ipad","ipadland","fold"]') }}
+        browser: ${{ fromJSON(contains(fromJSON('["security","seo","marketing","accessibility"]'), inputs.browser) && '["chromium"]' || inputs.browser == 'desktop' && '["chromium","msedge","firefox","webkit"]' || inputs.browser == 'mobile' && '["iphone","android","ipad","ipadland"]' || inputs.browser == 'ipad' && '["ipad","ipadland"]' || (inputs.browser && inputs.browser != 'all') && format('["{0}"]', inputs.browser) || '["chromium","msedge","firefox","webkit","iphone","android","ipad","ipadland","fold"]') }}
     env:
       # Motore di Playwright per ogni voce della matrice:
       #   Edge è Chromium con il channel "msedge"; Android e Galaxy Fold sono Chromium emulato;
@@ -69,12 +69,11 @@ jobs:
       # I controlli di SICUREZZA non girano mai da soli (né ogni ora né a ogni push) e gli ospiti della
       # Playground non possono avviarli: li avvia solo il proprietario, a mano da GitHub
       # (browser = security, source = manual). Tutte le altre esecuzioni li escludono.
-      # Campetti SEO e Marketing: stesso risultato con ogni browser, quindi girano solo su Chromium.
-      #   - partita SEO / Marketing (browser = seo / marketing): solo quei controlli;
-      #   - Chromium nelle esecuzioni orarie, nei push e negli avvii manuali: funzionalità + SEO + Marketing;
+      # Campetti SEO, Marketing e Accessibilità: girano solo su Chromium.
+      #   - partita SEO / Marketing / Accessibilità (browser = seo / marketing / accessibility): solo quei controlli;
+      #   - Chromium nelle esecuzioni orarie, nei push e negli avvii manuali: funzionalità + SEO + Marketing + Accessibilità;
       #   - partite di funzionalità avviate dagli ospiti e gli altri browser: solo funzionalità.
-      # L'accessibilità non gira qui: i suoi controlli si avviano dalla dashboard riservata.
-      TEST_FILTER: ${{ (inputs.browser == 'security' && inputs.source != 'website') && '--filter TestCategory=Security' || inputs.browser == 'seo' && '--filter TestCategory=Seo' || inputs.browser == 'marketing' && '--filter TestCategory=Marketing' || (matrix.browser == 'chromium' && inputs.source != 'website') && '--filter TestCategory!=Security&TestCategory!=Accessibility' || '--filter TestCategory!=Security&TestCategory!=Seo&TestCategory!=Marketing&TestCategory!=Accessibility' }}
+      TEST_FILTER: ${{ (inputs.browser == 'security' && inputs.source != 'website') && '--filter TestCategory=Security' || inputs.browser == 'seo' && '--filter TestCategory=Seo' || inputs.browser == 'marketing' && '--filter TestCategory=Marketing' || inputs.browser == 'accessibility' && '--filter TestCategory=Accessibility' || (matrix.browser == 'chromium' && inputs.source != 'website') && '--filter TestCategory!=Security' || '--filter TestCategory!=Security&TestCategory!=Seo&TestCategory!=Marketing&TestCategory!=Accessibility' }}
       HOME: /root
 
     steps:

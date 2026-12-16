@@ -78,12 +78,13 @@
         "L'iPad viene provato sia in verticale sia in orizzontale; il Galaxy Fold solo nelle esecuzioni automatiche.",
       ],
       // Primo livello: cosa si verifica. Secondo livello (solo Funzionalità): dove.
-      areas: { functional: "Funzionalità", security: "Sicurezza", marketing: "Marketing", seo: "SEO" },
+      areas: { functional: "Funzionalità", security: "Sicurezza", marketing: "Marketing", seo: "SEO", accessibility: "Accessibilità" },
       areaDesc: {
         functional: "Il sito si apre, il menu porta alle pagine giuste, i cookie rispettano la scelta.",
         security: "Connessione sicura e protezioni di base, verificate senza attaccare il sito.",
         marketing: "Statistiche affidabili, campagne misurabili, contatti sempre a portata.",
         seo: "I segnali che Google e i social leggono per capire e mostrare le pagine.",
+        accessibility: "Il sito si usa anche con la sola tastiera, con un lettore di schermo o con la vista ridotta.",
       },
       areasLabel: "Scegli il campetto",
       // Apertura della pagina: il racconto della palestra dei test.
@@ -164,6 +165,7 @@
         "Qui sotto trovi i risultati dell'ultima verifica, con la data.",
       durationSeo: "tempo dei controlli SEO",
       durationMarketing: "tempo dei controlli di marketing",
+      durationAccessibility: "tempo dei controlli di accessibilità",
       seoNote:
         "I segnali di base che Google e i social leggono su ogni pagina chiave: titolo, descrizione, lingua, " +
         "indirizzo canonico e anteprima per la condivisione. Sono uguali per tutti i browser, quindi vengono verificati una volta, con Chrome.",
@@ -171,6 +173,10 @@
         "Misurazione delle visite (Google Analytics 4 con il consenso), campagne con parametri UTM, contatti, brand nei titoli, " +
         "pagina 404, anteprime social e velocità da smartphone. Gli invii ad Analytics dei test vengono sempre bloccati, " +
         "quindi le statistiche restano pulite. Si verificano una volta, con Chrome.",
+      accessibilityNote:
+        "I 10 controlli essenziali delle linee guida WCAG 2.2 (livello AA) su ogni pagina chiave: testo alternativo delle immagini, " +
+        "contrasto, uso con la sola tastiera, focus visibile, link e pulsanti con un nome, titolo e lingua della pagina. " +
+        "Sono la base: nessun test automatico sostituisce una prova con tastiera e lettore di schermo. Si verificano una volta, con Chrome.",
       sectionsLabel: "Scegli dove verificare il sito",
       // Varianti di ogni browser: il computer e i dispositivi emulati con lo stesso motore.
       variantNames: { chromium: "computer", android: "Android", fold: "Galaxy Fold chiuso", msedge: "computer", firefox: "computer", webkit: "computer", iphone: "iPhone", ipad: "iPad verticale", ipadland: "iPad orizzontale" },
@@ -342,12 +348,13 @@
         "Like at the playground, everyone takes turns: one game at a time and, between visitors' runs, 10 minutes to mop the court. The pause is the same for everyone, so the site doesn't get tired.",
         "The iPad is tested both in portrait and in landscape; the Galaxy Fold only in the automatic runs.",
       ],
-      areas: { functional: "Functionality", security: "Security", marketing: "Marketing", seo: "SEO" },
+      areas: { functional: "Functionality", security: "Security", marketing: "Marketing", seo: "SEO", accessibility: "Accessibility" },
       areaDesc: {
         functional: "The site opens, the menu leads to the right pages, cookies respect the visitor's choice.",
         security: "Secure connection and basic protections, checked without attacking the site.",
         marketing: "Reliable statistics, measurable campaigns, contacts always at hand.",
         seo: "The signals Google and social networks read to understand and show the pages.",
+        accessibility: "The site works with a keyboard alone, with a screen reader or with low vision too.",
       },
       areasLabel: "Choose the court",
       heroEyebrow: "Quality Lab",
@@ -423,6 +430,7 @@
         "Below you'll find the results of the latest check, with its date.",
       durationSeo: "time of the SEO checks",
       durationMarketing: "time of the marketing checks",
+      durationAccessibility: "time of the accessibility checks",
       seoNote:
         "The basic signals Google and social networks read on every key page: title, description, language, " +
         "canonical address and sharing preview. They're the same for every browser, so they're checked once, with Chrome.",
@@ -430,6 +438,10 @@
         "Visit measurement (Google Analytics 4 with consent), UTM campaign parameters, contacts, brand in titles, " +
         "404 page, social previews and speed on phones. The tests' Analytics hits are always blocked, " +
         "so the statistics stay clean. Checked once, with Chrome.",
+      accessibilityNote:
+        "The 10 essential checks of the WCAG 2.2 guidelines (level AA) on every key page: image alt text, " +
+        "contrast, keyboard-only use, visible focus, links and buttons with a name, page title and language. " +
+        "They are the basics: no automated test replaces trying the site with a keyboard and a screen reader. Checked once, with Chrome.",
       sectionsLabel: "Choose where to check the site",
       variantNames: { chromium: "computer", android: "Android", fold: "folded Galaxy Fold", msedge: "computer", firefox: "computer", webkit: "computer", iphone: "iPhone", ipad: "iPad portrait", ipadland: "iPad landscape" },
       failedOn: (names) => `not passed on: ${names}`,
@@ -559,6 +571,8 @@
     security: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
     marketing: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9.5a3.5 3.5 0 010 5"/>',
     seo: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+    // Accessibilità: la figura con le braccia aperte, simbolo internazionale dell'accesso universale.
+    accessibility: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5"/><path d="M12 10v4l-3.5 6.5M12 14l3.5 6.5"/>',
     desktop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
     mobile: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
     play: '<path d="M7 5v14l11-7z" fill="currentColor"/>',
@@ -590,12 +604,12 @@
   function newShots() {
     return { seen: {}, results: {}, primed: false, queue: [], playing: false, last: null, lastAt: 0, hold: {}, made: 0, missed: 0 };
   }
-  // L'ordine delle schede nella pagina: Funzionalità, Sicurezza, Marketing, SEO.
-  const courts = { functional: newCourt(), security: newCourt(), marketing: newCourt(), seo: newCourt() };
+  // L'ordine delle schede nella pagina: Funzionalità, Sicurezza, Marketing, SEO, Accessibilità.
+  const courts = { functional: newCourt(), security: newCourt(), marketing: newCourt(), seo: newCourt(), accessibility: newCourt() };
   const AREAS = Object.keys(courts);
-  const GAME_MINUTES = { functional: 3, seo: 1, marketing: 2, security: 1 }; // durata tipica di una partita, per le spiegazioni
+  const GAME_MINUTES = { functional: 3, seo: 1, marketing: 2, accessibility: 2, security: 1 }; // durata tipica di una partita, per le spiegazioni
   // Campetti "a sé": un solo browser (Chrome), niente schede per browser, la loro ultima partita.
-  const COURT_SECTIONS = ["seo", "marketing", "security"];
+  const COURT_SECTIONS = ["seo", "marketing", "accessibility", "security"];
   const areaOfSection = (section) => (COURT_SECTIONS.includes(section) ? section : "functional");
   const currentArea = () => areaOfSection(state.section);
   const C = () => courts[currentArea()]; // il campetto aperto nella pagina
@@ -714,6 +728,11 @@
       families: { chromium: ["chromium"] },
       run: { all: "marketing" },
     },
+    accessibility: {
+      names: { chromium: "Chrome" },
+      families: { chromium: ["chromium"] },
+      run: { all: "accessibility" },
+    },
   };
   let BROWSER_NAMES, FAMILIES, FAMILY_OF, RUN_KEY;
   function setSection(section) {
@@ -723,7 +742,7 @@
   }
   const isMobileSection = () => state.section === "mobile";
   const isSecuritySection = () => state.section === "security";
-  const isCourtSection = () => COURT_SECTIONS.includes(state.section); // SEO, Marketing o Sicurezza
+  const isCourtSection = () => COURT_SECTIONS.includes(state.section); // SEO, Marketing, Accessibilità o Sicurezza
   // Ogni controllo compare in una sola sezione: quelli di sicurezza nella loro, gli altri in Computer
   // e Smartphone. I summary più vecchi non hanno "area": sono tutti controlli funzionali.
   const inSection = (t) => (t.area || "functional") === areaOfSection(state.section);
@@ -1950,12 +1969,14 @@
   const isSecurityHash = () =>
     isSecurityValue(location.hash.slice(1)) ||
     SECURITY_PARAMS.some((p) => isSecurityValue(new URLSearchParams(location.search).get(p)));
-  // Anche SEO e Marketing hanno il loro indirizzo: #seo / #marketing oppure ?campo=seo, ?court=marketing.
-  const COURT_HASH = { security: SECURITY_HASH, seo: "#seo", marketing: "#marketing" };
+  // Anche SEO, Marketing e Accessibilità hanno il loro indirizzo: #seo / #marketing / #accessibilita
+  // (#accessibility in inglese) oppure ?campo=seo, ?court=marketing, ?campo=accessibilita.
+  const COURT_HASH = { security: SECURITY_HASH, seo: "#seo", marketing: "#marketing", accessibility: LANG === "en" ? "#accessibility" : "#accessibilita" };
   function courtFromLocation() {
     if (isSecurityHash()) return "security";
     const values = [location.hash.slice(1), ...SECURITY_PARAMS.map((p) => new URLSearchParams(location.search).get(p))]
       .map((v) => (v || "").toLowerCase());
+    if (values.some((v) => v === "accessibilita" || v === "accessibility")) return "accessibility";
     return ["seo", "marketing"].find((c) => values.includes(c)) || null;
   }
   // L'indirizzo senza il parametro della scheda (gli altri, es. utm_*, restano per le statistiche).
@@ -2018,7 +2039,7 @@
     const parallel = state.view === "all" ? (isMobileSection() ? T.parallelDevices : T.parallelBrowsers) : "";
     if (!d.totalMs) {
       const label = isCourtSection()
-        ? { security: T.durationSecurity, seo: T.durationSeo, marketing: T.durationMarketing }[state.section]
+        ? { security: T.durationSecurity, seo: T.durationSeo, marketing: T.durationMarketing, accessibility: T.durationAccessibility }[state.section]
         : state.view === "all" ? (isMobileSection() ? T.durationAllMobile : T.durationAll) : T.duration;
       return `<div class="qlp-stat"><span class="qlp-num">${minutes(d.durationMs)}</span><span class="qlp-label">${esc(label)}</span></div>`;
     }
@@ -2046,7 +2067,7 @@
     const [pillClass, pillText] =
       d.status === "unverified" ? ["qlp-unk", T.siteUnverified] : ok ? ["qlp-ok", T.siteOk] : ["qlp-ko", T.siteKo];
     const deviceNote = isCourtSection()
-      ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote }[state.section])}</p>`
+      ? `<p class="qlp-device-note">${esc({ security: T.securityNote, seo: T.seoNote, marketing: T.marketingNote, accessibility: T.accessibilityNote }[state.section])}</p>`
       : isMobileSection()
         ? `<p class="qlp-device-note">${esc(T.mobileNote)}</p>`
         : isMobileVisitor()
@@ -2456,7 +2477,7 @@
       state.lastFunctionalSection = "desktop";
       state.view = "all";
     }
-    // Link diretto a un campetto (es. /playground/#sicurezza, #seo, #marketing).
+    // Link diretto a un campetto (es. /playground/#sicurezza, #seo, #marketing, #accessibilita).
     const linkedCourt = courtFromLocation();
     if (linkedCourt) {
       setSection(linkedCourt);
