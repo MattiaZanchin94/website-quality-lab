@@ -417,6 +417,9 @@
 /* Avviso evidenziato: es. pulsante premuto mentre una verifica era già in corso. */
 .qlp-message-warning { padding: 8px 12px; border-radius: 0; background: #fdebd3; color: #7a3e00; }
 .qlp-error, .qlp-loading { color: var(--qlp-muted); }
+/* Finché i risultati si caricano riserva lo spazio di uno schermo: senza, il riquadro sotto e il footer
+   compaiono in alto e poi saltano giù quando arrivano i risultati (CLS 0,59 da smartphone). */
+.qlp:has(> .qlp-loading) { min-height: 100vh; }
 
 /* ---------- Avanzamento in diretta ---------- */
 .qlp-live { margin: 0 0 16px; }
