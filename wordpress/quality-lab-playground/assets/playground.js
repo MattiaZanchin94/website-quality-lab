@@ -1918,6 +1918,19 @@
   }
 
   // Primo livello: Funzionalità oppure Sicurezza.
+  // Testata della pagina: testi fissi e schede dei campetti, che non dipendono dai risultati.
+  function renderHero() {
+    return `
+      <div class="qlp-hero">
+        <div class="qlp-hero-text">
+          <p class="qlp-eyebrow">${esc(T.heroEyebrow)}</p>
+          <h2 class="qlp-hero-title">${esc(T.heroTitle)}</h2>
+          ${T.heroStory.map((p) => `<p class="qlp-story">${esc(p)}</p>`).join("")}
+        </div>
+        ${renderAreas()}
+      </div>`;
+  }
+
   function renderAreas() {
     return `<nav class="qlp-areas" aria-label="${esc(T.areasLabel)}">${AREAS.map(
       (area) =>
@@ -2136,14 +2149,7 @@
       : `<p class="qlp-empty">${esc(T.noResults)}</p>`;
 
     root.innerHTML = `
-      <div class="qlp-hero">
-        <div class="qlp-hero-text">
-          <p class="qlp-eyebrow">${esc(T.heroEyebrow)}</p>
-          <h2 class="qlp-hero-title">${esc(T.heroTitle)}</h2>
-          ${T.heroStory.map((p) => `<p class="qlp-story">${esc(p)}</p>`).join("")}
-        </div>
-        ${renderAreas()}
-      </div>
+      ${renderHero()}
       <div class="qlp-card ${C().justUpdated ? "qlp-updated" : ""}" data-court="${currentArea()}">
         <div class="qlp-card-top">
           <p class="qlp-area-desc">${esc(T.areaDesc[currentArea()])}</p>
@@ -2435,6 +2441,11 @@
     setSection(section);
     state.lastFunctionalSection = section;
     state.view = view;
+    // La testata si disegna subito, senza aspettare summary.json e lo stato (che da smartphone possono
+    // arrivare dopo 3 s): è l'elemento più grande della pagina, quindi decide l'LCP. Il messaggio di
+    // caricamento resta figlio diretto della radice, così il CSS continua a riservare lo spazio.
+    const loading = root.querySelector(".qlp-loading");
+    root.innerHTML = renderHero() + (loading ? loading.outerHTML : "");
     const [summary, status] = await Promise.all([loadSummary().catch(() => null), loadStatus().catch(() => null)]);
     state.summary = summary;
     state.status = status;
