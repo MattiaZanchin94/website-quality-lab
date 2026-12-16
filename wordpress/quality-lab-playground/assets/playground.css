@@ -72,7 +72,8 @@
   font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: normal; cursor: pointer;
 }
 .qlp .qlp-legend-btn:hover { background: var(--qlp-ink); color: #fff; }
-.qlp .qlp-legend-btn:focus-visible, .qlp .qlp-legend-link:focus-visible { outline: 3px solid var(--qlp-orange); outline-offset: 2px; }
+/* Sulla scheda bianca il contorno arancione si vede poco (2,6:1): serve almeno 3:1 (WCAG 1.4.11). */
+.qlp .qlp-legend-btn:focus-visible, .qlp .qlp-legend-link:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 2px; }
 /* Suggerimento della prima visita: una nuvoletta che indica il pulsante della legenda. */
 .qlp-legend-hint {
   position: relative; flex: 1 1 100%; display: flex; align-items: center; justify-content: flex-end; gap: 8px;
@@ -83,9 +84,9 @@
   content: ""; position: absolute; top: -9px; right: 28px; width: 14px; height: 14px;
   background: #fff1e4; border-left: 2px solid var(--qlp-orange); border-top: 2px solid var(--qlp-orange); transform: rotate(45deg);
 }
-.qlp .qlp-hint-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; color: var(--qlp-ink); cursor: pointer; }
+.qlp .qlp-hint-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 32px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; color: var(--qlp-ink); cursor: pointer; } /* flex: non si restringe sotto i 24 px (WCAG 2.5.8) */
 .qlp .qlp-hint-close:hover { background: #fff1e4; color: var(--qlp-ink); }
-.qlp .qlp-hint-close:focus-visible { outline: 3px solid var(--qlp-orange); outline-offset: 2px; }
+.qlp .qlp-hint-close:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 2px; }
 @media (max-width: 600px) { .qlp-legend-hint { justify-content: flex-start; } .qlp-legend-hint span::before { right: auto; left: 28px; } }
 .qlp .qlp-legend-link { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; color: var(--qlp-ink); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: normal; }
 .qlp .qlp-legend-link:hover { background: none; color: var(--qlp-ink); text-decoration-thickness: 2px; }
@@ -99,7 +100,7 @@
 }
 .qlp .qlp-section:hover { background: var(--qlp-surface); color: var(--qlp-ink); }
 .qlp .qlp-section[aria-pressed="true"], .qlp .qlp-section[aria-pressed="true"]:hover { background: var(--qlp-ink); color: #fff; }
-.qlp-section:focus-visible, .qlp-tab:focus-visible { outline: 3px solid var(--qlp-orange); outline-offset: 2px; }
+.qlp-section:focus-visible, .qlp-tab:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 2px; }
 @media (max-width: 420px) { .qlp-section { font-size: 13px; padding: 8px 6px; } }
 
 /* Browser e dispositivi: una ✕ rossa accanto a chi ha tiri sbagliati. */
