@@ -1,532 +1,201 @@
 /* Quality Lab Playground – stili isolati con prefisso .qlp per non toccare il tema.
-   Grafica: una partita di basket. Blu notte e arancione pallone, parquet d'acero, angoli vivi come un tabellone.
-   Ogni controllo è un tiro: pallone = canestro (superato), ✕ = errore (da sistemare), ? tratteggiato = non verificabile.
-   Font inclusi nel plugin (licenza OFL, vedi fonts/OFL.txt): nessuna richiesta a servizi esterni. */
-@font-face {
-  font-family: "QLP Big Shoulders"; font-style: normal; font-display: swap; font-weight: 100 900;
-  src: url("fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2");
-}
-@font-face { font-family: "QLP Barlow"; font-style: normal; font-display: swap; font-weight: 400; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "QLP Barlow"; font-style: normal; font-display: swap; font-weight: 600; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "QLP Barlow"; font-style: normal; font-display: swap; font-weight: 700; src: url("fonts/barlow-latin-700-normal.woff2") format("woff2"); }
+   Grafica naturale: carta, inchiostro e colori della terra per i risultati (foglia, argilla, ocra, pietra).
+   Titoli in Young Serif, testo in Atkinson Hyperlegible Next, disegnato dal Braille Institute per chi vede poco.
+   Font inclusi nel plugin (licenza OFL, vedi fonts/OFL.txt): nessuna richiesta a servizi esterni.
+   Design di riferimento: Figma «Playground · Nuovo design». */
+@font-face { font-family: "QLP Young Serif"; font-style: normal; font-display: swap; font-weight: 400; src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "QLP Atkinson"; font-style: normal; font-display: swap; font-weight: 400; src: url("fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "QLP Atkinson"; font-style: normal; font-display: swap; font-weight: 600; src: url("fonts/atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2"); }
 
 .qlp {
-  --qlp-night: #1a2050;
-  --qlp-ink: #12163a;
-  --qlp-orange: #ff7a1f;
-  --qlp-orange-hover: #ff9346;
-  --qlp-maple: #ebc08a;
-  --qlp-red: #b3151b;
-  --qlp-blue: #2c3a94;
-  --qlp-ok: #146c38;
-  --qlp-ok-bg: #e3f3e8;
-  --qlp-ko: #b3151b;
-  --qlp-ko-bg: #fbe9ea;
-  --qlp-border: #d5d9e8;
-  --qlp-muted: #545a7b;
-  --qlp-accent: #2c3a94;
-  --qlp-accent-strong: #1a2050;
-  --qlp-accent-soft: #e2e6f8;
-  --qlp-accent-line: #a9b0cc;
-  --qlp-surface: #f3f4fa;
-  --qlp-display: "QLP Big Shoulders", "Arial Narrow", sans-serif;
-  font-family: "QLP Barlow", system-ui, sans-serif;
-  font-size: 16px;
+  --qlp-paper: #f5f0e6;
+  --qlp-card: #fffdf8;
+  --qlp-line: #e2d8c5;
+  --qlp-ink: #2a2b24;
+  --qlp-muted: #5f6152;
+  --qlp-forest: #2f4f35;
+  --qlp-forest-hover: #3c6444;
+  --qlp-leaf: #2e6b3f;
+  --qlp-leaf-bg: #e3eedc;
+  --qlp-clay: #a8432a;
+  --qlp-clay-bg: #f6e1d8;
+  --qlp-ochre: #7a560f;
+  --qlp-ochre-bg: #f5e7c6;
+  --qlp-stone: #5e5a4f;
+  --qlp-stone-bg: #ece7dc;
+  --qlp-serif: "QLP Young Serif", Georgia, "Times New Roman", serif;
+  --qlp-sans: "QLP Atkinson", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--qlp-sans);
+  font-size: 17px;
   line-height: 1.5;
   color: var(--qlp-ink);
+  background: var(--qlp-paper);
+  border-radius: 28px;
+  padding: 56px 56px 64px;
 }
+.qlp *, .qlp *::before, .qlp *::after { box-sizing: border-box; }
+.qlp p, .qlp ul, .qlp ol { margin: 0; }
+.qlp ul, .qlp ol { padding: 0; list-style: none; }
 .qlp button { font-family: inherit; }
 /* Il sito impone il suo font a tutti i titoli (h1…h6, con !important): nel Playground valgono i nostri. */
-.qlp h2, .qlp h3 { font-family: var(--qlp-display) !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: normal !important; }
-.qlp h4, .qlp h5 { font-family: "QLP Barlow", system-ui, sans-serif !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: normal !important; }
-
-/* ---------- Testata: il racconto e i campetti, su blu notte ---------- */
-.qlp-hero { background: var(--qlp-night); color: #fff; padding: 32px 32px 0; margin: 0; }
-.qlp-hero-text { max-width: 760px; }
-.qlp-eyebrow { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--qlp-orange); }
-.qlp .qlp-hero-title {
-  margin: 0 0 12px; font-family: var(--qlp-display); font-weight: 800; font-size: 52px; line-height: 1;
-  color: #fff; text-transform: none; letter-spacing: normal;
+.qlp h2, .qlp h3 {
+  font-family: var(--qlp-serif) !important; font-weight: 400 !important; text-transform: none !important;
+  letter-spacing: -0.01em !important; color: var(--qlp-ink); margin: 0;
 }
-.qlp-story { margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #d9dcf0; }
+.qlp h4 {
+  font-family: var(--qlp-sans) !important; font-weight: 600 !important; text-transform: none !important;
+  letter-spacing: normal !important; color: var(--qlp-ink); margin: 0;
+}
+.qlp > * + * { margin-top: 72px; }
+.qlp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.qlp-section-intro { margin-top: 8px !important; font-size: 18px; line-height: 1.45; color: var(--qlp-muted); max-width: 760px; }
+.qlp .qlp-courts h3, .qlp .qlp-detail h3, .qlp .qlp-read h3, .qlp .qlp-how h3 { font-size: 34px; line-height: 1.15; }
 
-/* Campetti: schede sul bordo inferiore della testata. Quella aperta è arancione. */
-.qlp-areas { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
-.qlp .qlp-area {
-  min-height: 48px; padding: 10px 20px; cursor: pointer; border: 0; border-radius: 0;
-  background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2;
+/* ---------- Apertura: cosa fa il progetto ---------- */
+.qlp-eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qlp-leaf); }
+.qlp .qlp-title { margin-top: 16px; max-width: 920px; font-size: 60px; line-height: 1.05; }
+.qlp-lead { margin-top: 16px !important; max-width: 840px; font-size: 21px; line-height: 1.45; color: var(--qlp-muted); }
+.qlp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px !important; }
+.qlp-steps li { display: flex; flex-direction: column; gap: 8px; }
+.qlp-step-n { font-family: var(--qlp-serif); font-size: 40px; line-height: 1; color: var(--qlp-leaf); }
+.qlp-step-title { font-size: 19px; font-weight: 600; }
+.qlp-step-text { font-size: 16px; line-height: 1.45; color: var(--qlp-muted); }
+
+/* ---------- Riquadro "Adesso" ---------- */
+.qlp-now {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px;
+  padding: 36px 40px; border-radius: 24px; background: var(--qlp-leaf-bg);
+  --qlp-tone: var(--qlp-leaf);
+}
+.qlp-now-ko { background: var(--qlp-clay-bg); --qlp-tone: var(--qlp-clay); }
+.qlp-now-run { background: var(--qlp-ochre-bg); --qlp-tone: var(--qlp-ochre); }
+.qlp-now-unk { background: var(--qlp-stone-bg); --qlp-tone: var(--qlp-stone); }
+.qlp-now-state { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.qlp-now-kicker { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--qlp-tone); }
+.qlp-now-kicker .qlp-dot { width: 12px; height: 12px; }
+.qlp .qlp-now-title { font-size: 44px; line-height: 1.1; }
+.qlp-now-detail { font-size: 19px; line-height: 1.4; }
+.qlp-now-note { font-size: 16px; line-height: 1.45; }
+.qlp-now-meta { font-size: 15px; line-height: 1.45; color: var(--qlp-muted); }
+.qlp-progress { height: 10px; border-radius: 999px; background: var(--qlp-card); overflow: hidden; }
+.qlp-progress-fill { display: block; height: 100%; border-radius: 999px; background: var(--qlp-tone); }
+.qlp-updated { animation: qlp-arrive 1.2s ease-out; }
+@keyframes qlp-arrive { from { box-shadow: 0 0 0 6px var(--qlp-tone); } to { box-shadow: 0 0 0 0 transparent; } }
+
+/* "Prova tu" */
+.qlp-try { flex: 0 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.qlp-try-title { font-size: 15px; font-weight: 600; }
+.qlp-try-choice, .qlp-try-note { font-size: 15px; line-height: 1.45; color: var(--qlp-muted); }
+.qlp .qlp-run {
+  min-height: 48px; padding: 12px 24px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--qlp-forest); color: var(--qlp-card); font-size: 17px; font-weight: 600; line-height: 1.2;
   text-transform: none; letter-spacing: normal;
 }
-.qlp .qlp-area:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
-.qlp .qlp-area[aria-pressed="true"], .qlp .qlp-area[aria-pressed="true"]:hover { background: var(--qlp-orange); color: var(--qlp-ink); }
-.qlp-area:focus-visible { outline: 3px solid var(--qlp-orange); outline-offset: 2px; }
-
-.qlp-card { border: 1px solid var(--qlp-border); border-top: 0; padding: 24px 32px 32px; background: #fff; transition: box-shadow 0.4s; }
-.qlp-updated { box-shadow: 0 0 0 3px var(--qlp-orange); }
-.qlp-area-desc { margin: 0; color: var(--qlp-muted); font-size: 15px; }
-/* In cima alla scheda: la descrizione del campetto e, a destra, "Come si legge la partita" (secondario: bordo, niente arancione). */
-.qlp-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 16px; }
-.qlp .qlp-legend-btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; margin: 0;
-  border: 2px solid var(--qlp-ink); border-radius: 0; background: #fff; color: var(--qlp-ink);
-  font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: normal; cursor: pointer;
-}
-.qlp .qlp-legend-btn:hover { background: var(--qlp-ink); color: #fff; }
-/* Sulla scheda bianca il contorno arancione si vede poco (2,6:1): serve almeno 3:1 (WCAG 1.4.11). */
-.qlp .qlp-legend-btn:focus-visible, .qlp .qlp-legend-link:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 2px; }
-/* Suggerimento della prima visita: una nuvoletta che indica il pulsante della legenda. */
-.qlp-legend-hint {
-  position: relative; flex: 1 1 100%; display: flex; align-items: center; justify-content: flex-end; gap: 8px;
-  margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--qlp-ink);
-}
-.qlp-legend-hint span { position: relative; padding: 8px 12px; background: #fff1e4; border: 2px solid var(--qlp-orange); }
-.qlp-legend-hint span::before {
-  content: ""; position: absolute; top: -9px; right: 28px; width: 14px; height: 14px;
-  background: #fff1e4; border-left: 2px solid var(--qlp-orange); border-top: 2px solid var(--qlp-orange); transform: rotate(45deg);
-}
-.qlp .qlp-hint-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 32px; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; color: var(--qlp-ink); cursor: pointer; } /* flex: non si restringe sotto i 24 px (WCAG 2.5.8) */
-.qlp .qlp-hint-close:hover { background: #fff1e4; color: var(--qlp-ink); }
-.qlp .qlp-hint-close:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 2px; }
-@media (max-width: 600px) { .qlp-legend-hint { justify-content: flex-start; } .qlp-legend-hint span::before { right: auto; left: 28px; } }
-.qlp .qlp-legend-link { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; color: var(--qlp-ink); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: normal; }
-.qlp .qlp-legend-link:hover { background: none; color: var(--qlp-ink); text-decoration-thickness: 2px; }
-
-/* Computer oppure smartphone e tablet (solo Funzionalità). */
-.qlp-sections { display: flex; gap: 0; margin: 0 0 16px; border: 2px solid var(--qlp-ink); }
-.qlp-section {
-  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 0;
-  border: 0; border-radius: 0; padding: 8px 10px; cursor: pointer;
-  background: #fff; color: var(--qlp-ink); font-size: 15px; font-weight: 700; line-height: 1.25;
-}
-.qlp .qlp-section:hover { background: var(--qlp-surface); color: var(--qlp-ink); }
-.qlp .qlp-section[aria-pressed="true"], .qlp .qlp-section[aria-pressed="true"]:hover { background: var(--qlp-ink); color: #fff; }
-.qlp-section:focus-visible, .qlp-tab:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 2px; }
-@media (max-width: 420px) { .qlp-section { font-size: 13px; padding: 8px 6px; } }
-
-/* Browser e dispositivi: una ✕ rossa accanto a chi ha tiri sbagliati. */
-.qlp-tabs { position: relative; display: flex; gap: 4px; margin: 0 0 20px; padding-bottom: 8px; border-bottom: 2px solid var(--qlp-ink); overflow-x: auto; }
-.qlp-tab {
-  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; min-height: 36px;
-  border: 0; border-radius: 0; padding: 6px 12px; cursor: pointer;
-  background: none; color: var(--qlp-muted); font-size: 15px; font-weight: 600;
-}
-.qlp .qlp-tab:hover { background: var(--qlp-surface); color: var(--qlp-ink); }
-.qlp .qlp-tab[aria-selected="true"], .qlp .qlp-tab[aria-selected="true"]:hover { background: var(--qlp-night); color: #fff; }
-.qlp-tab-ko { color: var(--qlp-red); font-weight: 700; }
-.qlp-tab[aria-selected="true"] .qlp-tab-ko { color: #ffaaaa; }
-.qlp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.qlp-empty { color: var(--qlp-muted); margin: 24px 0; }
-
-/* ---------- La partita: campo a sinistra, tabellone e tiri sbagliati a destra ---------- */
-.qlp-game { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin: 0 0 32px; }
-.qlp-court {
-  position: relative; aspect-ratio: 1500 / 1600; border: 3px solid var(--qlp-ink);
-  background: repeating-linear-gradient(90deg, #ebc08a 0 3.2%, #e6b87f 3.2% 6.4%, #eec693 6.4% 9.6%);
-}
-.qlp-court-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* Cinque campetti, cinque campi diversi: lo stesso gioco, ognuno con il suo pavimento e il suo colore.
-   Funzionalità: palazzetto, parquet d'acero. Sicurezza: la difesa, parquet scuro e area rossa.
-   Marketing: campetto all'aperto, cemento verde. SEO: streetball sull'asfalto, area gialla.
-   Accessibilità: campo in resina viola, area azzurra. */
-.qlp-paint { fill: var(--qlp-court-paint, #2c3a94); }
-.qlp-court[data-court="security"] {
-  --qlp-court-paint: #b3151b;
-  background: repeating-linear-gradient(90deg, #7a4a2a 0 3.2%, #6e4226 3.2% 6.4%, #845232 6.4% 9.6%);
-}
-.qlp-court[data-court="marketing"] { --qlp-court-paint: #1e5aa8; background: #2f7d5b; }
-.qlp-court[data-court="accessibility"] { --qlp-court-paint: #2b8fc7; background: #5b3f9e; }
-.qlp-court[data-court="seo"] {
-  --qlp-court-paint: #c99700;
-  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.05) 0 2px, transparent 3px) 0 0 / 22px 22px, #454a5e;
-}
-/* Il colore del campetto aperto, anche sul bordo della scheda. */
-.qlp-card { border-top: 6px solid var(--qlp-court-color, var(--qlp-orange)); }
-.qlp-card[data-court="security"] { --qlp-court-color: #b3151b; }
-.qlp-card[data-court="marketing"] { --qlp-court-color: #2f7d5b; }
-.qlp-card[data-court="seo"] { --qlp-court-color: #c99700; }
-.qlp-card[data-court="accessibility"] { --qlp-court-color: #5b3f9e; }
-.qlp .qlp-mk {
-  position: absolute; width: 7%; min-width: 26px; aspect-ratio: 1; padding: 0; margin: 0;
-  transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: none; cursor: pointer;
-  transition: transform 0.15s;
-}
-.qlp .qlp-mk svg { display: block; width: 100%; height: 100%; }
-.qlp .qlp-mk:hover { background: none; transform: translate(-50%, -50%) scale(1.15); }
-.qlp .qlp-mk[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--qlp-ink), 0 0 0 6px #fff; z-index: 1; }
-.qlp .qlp-mk:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 3px; }
-.qlp-mk-running svg { animation: qlp-pulse 1.2s infinite; }
-.qlp-court-key { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; color: var(--qlp-muted); }
-.qlp-court-key li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
-.qlp-key-icon { display: inline-block; width: 20px; height: 20px; }
-.qlp-key-icon svg { display: block; width: 100%; height: 100%; }
-.qlp-shot-info { margin: 12px 0 0; padding: 12px 16px; background: var(--qlp-night); color: #fff; }
-.qlp-shot-info p { margin: 0; }
-.qlp-shot-title { font-weight: 700; font-size: 16px; }
-.qlp-shot-zone { font-size: 14px; color: #d9dcf0; }
-.qlp-shot-info .qlp-info { border-color: #fff; background: transparent; color: #fff; }
-
-/* Tabellone da palazzetto: cifre luminose su fondo nero, punti, cronometro, quarti e falli. */
-.qlp-led {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
-  padding: 14px 12px; background: #07091a; color: #fff; border: 6px solid var(--qlp-ink);
-  box-shadow: inset 0 0 0 1px #2a2f5c;
-}
-.qlp-led-team, .qlp-led-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
-.qlp-led-name { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #fff; }
-.qlp-led-pts {
-  font-family: var(--qlp-display); font-weight: 800; font-size: 76px; line-height: 0.95; font-variant-numeric: tabular-nums;
-}
-.qlp-led-site .qlp-led-pts { color: #ff8a2a; text-shadow: 0 0 14px rgba(255, 122, 31, 0.55); }
-.qlp-led-bug .qlp-led-pts { color: #ff5f57; text-shadow: 0 0 14px rgba(255, 70, 60, 0.5); }
-.qlp-led-clock {
-  font-family: var(--qlp-display); font-weight: 800; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums;
-  color: #ffd84a; text-shadow: 0 0 12px rgba(255, 216, 74, 0.45); padding: 4px 10px; border: 2px solid #2a2f5c;
-}
-.qlp-led-small { font-size: 13px; color: #c9cde6; white-space: nowrap; }
-.qlp-led-small b { font-family: var(--qlp-display); font-size: 20px; color: #ffd84a; margin-left: 2px; }
-.qlp-periods { width: 100%; margin: 0; border-collapse: collapse; background: #10132e; color: #fff; font-variant-numeric: tabular-nums; table-layout: fixed; }
-.qlp-periods th, .qlp-periods td { padding: 4px 6px; border: 0; border-top: 1px solid #2a2f5c; text-align: center; font-size: 15px; }
-.qlp-periods thead th { font-size: 12px; font-weight: 700; color: #c9cde6; line-height: 1.2; }
-.qlp-periods thead th span { display: block; font-weight: 400; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.qlp-periods tbody th { text-align: left; font-size: 13px; color: #c9cde6; }
-.qlp-periods td { font-family: var(--qlp-display); font-weight: 800; font-size: 20px; color: #ffd84a; }
-.qlp-periods td:last-child { color: #fff; }
-.qlp-periods .qlp-q-on { background: #2c3a94; }
-.qlp-led-rules { margin: 8px 0 0; font-size: 13px; color: var(--qlp-muted); }
-@media (max-width: 420px) {
-  .qlp-led { padding: 10px 6px; }
-  .qlp-led-pts { font-size: 56px; }
-  .qlp-led-clock { font-size: 28px; padding: 2px 6px; }
-}
-.qlp-scoreline { margin: 10px 0 8px; font-size: 15px; font-weight: 600; }
-
-.qlp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.qlp-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 0; font-weight: 700; font-size: 14px; }
-.qlp-ok { color: var(--qlp-ok); background: var(--qlp-ok-bg); }
-.qlp-ko { color: var(--qlp-ko); background: var(--qlp-ko-bg); }
-.qlp-unk { color: #7a3e00; background: #fdebd3; } /* non verificabile: né superato né fallito */
-.qlp-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.qlp-ok .qlp-dot { animation: qlp-pulse 2s infinite; }
-@keyframes qlp-pulse { 50% { opacity: 0.35; } }
-.qlp-meta { color: var(--qlp-muted); font-size: 14px; }
-.qlp-last { margin: 8px 0 0; }
-
-.qlp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 12px 0 0; border: 1px solid var(--qlp-border); }
-.qlp-stat { padding: 10px 12px; }
-.qlp-stat + .qlp-stat { border-left: 1px solid var(--qlp-border); }
-.qlp-num { display: block; font-family: var(--qlp-display); font-weight: 800; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qlp-label { color: var(--qlp-muted); font-size: 13px; }
-.qlp-sub { display: block; margin-top: 2px; color: var(--qlp-muted); font-size: 12px; }
-.qlp-sub-skipped { font-weight: 600; }
-
-/* Tiri sbagliati: prima quelli da tre. */
-.qlp-missed { margin: 20px 0 0; }
-.qlp .qlp-missed-title { margin: 0 0 4px; font-family: var(--qlp-display); font-weight: 800; font-size: 28px; line-height: 1.1; text-transform: none; letter-spacing: normal; color: var(--qlp-ink); }
-.qlp-missed-hint, .qlp-missed-none { margin: 0 0 8px; color: var(--qlp-muted); font-size: 14px; }
-.qlp-missed ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--qlp-border); }
-.qlp-missed li { margin: 0; border-bottom: 1px solid var(--qlp-border); }
-.qlp .qlp-missed-item {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%;
-  padding: 10px 4px; border: 0; border-radius: 0; background: none; color: var(--qlp-ink); text-align: left; cursor: pointer;
-  font-size: 15px; font-weight: 600; line-height: 1.35; text-transform: none; letter-spacing: normal;
-}
-.qlp .qlp-missed-item:hover { background: var(--qlp-surface); color: var(--qlp-ink); }
-.qlp-missed-item:focus-visible { outline: 3px solid var(--qlp-orange); outline-offset: -3px; }
-.qlp-missed-name { overflow-wrap: anywhere; }
-.qlp-missed-prio { font-size: 13px; color: var(--qlp-muted); }
-
-/* Punti: 3 su rosso per i Blocker, 2 su arancione per i Major. */
-.qlp-pts {
-  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
-  font-family: var(--qlp-display); font-weight: 800; font-size: 16px; line-height: 1;
-}
-.qlp-pts-blocker { background: var(--qlp-red); color: #fff; }
-.qlp-pts-major { background: var(--qlp-orange); color: var(--qlp-ink); }
-.qlp-prio { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; vertical-align: -1px; white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--qlp-ink); cursor: help; }
-.qlp-prio .qlp-pts { width: 20px; height: 20px; font-size: 14px; }
-
-/* ---------- Il tabellino: una riga per browser o dispositivo ---------- */
-.qlp-box { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 28px; margin: 0 0 32px; padding-top: 24px; border-top: 3px solid var(--qlp-ink); }
-.qlp .qlp-box-title { margin: 0 0 8px; font-family: var(--qlp-display); font-weight: 800; font-size: 36px; line-height: 1; text-transform: none; letter-spacing: normal; color: var(--qlp-ink); }
-.qlp-box-text p { margin: 0 0 12px; font-size: 15px; color: var(--qlp-muted); }
-.qlp-box-table { overflow-x: auto; position: relative; }
-.qlp-box table { width: 100%; border-collapse: collapse; margin: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
-.qlp-box th, .qlp-box td { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--qlp-border); text-align: left; white-space: nowrap; }
-.qlp-box thead th { background: var(--qlp-ink); color: #fff; font-size: 13px; font-weight: 700; }
-.qlp-box tbody th { font-weight: 700; }
-.qlp-box-current { background: var(--qlp-accent-soft); }
-.qlp-box-ko { color: var(--qlp-red); font-weight: 700; }
-.qlp-box-postponed { color: var(--qlp-muted); font-style: italic; }
-.qlp .qlp-box-open {
-  padding: 0; border: 0; border-radius: 0; background: none; color: var(--qlp-accent); cursor: pointer;
-  font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: normal;
-}
-.qlp .qlp-box-open:hover { background: none; color: var(--qlp-accent-strong); text-decoration-thickness: 2px; }
-.qlp-box-note { margin: 10px 0 0; color: var(--qlp-muted); font-size: 13px; }
-
-@media (max-width: 860px) {
-  .qlp-game, .qlp-box { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-}
-@media (max-width: 600px) {
-  .qlp-hero { padding: 24px 16px 0; }
-  .qlp .qlp-hero-title { font-size: 40px; }
-  .qlp-story { font-size: 16px; }
-  .qlp-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Campetti in numero dispari: l'ultimo occupa tutta la riga, senza un buco accanto. */
-  .qlp-areas .qlp-area:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .qlp .qlp-area { padding: 10px 12px; font-size: 15px; }
-  .qlp-card { padding: 16px; }
-  .qlp-num { font-size: 24px; white-space: nowrap; }
-  .qlp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .qlp-stat:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--qlp-border); }
-}
-
-/* Ogni gruppo è un riquadro che si apre e si chiude (<details>): il titolo, l'esito del gruppo e la freccia. */
-.qlp-group { border: 1px solid var(--qlp-border); border-radius: 0; margin: 0 0 10px; overflow: hidden; background: #fff; }
-.qlp-group summary {
-  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; cursor: pointer;
-  background: var(--qlp-surface); list-style: none; border-left: 4px solid var(--qlp-night);
-}
-.qlp-group summary::-webkit-details-marker { display: none; }
-.qlp-group summary:focus-visible { outline: 2px solid var(--qlp-accent); outline-offset: -2px; }
-.qlp-group[open] summary { border-bottom: 1px solid var(--qlp-border); }
-.qlp-group h4 { flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: normal; color: var(--qlp-ink); }
-.qlp-group-pill { flex: none; padding: 2px 10px; border-radius: 0; font-size: 12px; font-weight: 700; white-space: nowrap; }
-.qlp-group summary .qlp-svg { flex: none; color: var(--qlp-muted); transform: rotate(-90deg); transition: transform 0.2s; }
-.qlp-group[open] summary .qlp-svg { transform: none; }
-.qlp-group ul { list-style: none; margin: 0; padding: 0 16px; }
-/* Ogni controllo è una griglia: icona | nome | browser | durata (la durata sempre a destra). */
-.qlp-group li {
-  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; row-gap: 4px;
-  padding: 10px 0; border-bottom: 1px solid #eef0f5;
-}
-.qlp-group li:last-child { border-bottom: 0; }
-.qlp-name { grid-column: 2; font-size: 15px; overflow-wrap: anywhere; }
-.qlp-browsers { grid-column: 3; }
-.qlp-dur { grid-column: 4; grid-row: 1; text-align: right; white-space: nowrap; }
-.qlp-icon { display: inline-block; width: 22px; height: 22px; text-align: center; font-weight: 700; }
-.qlp-icon svg { display: block; width: 100%; height: 100%; }
-.qlp-t-passed .qlp-icon { color: var(--qlp-ok); }
-.qlp-t-failed .qlp-icon { color: var(--qlp-ko); }
-.qlp-t-broken .qlp-icon { color: var(--qlp-ink); }
-.qlp-t-skipped .qlp-icon { color: var(--qlp-muted); }
-.qlp-t-skipped .qlp-name { color: var(--qlp-muted); }
-
-/* Nota per i controlli bloccati dalla protezione anti-bot: informativa, non un errore. */
-.qlp-blocked {
-  margin: 12px 0 0; padding: 8px 12px; border-radius: 0;
-  background: #fdebd3; color: #7a3e00; font-size: 13px;
-}
-.qlp-dur { color: var(--qlp-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-
-.qlp-how-link {
-  border: 0; background: none; padding: 0; cursor: pointer;
-  color: var(--qlp-accent); font-size: 13px; font-weight: 600; text-decoration: underline;
-}
-
-/* Finestra modale "Come funziona?" (elemento <dialog> nativo) */
-.qlp-modal {
-  border: 0; border-radius: 0; padding: 24px;
-  width: min(520px, calc(100% - 32px)); background: #fff; color: var(--qlp-ink); font-family: "QLP Barlow", system-ui, sans-serif; border-top: 6px solid var(--qlp-orange);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-}
-.qlp-modal::backdrop { background: rgba(18, 22, 58, 0.6); }
-.qlp-modal h3 { margin: 0 0 12px; font-family: "QLP Big Shoulders", "Arial Narrow", sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; text-transform: none; letter-spacing: normal; }
-.qlp-modal ul { margin: 0 0 20px; padding-left: 20px; }
-.qlp-modal li { margin: 8px 0; }
-.qlp-modal form { display: flex; justify-content: flex-end; margin: 0; }
-/* La legenda nella finestra: un gruppo sotto l'altro, senza riquadro. */
-.qlp-modal-legend { width: min(620px, calc(100% - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; }
-.qlp-modal-legend h3:focus { outline: none; }
-.qlp-legend-intro { margin: 0 0 16px; line-height: 1.55; }
-.qlp-modal-legend .qlp-legend { grid-template-columns: 1fr; padding: 0; border: 0; margin: 0 0 8px; color: var(--qlp-ink); font-size: 15px; }
-.qlp-modal-legend .qlp-legend h4 { margin: 8px 0 8px; }
-.qlp-modal-legend h4 + p { margin: 0 0 20px; }
-/* Tipo di test: icona del suo significato (fumo per Smoke, freccia indietro per Regression) e la parola. */
-.qlp-type {
-  display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; vertical-align: -2px;
-  font-size: 13px; font-weight: 600; letter-spacing: normal; text-transform: none; color: #3c4153; cursor: help;
-}
-.qlp-type .qlp-svg { color: var(--qlp-accent); }
-.qlp-legend .qlp-type, .qlp-legend .qlp-prio { margin-left: 0; }
-/* Legenda: esito, tipologia di test e priorità, con il significato di ogni simbolo. */
-.qlp-legend {
-  margin: 0 0 24px; color: var(--qlp-muted); font-size: 14px;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 24px;
-  padding: 16px; border: 1px solid var(--qlp-border); border-radius: 0;
-}
-.qlp-legend .qlp-state { display: inline-flex; justify-content: center; width: 22px; height: 22px; align-self: center; }
-.qlp-legend .qlp-state svg { width: 100%; height: 100%; }
-.qlp-legend h5 {
-  margin: 0 0 6px; font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: normal; color: var(--qlp-ink);
-}
-.qlp-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.qlp-legend li { display: flex; align-items: baseline; gap: 10px; line-height: 1.45; }
-.qlp-legend li > span:first-child { flex-shrink: 0; min-width: 104px; }
-.qlp-legend li > span.qlp-state:first-child { min-width: 28px; }
-
-/* Titolo della sezione dei risultati, sotto pulsante e avanzamento. */
-.qlp-results-title { margin: 4px 0 12px; font-size: 18px; }
-.qlp-cases-title { margin-top: 0; }
-
-/* Filtro per priorità */
-.qlp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 4px; font-size: 13px; }
-.qlp-filter-label { color: var(--qlp-muted); font-weight: 600; margin-right: 2px; }
-.qlp-filter-btn {
-  border: 1px solid var(--qlp-border); background: #fff; border-radius: 0;
-  padding: 3px 12px; cursor: pointer; font-size: 13px; font-weight: 600; color: inherit;
-}
-.qlp-filter-btn[aria-pressed="true"] { background: var(--qlp-ink); border-color: var(--qlp-ink); color: #fff; }
-.qlp-count { color: var(--qlp-muted); font-weight: 400; margin-left: 2px; }
-.qlp-filter-btn[aria-pressed="true"] .qlp-count { color: #d9dcf0; }
-.qlp-sep { margin: 0 6px; }
-.qlp-browsers { display: inline-flex; gap: 4px; flex-shrink: 0; }
-.qlp-b {
-  font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 0;
-  color: var(--qlp-ok); background: var(--qlp-ok-bg);
-}
-.qlp-b-failed { color: var(--qlp-ko); background: var(--qlp-ko-bg); }
-/* Errore nel test (palla persa): blu notte, per distinguerlo dalla verifica non superata in rosso. */
-.qlp-b-broken { color: #fff; background: var(--qlp-ink); }
-.qlp-b-skipped { color: var(--qlp-muted); background: #f1f2f4; }
-@media (max-width: 600px) {
-  /* Su mobile: nome e durata sulla prima riga, i browser sotto il nome. */
-  .qlp-group li { grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; }
-  .qlp-icon { grid-row: 1; line-height: 1.5; }
-  .qlp-dur { grid-column: 3; grid-row: 1; line-height: 1.9; }
-  .qlp-browsers { grid-column: 2 / 4; grid-row: 2; flex-wrap: wrap; }
-}
-
-.qlp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 16px 0; }
-.qlp-run {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
-  border: 0; border-radius: 0; padding: 0 24px; cursor: pointer; min-height: 52px;
-  background: var(--qlp-orange); color: var(--qlp-ink); font-size: 17px; font-weight: 700; text-transform: none; letter-spacing: normal;
-}
-.qlp .qlp-run:hover:not(:disabled) { background: var(--qlp-orange-hover); color: var(--qlp-ink); }
-.qlp-run:disabled { background: #c9ccdb; color: #3a4063; cursor: default; }
-.qlp-run:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 3px; }
-.qlp-link { font-size: 15px; }
-/* Palla a due in alto: una fascia arancione chiara con l'invito e il pulsante grande. */
-.qlp-kickoff {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
-  margin: 0 0 24px; padding: 16px 20px; background: #fff1e4; border: 3px solid var(--qlp-ink); border-left: 10px solid var(--qlp-orange);
-}
-.qlp-kickoff-text { flex: 1 1 260px; margin: 0; font-size: 16px; line-height: 1.45; color: var(--qlp-ink); }
-.qlp-kickoff .qlp-actions { margin: 0; }
-.qlp-kickoff .qlp-run { min-height: 58px; padding: 0 28px; font-size: 19px; box-shadow: 4px 4px 0 var(--qlp-ink); }
-.qlp-kickoff .qlp-run:disabled { box-shadow: none; }
-.qlp-kickoff .qlp-message, .qlp-kickoff .qlp-owner-only { flex: 1 1 100%; margin: 0; }
-@media (max-width: 600px) { .qlp-kickoff .qlp-actions, .qlp-kickoff .qlp-run-wrap, .qlp-kickoff .qlp-run { width: 100%; } .qlp-kickoff .qlp-run { justify-content: center; padding: 0 16px; font-size: 17px; } }
-
-.qlp-message { margin: 0 0 16px; font-size: 14px; }
-/* Avviso evidenziato: es. pulsante premuto mentre una verifica era già in corso. */
-.qlp-message-warning { padding: 8px 12px; border-radius: 0; background: #fdebd3; color: #7a3e00; }
+.qlp .qlp-run:hover { background: var(--qlp-forest-hover); color: var(--qlp-card); }
+.qlp .qlp-run:disabled { cursor: not-allowed; background: var(--qlp-stone-bg); color: var(--qlp-stone); box-shadow: inset 0 0 0 1px var(--qlp-line); }
+.qlp-message { font-size: 15px; line-height: 1.45; }
+.qlp-message-warning { padding: 8px 12px; border-radius: 12px; background: var(--qlp-card); color: var(--qlp-clay); }
 .qlp-error, .qlp-loading { color: var(--qlp-muted); }
-/* Finché i risultati si caricano riserva lo spazio di uno schermo: senza, il riquadro sotto e il footer
-   compaiono in alto e poi saltano giù quando arrivano i risultati (CLS 0,59 da smartphone). */
+/* Finché i risultati si caricano riserva lo spazio di uno schermo: senza, il footer compare in alto
+   e poi salta giù quando arrivano i risultati. */
 .qlp:has(> .qlp-loading) { min-height: 100vh; }
 
-/* ---------- Avanzamento in diretta ---------- */
-.qlp-live { margin: 0 0 16px; }
-.qlp-live-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; margin-bottom: 6px; }
-.qlp-live-phase { font-weight: 600; }
-.qlp-live-pct { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--qlp-ink); }
-.qlp-live-track { height: 10px; border-radius: 0; background: var(--qlp-accent-soft); overflow: hidden; }
-.qlp-live-fill { display: block; height: 100%; border-radius: 0; background: var(--qlp-orange); }
-.qlp-live-now { margin: 8px 0 0; font-size: 13px; color: var(--qlp-muted); display: flex; align-items: center; gap: 8px; }
-
-/* Controllo in esecuzione: indicatore che ruota; in attesa: cerchio vuoto e testo attenuato. */
-.qlp-t-running .qlp-icon, .qlp-t-pending .qlp-icon { color: var(--qlp-accent); }
-.qlp-t-pending .qlp-name { color: var(--qlp-muted); }
-.qlp-t-running .qlp-name { font-weight: 600; }
-.qlp-spin {
-  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
-  border: 2px solid var(--qlp-accent-line); border-top-color: var(--qlp-accent); vertical-align: -1px;
-  animation: qlp-rotate 0.8s linear infinite;
+/* ---------- Badge di stato ---------- */
+.qlp-badge {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+  color: var(--qlp-leaf); background: var(--qlp-leaf-bg);
 }
-.qlp-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--qlp-accent); flex-shrink: 0; animation: qlp-pulse 1.2s infinite; }
-@keyframes qlp-rotate { to { transform: rotate(360deg); } }
+.qlp-dot { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.qlp-now-kicker .qlp-dot { background: var(--qlp-tone); }
+.qlp-badge-failed { color: var(--qlp-clay); background: var(--qlp-clay-bg); }
+.qlp-badge-broken, .qlp-badge-running, .qlp-badge-pending { color: var(--qlp-ochre); background: var(--qlp-ochre-bg); }
+.qlp-badge-skipped { color: var(--qlp-stone); background: var(--qlp-stone-bg); }
+.qlp-badge-running .qlp-dot, .qlp-now-run .qlp-now-kicker .qlp-dot { animation: qlp-pulse 1.4s ease-in-out infinite; }
+.qlp-badge-pending .qlp-dot { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+@keyframes qlp-pulse { 50% { opacity: 0.3; } }
 
-/* Badge dei browser durante un'esecuzione */
-.qlp-b-pending { color: var(--qlp-muted); background: transparent; box-shadow: inset 0 0 0 1px var(--qlp-border); }
-.qlp-b-running { color: #fff; background: var(--qlp-accent); animation: qlp-pulse 1.2s infinite; }
+/* ---------- I campetti ---------- */
+.qlp-court-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 24px; }
+.qlp .qlp-court-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0;
+  padding: 20px; border-radius: 18px; border: 1px solid var(--qlp-line); background: var(--qlp-card);
+  color: var(--qlp-ink); text-align: left; cursor: pointer; font-size: 15px; font-weight: 400; line-height: 1.4;
+  text-transform: none; letter-spacing: normal;
+}
+.qlp .qlp-court-card:hover { border-color: var(--qlp-forest); background: var(--qlp-card); color: var(--qlp-ink); }
+.qlp .qlp-court-card[aria-pressed="true"] { border: 2px solid var(--qlp-forest); padding: 19px; }
+.qlp-icon { width: 48px; height: 48px; color: var(--qlp-ink); }
+.qlp-court-name { font-family: var(--qlp-serif); font-size: 22px; line-height: 1.2; }
+.qlp-court-desc { color: var(--qlp-muted); }
+.qlp-court-meta { font-size: 14px; color: var(--qlp-muted); }
 
+/* ---------- Dettaglio del campetto ---------- */
+.qlp-detail-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.qlp-detail-head > div:first-child { flex: 1 1 480px; }
+.qlp-devices { display: flex; flex-wrap: wrap; gap: 8px; }
+.qlp .qlp-device {
+  min-height: 44px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--qlp-line); cursor: pointer;
+  background: var(--qlp-card); color: var(--qlp-ink); font-size: 15px; font-weight: 600; line-height: 1.2;
+  text-transform: none; letter-spacing: normal;
+}
+.qlp .qlp-device:hover { border-color: var(--qlp-forest); background: var(--qlp-card); color: var(--qlp-ink); }
+.qlp .qlp-device[aria-pressed="true"] { background: var(--qlp-forest); border-color: var(--qlp-forest); color: var(--qlp-card); }
+.qlp-checks { margin-top: 20px; border: 1px solid var(--qlp-line); border-radius: 18px; overflow: hidden; background: var(--qlp-card); }
+.qlp .qlp-group-name { padding: 14px 20px 6px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase !important; color: var(--qlp-muted); }
+.qlp-check { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--qlp-line); }
+.qlp-checks ul:last-child .qlp-check:last-child { border-bottom: 0; }
+.qlp-check-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.qlp-check-title { font-size: 17px; font-weight: 600; }
+.qlp-check-what { font-size: 14px; line-height: 1.45; color: var(--qlp-muted); }
+.qlp-check-pending .qlp-check-title { color: var(--qlp-muted); }
+.qlp-why summary { width: fit-content; cursor: pointer; font-size: 14px; color: var(--qlp-forest); text-decoration: underline; text-underline-offset: 3px; }
+.qlp-why p { margin-top: 4px !important; font-size: 14px; line-height: 1.45; color: var(--qlp-muted); }
+.qlp-prio { flex-shrink: 0; font-size: 14px; color: var(--qlp-muted); }
+.qlp-check > .qlp-badge { align-self: center; }
+.qlp-devs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.qlp-dev { padding: 1px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--qlp-leaf); background: var(--qlp-leaf-bg); }
+.qlp-dev-failed { color: var(--qlp-clay); background: var(--qlp-clay-bg); }
+.qlp-dev-broken, .qlp-dev-running { color: var(--qlp-ochre); background: var(--qlp-ochre-bg); }
+.qlp-dev-skipped { color: var(--qlp-stone); background: var(--qlp-stone-bg); }
+.qlp-dev-pending { color: var(--qlp-muted); background: transparent; box-shadow: inset 0 0 0 1px var(--qlp-line); }
+.qlp-empty { margin-top: 20px !important; color: var(--qlp-muted); }
+
+/* ---------- Come leggere i risultati ---------- */
+.qlp-read-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px !important; }
+.qlp-read-grid li { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 18px; background: var(--qlp-card); font-size: 16px; line-height: 1.4; }
+.qlp-read-prio { margin-top: 16px !important; font-size: 15px; line-height: 1.5; color: var(--qlp-muted); }
+.qlp-read-prio strong { color: var(--qlp-ink); }
+
+/* ---------- Tastiera e movimento ---------- */
+.qlp .qlp-run:focus-visible, .qlp .qlp-court-card:focus-visible, .qlp .qlp-device:focus-visible, .qlp-why summary:focus-visible {
+  outline: 3px solid var(--qlp-ink); outline-offset: 3px;
+}
 @media (prefers-reduced-motion: reduce) {
-  .qlp-spin, .qlp-pulse, .qlp-b-running, .qlp-ok .qlp-dot { animation: none; }
-  .qlp-group summary .qlp-svg { transition: none; }
+  .qlp-updated, .qlp-badge-running .qlp-dot, .qlp-now-run .qlp-now-kicker .qlp-dot { animation: none; }
 }
 
-/* ---------- Dispositivi emulati (iPhone, Android, iPad) ---------- */
-.qlp-tab-sep { width: 1px; align-self: stretch; margin: 4px 4px; background: var(--qlp-border); flex-shrink: 0; }
-.qlp-tab-device { font-style: italic; }
-.qlp-b-device { font-style: italic; }
-/* Nota per chi visita da smartphone o tablet: i controlli non girano sul suo dispositivo. */
-.qlp-device-note { margin: 0 0 16px; padding: 10px 14px; border-radius: 0; background: var(--qlp-accent-soft); color: var(--qlp-night); font-size: 14px; }
-
-/* Contenitore del pulsante quando aspetta: porta il tooltip con la spiegazione. */
-.qlp-run-wrap { display: inline-block; cursor: help; }
-.qlp-run-wrap .qlp-run:disabled { pointer-events: none; }
-.qlp-why-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  border: 0; background: none; padding: 4px 0; cursor: pointer;
-  color: var(--qlp-accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+/* ---------- Schermi stretti ---------- */
+@media (max-width: 1100px) {
+  .qlp-court-grid { grid-template-columns: repeat(3, 1fr); }
+  .qlp-read-grid { grid-template-columns: repeat(2, 1fr); }
 }
-.qlp-why { flex-basis: 100%; margin: 0; padding: 10px 14px; border-radius: 0; background: #fdebd3; color: #7a3e00; font-size: 14px; }
-
-.qlp .qlp-filter-btn:hover { background: var(--qlp-surface); color: inherit; border-color: var(--qlp-ink); }
-.qlp .qlp-filter-btn[aria-pressed="true"]:hover { background: var(--qlp-ink); color: #fff; }
-.qlp .qlp-how-link:hover, .qlp .qlp-why-link:hover { background: none; color: var(--qlp-accent); text-decoration-thickness: 2px; }
-
-/* Pulsante ⓘ accanto ai controlli con una spiegazione: un cerchio con la "i", che apre la finestra. */
-.qlp .qlp-info {
-  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
-  width: 20px; height: 20px; margin-left: 4px; padding: 0; border-radius: 50%;
-  border: 1.5px solid var(--qlp-accent); background: #fff; color: var(--qlp-accent); cursor: pointer;
-  font: italic 700 12px/1 Georgia, "Times New Roman", serif;
+@media (max-width: 700px) {
+  .qlp { padding: 40px 20px 56px; border-radius: 20px; font-size: 16px; }
+  .qlp > * + * { margin-top: 48px; }
+  .qlp .qlp-title { font-size: 36px; line-height: 1.08; }
+  .qlp-lead { font-size: 17px; }
+  .qlp .qlp-courts h3, .qlp .qlp-detail h3, .qlp .qlp-read h3, .qlp .qlp-how h3 { font-size: 26px; }
+  .qlp-section-intro { font-size: 16px; }
+  .qlp-steps { grid-template-columns: 1fr; gap: 18px; }
+  .qlp-steps li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; }
+  .qlp-step-n { grid-row: span 2; font-size: 32px; }
+  .qlp-now { padding: 24px 20px; gap: 20px; }
+  .qlp .qlp-now-title { font-size: 32px; }
+  .qlp-now-detail { font-size: 17px; }
+  .qlp-try { flex-basis: 100%; }
+  .qlp-court-grid, .qlp-read-grid { grid-template-columns: 1fr; gap: 14px; }
+  .qlp-check { flex-wrap: wrap; gap: 8px 10px; padding: 14px 16px; }
+  .qlp-check-text { flex-basis: 100%; }
+  .qlp-check .qlp-prio { order: 1; }
 }
-.qlp .qlp-info:hover, .qlp .qlp-info:focus-visible { background: var(--qlp-accent); color: #fff; border-color: var(--qlp-accent); }
-.qlp .qlp-info:focus-visible { outline: 2px solid var(--qlp-accent); outline-offset: 2px; }
-/* Sui telefoni l'area da toccare è più grande, l'icona resta piccola. */
-@media (pointer: coarse) { .qlp .qlp-info { width: 24px; height: 24px; font-size: 13px; } }
-.qlp-modal h4 { margin: 16px 0 4px; font-size: 15px; text-transform: none; letter-spacing: normal; color: var(--qlp-ink); }
-.qlp-modal h4 + p { margin: 0; line-height: 1.55; }
-
-/* La partita sul campo: giocatori visti dall'alto, palla e luci, sopra il campo e senza intercettare i clic. */
-.qlp-stage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
-.qlp-stage text { font-family: var(--qlp-display); }
-.qlp-stage-ripple, .qlp-ball-body { transform-box: fill-box; transform-origin: center; }
-
-/* Il pannello "In campo ora": fasi, controllo in corso, avanzamento, ultimo tiro. */
-.qlp-now { margin: 0 0 20px; background: var(--qlp-night); color: #fff; border: 3px solid var(--qlp-ink); }
-.qlp-now-head { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 0; }
-.qlp-now-live { display: inline-flex; align-items: center; gap: 8px; font: 800 20px/1 var(--qlp-display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--qlp-orange); }
-.qlp-now-live .qlp-pulse { background: var(--qlp-orange); }
-.qlp .qlp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; counter-reset: qlp-step; }
-.qlp .qlp-step { margin: 0; padding: 6px 0 0; border-top: 4px solid #3a3f6b; font-size: 12px; line-height: 1.25; color: #aeb3d6; counter-increment: qlp-step; }
-.qlp .qlp-step::before { content: counter(qlp-step) ". "; font-weight: 700; }
-.qlp .qlp-step-done { border-top-color: #8f95c4; color: #d9dcf0; }
-.qlp .qlp-step-now { border-top-color: var(--qlp-orange); color: #fff; font-weight: 700; }
-.qlp-now-main { padding: 14px 16px; margin-top: 10px; background: rgba(255, 255, 255, 0.06); min-height: 92px; }
-.qlp-now-main p { margin: 0; }
-.qlp-now-kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #ffb27a; }
-.qlp-now-title { margin-top: 4px !important; font: 800 24px/1.1 var(--qlp-display); }
-.qlp-now-meta { margin-top: 4px !important; font-size: 14px; color: #d9dcf0; }
-.qlp-now-what { margin-top: 8px !important; font-size: 14px; line-height: 1.5; color: #fff; }
-.qlp-now-text { margin-top: 6px !important; font-size: 15px; line-height: 1.5; }
-.qlp-now .qlp-live { margin: 0; padding: 12px 16px; }
-.qlp-now .qlp-live-pct { color: #fff; }
-.qlp-now .qlp-live-track { background: #2a2f5c; }
-.qlp-live-score { margin: 6px 0 0; font-size: 13px; color: #d9dcf0; }
-.qlp-now-last { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 16px 12px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; }
-.qlp-now-last-icon { flex: none; width: 22px; height: 22px; }
-.qlp-now-last-icon svg { display: block; width: 100%; height: 100%; }
-
-/* Sicurezza: riquadro che spiega perché solo il proprietario può avviare i controlli. */
-.qlp-owner-only { margin: 12px 0 0; padding: 12px 14px; border-radius: 0; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; font-size: 14px; line-height: 1.5; }
-.qlp-owner-only p { margin: 0; }
-.qlp-owner-only .qlp-owner-only-title { font-weight: 700; margin-bottom: 4px; }
-
-/* Il tema (Neve) scrive in maiuscolo i titoli h2 e h3: i nostri restano come sono scritti. */
-.qlp .qlp-cases-title { font-family: var(--qlp-display); font-weight: 800; font-size: 36px; line-height: 1; text-transform: none; letter-spacing: normal; color: var(--qlp-ink); }
-.qlp-box-table:focus-visible { outline: 3px solid var(--qlp-ink); outline-offset: 3px; }

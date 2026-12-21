@@ -12,24 +12,30 @@ namespace QualityLab.Tests;
 [AllureLabel(FeatureEn, "Playground")]
 public partial class PlaygroundTests : QualityLabTest
 {
-    // Anche «Non verificabile al momento»: sui dispositivi la cui ultima partita è stata fermata dall'anti-bot
-    // (es. Android e Galaxy Fold) il Playground lo dice, ed è il comportamento giusto, non un errore della pagina.
-    [GeneratedRegex("Sito operativo|Problemi rilevati|Non verificabile al momento")]
+    // Il Playground 2.0 (grafica naturale) e quello precedente a tema basket: i test accettano entrambi
+    // finché sul sito non è pubblicata la nuova versione del plugin.
+    // Anche «Non verificabile al momento»: se l'ultima esecuzione è stata fermata dall'anti-bot
+    // il Playground lo dice, ed è il comportamento giusto, non un errore della pagina.
+    [GeneratedRegex("Il sito funziona|controll[oi] non superat[oi]|Test in corso|Sito operativo|Problemi rilevati|Non verificabile al momento")]
     protected static partial Regex StatusIt { get; }
-    [GeneratedRegex(@"\d+/\d+")]
+    [GeneratedRegex(@"\d+ su \d+|\d+/\d+|L'hosting ha bloccato")]
     protected static partial Regex Score { get; }
-    [GeneratedRegex("Site operational|Issues detected|Can't be verified right now")]
+    [GeneratedRegex("The site works|checks? not passed|Tests running|Site operational|Issues detected|Can't be verified right now")]
     protected static partial Regex StatusEn { get; }
+    [GeneratedRegex(@"\d+ of \d+|\d+/\d+|The hosting blocked")]
+    protected static partial Regex ScoreEn { get; }
     [GeneratedRegex("^The ")]
     protected static partial Regex EnglishName { get; }
-    // "Palla a due" è il testo del Playground a tema basket; "Avvia i controlli" quello precedente,
-    // accettato finché sul sito non è pubblicata la nuova versione del plugin.
-    [GeneratedRegex("(Palla a due|Avvia i controlli) su Firefox|Pulizia del parquet|Partita in corso")]
-    protected static partial Regex RunOnFirefoxOrBusy { get; }
-    [GeneratedRegex("^Blocker")]
-    protected static partial Regex BlockerButton { get; }
-    [GeneratedRegex("Palla a due|Avvia i controlli (ora|su )|Pulizia del parquet|Partita in corso")]
+    [GeneratedRegex("#sicurezza$")]
+    protected static partial Regex SecurityHash { get; }
+    // Stati del pulsante: libero, pausa tra due prove, prova in corso (nuovo testo e quello precedente).
+    [GeneratedRegex("Fai partire i test|Di nuovo tra|Test in corso|Palla a due|Avvia i controlli (ora|su )|Pulizia del parquet|Partita in corso")]
     protected static partial Regex RunOrBusy { get; }
+
+    // Selettori del Playground 2.0 e, dopo la virgola, di quello precedente.
+    private const string StatusTitle = ".qlp-now-title, .qlp-pill";
+    private const string CheckRow = ".qlp-check, .qlp-tests li";
+    private const string CheckName = ".qlp-check-title, .qlp-name";
 
     private const string PlaygroundUrl = BaseUrl + "/playground/";
 
@@ -44,14 +50,14 @@ public partial class PlaygroundTests : QualityLabTest
 
         // I risultati arrivano via JavaScript da summary.json: Expect aspetta che compaiano.
         // Niente ^...$ nella regex: nell'HTML il testo è circondato da spazi e a capo.
-        await Expect(Page.Locator(".qlp-pill"))
+        await Expect(Page.Locator(StatusTitle))
             .ToHaveTextAsync(StatusIt, new() { Timeout = 15_000 });
 
-        // Es. "8/9" accanto a "controlli superati".
-        await Expect(Page.Locator(".qlp-stat").Filter(new() { HasText = "controlli superati" }))
+        // Es. "62 su 62 controlli superati" nel riquadro "Adesso" (prima "8/9" accanto a "controlli superati").
+        await Expect(Page.Locator(".qlp-now, .qlp-stat:has-text('controlli superati')").First)
             .ToContainTextAsync(Score);
 
-        await Expect(Page.Locator(".qlp-tests li")).Not.ToHaveCountAsync(0);
+        await Expect(Page.Locator(CheckRow)).Not.ToHaveCountAsync(0);
     }
 
     [Test]
@@ -63,60 +69,74 @@ public partial class PlaygroundTests : QualityLabTest
     {
         await OpenAsync(BaseUrl + "/en/playground/");
 
-        await Expect(Page.Locator(".qlp-pill"))
+        await Expect(Page.Locator(StatusTitle))
             .ToHaveTextAsync(StatusEn, new() { Timeout = 15_000 });
 
-        await Expect(Page.Locator(".qlp-stat").Filter(new() { HasText = "checks passed" }))
-            .ToContainTextAsync(Score);
+        await Expect(Page.Locator(".qlp-now, .qlp-stat:has-text('checks passed')").First)
+            .ToContainTextAsync(ScoreEn);
 
         // Anche i nomi dei controlli devono essere in inglese, non solo le etichette.
-        await Expect(Page.Locator(".qlp-name").First).ToHaveTextAsync(EnglishName);
+        await Expect(Page.Locator(CheckName).First).ToHaveTextAsync(EnglishName);
     }
 
     [Test]
-    [AllureName("Si possono vedere i risultati di un singolo browser")]
-    [AllureLabel(NameEn, "Results can be viewed for a single browser")]
-    [AllureDescription("Selezionando la scheda di un browser, la pagina mostra solo i risultati di quel browser.")]
+    [AllureName("Si possono vedere i risultati su computer o su telefoni e tablet")]
+    [AllureLabel(NameEn, "Results can be viewed for computers or for phones and tablets")]
+    [AllureDescription("Scegliendo \"Computer\" o \"Telefoni e tablet\", ogni controllo mostra i browser o i dispositivi su cui è girato.")]
     [AllureSeverity(Major)]
-    public async Task BrowserTabShowsSingleBrowserResults()
+    public async Task DeviceFilterShowsResultsPerDevice()
     {
         await OpenAsync(PlaygroundUrl);
+        await Expect(Page.Locator(StatusTitle)).ToBeVisibleAsync(new() { Timeout = 15_000 });
 
-        // Da smartphone e tablet la pagina apre la sezione dei dispositivi: passiamo a quella per computer.
-        await Page.Locator(".qlp-section[data-section=desktop]").ClickAsync(new() { Timeout = 15_000 });
+        if (await Page.Locator(".qlp-now").CountAsync() == 0)
+        {
+            // Playground precedente: la scheda di un solo browser nasconde i badge degli altri.
+            await Page.Locator(".qlp-section[data-section=desktop]").ClickAsync();
+            var firefoxTab = Page.GetByRole(AriaRole.Tab, new() { Name = "Firefox" });
+            await firefoxTab.ClickAsync();
+            await Expect(firefoxTab).ToHaveAttributeAsync("aria-selected", "true");
+            await Expect(Page.Locator(".qlp-browsers")).ToHaveCountAsync(0);
+            return;
+        }
 
-        var firefoxTab = Page.GetByRole(AriaRole.Tab, new() { Name = "Firefox" });
-        await firefoxTab.ClickAsync(new() { Timeout = 15_000 });
+        // Da smartphone e tablet la pagina apre "Telefoni e tablet": scegliamo prima i computer, poi i dispositivi.
+        var computers = Page.Locator(".qlp-device[data-section=desktop]");
+        await computers.ClickAsync();
+        await Expect(computers).ToHaveAttributeAsync("aria-pressed", "true");
+        var firstRow = Page.Locator(".qlp-check").First;
+        await Expect(firstRow.Locator(".qlp-dev", new() { HasText = "Firefox" })).ToBeVisibleAsync();
 
-        await Expect(firefoxTab).ToHaveAttributeAsync("aria-selected", "true");
-        // Nella scheda di un solo browser spariscono i badge degli altri browser...
-        await Expect(Page.Locator(".qlp-browsers")).ToHaveCountAsync(0);
-        // ...e il pulsante avvia i controlli solo su quel browser.
-        await Expect(Page.GetByRole(AriaRole.Button, new()
-            {
-                // Stati possibili: libero, pausa tra due partite ("pulizia del parquet"), partita in corso.
-                NameRegex = RunOnFirefoxOrBusy,
-            }))
-            .ToBeVisibleAsync();
+        var devices = Page.Locator(".qlp-device[data-section=mobile]");
+        await devices.ClickAsync();
+        await Expect(devices).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(firstRow.Locator(".qlp-dev", new() { HasText = "iPhone" })).ToBeVisibleAsync();
+        await Expect(firstRow.Locator(".qlp-dev", new() { HasText = "Firefox" })).ToHaveCountAsync(0);
     }
 
     [Test]
-    [AllureName("Si possono filtrare i controlli per priorità")]
-    [AllureLabel(NameEn, "Checks can be filtered by priority")]
-    [AllureDescription("Con il filtro \"Blocker\" la pagina mostra solo i controlli Blocker.")]
+    [AllureName("Si può scegliere quale campetto guardare")]
+    [AllureLabel(NameEn, "Visitors can choose which court to look at")]
+    [AllureDescription("Scegliendo il campetto Sicurezza, la pagina mostra i suoi controlli e l'indirizzo diventa #sicurezza, da condividere.")]
     [AllureSeverity(Major)]
-    public async Task PriorityFilterShowsOnlySelectedChecks()
+    public async Task CourtCardShowsItsChecks()
     {
         await OpenAsync(PlaygroundUrl);
+        await Expect(Page.Locator(StatusTitle)).ToBeVisibleAsync(new() { Timeout = 15_000 });
 
-        // Il nome del pulsante contiene anche il conteggio, es. "Blocker 9": cerchiamo quello che inizia con "Blocker".
-        var blockerFilter = Page.Locator(".qlp-filter").GetByRole(AriaRole.Button, new() { NameRegex = BlockerButton });
-        await blockerFilter.ClickAsync(new() { Timeout = 15_000 });
+        // Schede del Playground 2.0 e, prima, linguette dei campetti.
+        var security = Page.Locator(".qlp-court-card[data-area=security], .qlp-area[data-area=security]");
+        await security.ClickAsync();
 
-        await Expect(blockerFilter).ToHaveAttributeAsync("aria-pressed", "true");
-        var list = Page.Locator(".qlp-tests");
-        await Expect(list.Locator(".qlp-prio-blocker")).Not.ToHaveCountAsync(0);
-        await Expect(list.Locator(".qlp-prio-major")).ToHaveCountAsync(0);
+        await Expect(security).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Page).ToHaveURLAsync(SecurityHash);
+        await Expect(Page.Locator(CheckRow)).Not.ToHaveCountAsync(0);
+        if (await Page.Locator(".qlp-detail").CountAsync() > 0)
+        {
+            // Il dettaglio è quello della Sicurezza e i controlli girano solo su Chrome: niente scelta dei dispositivi.
+            await Expect(Page.Locator(".qlp-detail")).ToHaveAttributeAsync("data-court", "security");
+            await Expect(Page.Locator(".qlp-device")).ToHaveCountAsync(0);
+        }
     }
 
     [Test]
@@ -129,8 +149,7 @@ public partial class PlaygroundTests : QualityLabTest
         await OpenAsync(PlaygroundUrl);
 
         // Non lo clicchiamo: questo test gira ogni ora e avvierebbe un'altra esecuzione all'infinito.
-        // Verifichiamo solo che ci sia, in uno dei suoi stati possibili. Da smartphone e tablet
-        // la pagina apre il proprio dispositivo, es. "Palla a due su iPhone".
+        // Verifichiamo solo che ci sia, in uno dei suoi stati possibili.
         await Expect(Page.GetByRole(AriaRole.Button, new()
             {
                 NameRegex = RunOrBusy,
