@@ -77,8 +77,21 @@ public abstract partial class QualityLabTest : PageTest
     /// <summary>True su smartphone e tablet emulati, dove il menu del sito è "a panino".</summary>
     protected static bool IsMobileDevice => Device is not null;
 
-    public override BrowserNewContextOptions ContextOptions() =>
-        Device is { } d ? Playwright.Devices[Devices[d]] : base.ContextOptions();
+    public override BrowserNewContextOptions ContextOptions()
+    {
+        var options = Device is { } d ? Playwright.Devices[Devices[d]] : base.ContextOptions() ?? new();
+        if (RecordDir is { } dir)
+        {
+            options.RecordVideoDir = Path.Combine(dir, "video");
+            options.RecordVideoSize = options.ViewportSize is { } v ? new() { Width = v.Width, Height = v.Height } : new() { Width = 1280, Height = 720 };
+        }
+        return options;
+    }
+
+    // Con QLP_RECORD=<cartella> ogni test salva il video e la trace (da aprire nel trace viewer):
+    // serve per allegare a un bug report tutto quello che il test ha visto. In CI resta spento.
+    protected static string? RecordDir =>
+        Environment.GetEnvironmentVariable("QLP_RECORD") is { Length: > 0 } dir ? Path.GetFullPath(dir) : null;
 
     /// <summary>Il "browser" del risultato: chromium, msedge, firefox, webkit oppure un dispositivo emulato.</summary>
     protected string ActualBrowser =>
@@ -101,6 +114,11 @@ public abstract partial class QualityLabTest : PageTest
     [SetUp]
     public async Task StartTest()
     {
+        if (RecordDir is not null)
+        {
+            await Context.Tracing.StartAsync(new() { Title = TestKey, Screenshots = true, Snapshots = true, Sources = true });
+        }
+
         // Il browser diventa un parametro del test: in Allure lo stesso test su
         // più browser risulta come esecuzioni distinte, ognuna con il suo storico.
         AllureApi.AddTestParameter("Browser", ActualBrowser);
@@ -180,12 +198,34 @@ public abstract partial class QualityLabTest : PageTest
     [TearDown]
     public async Task FinishTest()
     {
+        if (RecordDir is { } dir)
+        {
+            var name = UnsafeFileChars.Replace(TestContext.CurrentContext.Test.Name, "_");
+            await Context.Tracing.StopAsync(new() { Path = Path.Combine(dir, $"{ActualBrowser}-{name}-trace.zip") });
+        }
+
         var blockedNow = FailedBecauseOfAntiBot();
         await LiveProgress.ReportAsync(ActualBrowser, TestKey, blockedNow || IsAntiBotResult() ? "skipped" : LiveStatus());
+        if (RecordDir is { } videoDir) await SaveVideoAsync(videoDir);
         // Se il test è fallito mentre (o dopo che) l'hosting mostrava la verifica anti-bot, non è un errore
         // del sito: lo trasformiamo in Broken lanciando l'eccezione dedicata (Allure registra come Broken
         // le eccezioni del TearDown; cambiare il risultato a mano non basterebbe).
         if (blockedNow) BlockedByAntiBot($"la protezione anti-bot dell'hosting ha mostrato un CAPTCHA durante il controllo ({ActualBrowser}).");
+    }
+
+    // Caratteri da togliere dal nome del test per usarlo come nome di file.
+    [GeneratedRegex(@"[^\w.-]+")]
+    private static partial Regex UnsafeFileChars { get; }
+
+    // Il video si chiude solo con il contesto: lo chiudiamo qui e aspettiamo che sia scritto per intero,
+    // altrimenti il processo dei test può terminare prima e lasciare un file troncato.
+    private async Task SaveVideoAsync(string dir)
+    {
+        var video = Page.Video;
+        await Context.CloseAsync();
+        if (video is null) return;
+        var name = UnsafeFileChars.Replace(TestContext.CurrentContext.Test.Name, "_");
+        await video.SaveAsAsync(Path.Combine(dir, $"{ActualBrowser}-{name}-video.webm"));
     }
 
     // Esito per l'avanzamento in diretta.
