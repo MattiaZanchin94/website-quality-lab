@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Quality Lab Playground
  * Description: Mostra i risultati dei test E2E del sito e permette ai visitatori di avviarli. Shortcode: [quality_lab_playground]
- * Version:     1.23.0
+ * Version:     2.0.0
  * Author:      Mattia Zanchin
  * License:     MIT
  *
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const QLP_VERSION     = '1.23.0';
+const QLP_VERSION     = '2.0.0';
 const QLP_REPO        = 'MattiaZanchin94/website-quality-lab';
 const QLP_WORKFLOW    = 'e2e-tests.yml';
 const QLP_PAGES_URL   = 'https://mattiazanchin94.github.io/website-quality-lab';
@@ -362,7 +362,9 @@ add_shortcode(
 
 		// Il contenuto viene disegnato da playground.js, che sceglie la lingua da <html lang>.
 		// data-no-translation: TranslatePress non deve tradurre il riquadro, che ha già le sue traduzioni.
+		// Niente aria-live sul riquadro: si ridisegna ogni pochi secondi durante i test, e i lettori di schermo
+		// rileggerebbero tutto. Gli annunci passano da una regione dedicata, creata da playground.js.
 		$loading = 0 === strpos( determine_locale(), 'en' ) ? 'Loading results…' : 'Caricamento dei risultati…';
-		return '<div id="qlp-root" class="qlp" aria-live="polite" data-no-translation><p class="qlp-loading">' . esc_html( $loading ) . '</p></div>';
+		return '<div id="qlp-root" class="qlp" data-no-translation><p class="qlp-loading">' . esc_html( $loading ) . '</p></div>';
 	}
 );
