@@ -1,0 +1,17 @@
+/* Finestra «Che cos'è la OWASP Top 10» (link .mz-owasp) */
+.mz-home a.mz-owasp { color:var(--mz-link); text-decoration:underline dotted; text-decoration-thickness:1.5px; text-underline-offset:4px; cursor:pointer; }
+.mz-home a.mz-owasp:hover { text-decoration-style:solid; }
+.mz-home .mz-label a.mz-owasp { display:inline-block; padding:4px 0; }
+.mz-owasp-dialog { width:min(560px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:0; overflow:auto; background:var(--mz-paper); color:var(--mz-ink); border:1px solid var(--mz-line); border-radius:24px; box-shadow:0 24px 60px rgba(42,43,36,.25); font:400 17px/1.6 var(--mz-sans); }
+.mz-owasp-dialog::backdrop { background:rgba(42,43,36,.55); }
+.mz-owasp-box { padding:36px; }
+.mz-owasp-dialog h2 { margin:0 0 16px; font-size:28px; line-height:1.2; outline:none !important; box-shadow:none !important; }
+.mz-owasp-dialog p { margin:0 0 14px; color:var(--mz-muted); }
+.mz-owasp-dialog .mz-owasp-note { padding:12px 16px; border-radius:14px; background:var(--mz-tint); color:var(--mz-ink); font-size:16px; }
+.mz-owasp-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.mz-owasp-actions > * { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 24px; border-radius:999px; border:1.5px solid var(--mz-link); font:600 16px/1 var(--mz-sans); text-decoration:none; cursor:pointer; box-sizing:border-box; }
+.mz-owasp-actions .mz-owasp-go { background:var(--mz-link); color:#FFFDF8; }
+.mz-owasp-actions .mz-owasp-go:hover { background:var(--mz-link-dark); color:#FFFDF8; }
+.mz-owasp-actions .mz-owasp-close { background:var(--mz-paper); color:var(--mz-ink); border-color:var(--mz-line); }
+.mz-owasp-actions .mz-owasp-close:hover { background:var(--mz-tint); color:var(--mz-ink); }
+@media (max-width: 600px) { .mz-owasp-box { padding:26px 22px; } .mz-owasp-dialog { font-size:16px; } .mz-owasp-dialog h2 { font-size:25px; } .mz-owasp-actions { gap:10px; margin-top:18px; } .mz-owasp-actions > * { padding:0 18px; } }
