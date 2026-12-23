@@ -28,6 +28,7 @@ public partial class NavigationTests : QualityLabTest
         ("Progetti", "Playground", "/playground/", "Playground", "Playground"),
         ("Progetti", "Trova il bug", "/trova-il-bug/", "Trova il bug", "Find the bug"),
         ("Progetti", "Case study", "/laboratorio-sicurezza/", "Imparare la sicurezza provandola.", "Case study"),
+        ("Progetti", "Siti web", "/siti-web/", "Tre siti veri, tre esigenze diverse.", "Websites"),
         ("Articoli", "Software testing", "/software-testing/", "Software testing", "Software testing"),
         ("Articoli", "Articoli tecnici", "/category/articoli-tecnici/", "Articoli tecnici", "Technical articles"),
         ("Chi sono", "Origini", "/origini/", "Origini", "Origins"),
