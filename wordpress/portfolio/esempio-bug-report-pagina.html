@@ -1,0 +1,199 @@
+<!-- wp:group {"className":"mz-home mz-srv mz-br","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-home mz-srv mz-br">
+
+<!-- wp:group {"className":"mz-srv-top","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-top">
+<!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">Esempio di bug report</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"className":"mz-h1"} -->
+<h1 class="wp-block-heading mz-h1">Un bug report <mark>come quelli che consegno.</mark></h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-lead"} -->
+<p class="mz-lead">Un bug vero, trovato da un mio test automatico su <a href="https://with-bugs.practicesoftwaretesting.com" target="_blank" rel="noreferrer noopener">Toolshop</a>: un negozio online creato apposta per far esercitare i tester, con bug messi di proposito.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-br-sheet","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-br-sheet">
+<!-- wp:paragraph {"className":"mz-br-meta"} -->
+<p class="mz-br-meta">BUG-01 · 21 dicembre 2026</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"mz-br-title"} -->
+<h2 class="wp-block-heading mz-br-title">Nel carrello il totale della riga è sempre $00.00</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"mz-br-facts","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-br-facts">
+<!-- wp:paragraph {"className":"mz-br-fact"} -->
+<p class="mz-br-fact"><strong>Gravità</strong> Media</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-br-fact is-high"} -->
+<p class="mz-br-fact is-high"><strong>Priorità</strong> Alta</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-br-fact"} -->
+<p class="mz-br-fact"><strong>Frequenza</strong> Sempre</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-br-fact"} -->
+<p class="mz-br-fact"><strong>Trovato da</strong> Test automatico</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":3,"className":"mz-br-h"} -->
+<h3 class="wp-block-heading mz-br-h">Cosa succede</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Nel carrello ogni prodotto ha una colonna «Total» con il prezzo per la quantità scelta. Qualunque sia la quantità, la colonna mostra sempre $00.00. Il totale del carrello in fondo, invece, è giusto.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Il cliente paga l'importo corretto, per questo la gravità è media. Ma vede un prezzo sbagliato proprio prima di pagare e può perdere fiducia e abbandonare l'acquisto: per questo la priorità è alta.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"mz-br-h"} -->
+<h3 class="wp-block-heading mz-br-h">Passi per ripeterlo</h3>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Apri il negozio e scegli il prodotto «Combination Pliers» ($14.15).</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Aggiungilo al carrello e apri il carrello.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Porta la quantità a 3.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Guarda il totale della riga e il totale del carrello.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3,"className":"mz-br-h"} -->
+<h3 class="wp-block-heading mz-br-h">Risultato</h3>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"mz-br-result","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-br-result">
+<!-- wp:paragraph {"className":"mz-br-ok"} -->
+<p class="mz-br-ok"><strong>Atteso</strong> Il totale della riga è $42.45, come il totale del carrello.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-br-ko"} -->
+<p class="mz-br-ko"><strong>Attuale</strong> Il totale della riga è $00.00.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":3,"className":"mz-br-h"} -->
+<h3 class="wp-block-heading mz-br-h">Il test automatico</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Il test ripete da solo i passi qui sopra, come farebbe un cliente, e controlla il risultato. Prima aspetta che il totale del carrello diventi $42.45: così è certo che la nuova quantità è stata registrata. Poi controlla il totale della riga, e lì si ferma con questo errore:</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-br-error"} -->
+<p class="mz-br-error"><code>Atteso "$42.45" nel totale della riga, trovato "$00.00"</code></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Il test gira ogni volta che il negozio cambia: se il bug viene corretto diventa verde, se torna lo segnala di nuovo.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"mz-br-h"} -->
+<h3 class="wp-block-heading mz-br-h">Video e trace del test</h3>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"mz-br-jam","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-br-jam"><!-- wp:video {"id":1864,"className":"mz-br-shot"} -->
+<figure class="wp-block-video mz-br-shot"><video controls muted playsinline preload="metadata" src="https://mattiazanchin.com/wp-content/uploads/2026/12/toolshop-bug-totale-riga-carrello.webm"></video><figcaption class="wp-element-caption">Il video registrato dal test: 7 secondi, dall'apertura del negozio all'errore.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:paragraph -->
+<p>Oltre al video, il test salva una trace: la registrazione completa, passo per passo, che lo sviluppatore apre nel browser senza installare nulla. Contiene:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>ogni passo</strong> del test, con il suo nome e la sua durata;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>la pagina com'era</strong> prima e dopo ogni azione, da ispezionare come una pagina vera;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>le richieste di rete</strong> e <strong>la console</strong> del browser;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>il controllo fallito</strong>, con il valore atteso e quello trovato.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":1865,"sizeSlug":"large","linkDestination":"custom","className":"mz-br-shot"} -->
+<figure class="wp-block-image size-large mz-br-shot"><a href="https://trace.playwright.dev/?trace=https://raw.githubusercontent.com/MattiaZanchin94/website-quality-lab/example-toolshop-bug/examples/toolshop/trace.zip" target="_blank" rel="noreferrer noopener"><img src="https://mattiazanchin.com/wp-content/uploads/2026/12/toolshop-trace-totale-riga-carrello.png" alt="La trace del test automatico: a sinistra i passi del test, al centro il carrello con quantità 3, prezzo $14.15 e totale della riga $00.00 evidenziato, mentre il totale del carrello è $42.45." class="wp-image-1865"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:buttons {"className":"mz-actions"} -->
+<div class="wp-block-buttons mz-actions"><!-- wp:button {"className":"mz-btn mz-btn-primary","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-primary"><a class="wp-block-button__link wp-element-button" href="https://trace.playwright.dev/?trace=https://raw.githubusercontent.com/MattiaZanchin94/website-quality-lab/example-toolshop-bug/examples/toolshop/trace.zip" target="_blank" rel="noreferrer noopener">Apri la trace</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":3,"className":"mz-br-h"} -->
+<h3 class="wp-block-heading mz-br-h">Prima analisi</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Il totale del carrello si aggiorna quando cambia la quantità, quindi la quantità viene salvata correttamente. Il problema è nel calcolo o nella visualizzazione del totale della singola riga.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-br-after","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-br-after">
+<!-- wp:paragraph {"className":"mz-lead"} -->
+<p class="mz-lead">Quando lavoriamo insieme ricevi un report così per ogni bug che trovo.</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons {"className":"mz-actions"} -->
+<div class="wp-block-buttons mz-actions"><!-- wp:button {"className":"mz-btn mz-btn-primary"} -->
+<div class="wp-block-button mz-btn mz-btn-primary"><a class="wp-block-button__link wp-element-button" href="/servizi/">Vedi i servizi</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-ghost"} -->
+<div class="wp-block-button mz-btn mz-btn-ghost"><a class="wp-block-button__link wp-element-button" href="/migliorare-il-passaggio-di-informazioni-tra-tester-e-team-di-sviluppo/">Come registro i bug</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-cta-wrap"} -->
+<div class="wp-block-group mz-cta-wrap"><!-- wp:group {"className":"mz-cta"} -->
+<div class="wp-block-group mz-cta"><!-- wp:group {"className":"mz-cta-text"} -->
+<div class="wp-block-group mz-cta-text"><!-- wp:heading -->
+<h2 class="wp-block-heading">Cerchi un QA per il tuo team?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Raccontami a cosa stai lavorando, oppure parti dal mio CV.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons {"className":"mz-actions"} -->
+<div class="wp-block-buttons mz-actions"><!-- wp:button {"className":"mz-btn mz-btn-hl"} -->
+<div class="wp-block-button mz-btn mz-btn-hl"><a class="wp-block-button__link wp-element-button" href="mailto:mattiazanchinwork@gmail.com">Scrivimi</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-outline-light","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-outline-light"><a class="wp-block-button__link wp-element-button" href="/servizi/">Vedi i servizi</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-outline-light","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-outline-light"><a class="wp-block-button__link wp-element-button" href="/wp-content/uploads/2026/12/Mattia-Zanchin-CVSitoWeb.pdf" target="_blank" rel="noreferrer noopener">Scarica il CV</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-outline-light","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-outline-light"><a class="wp-block-button__link wp-element-button" href="https://it.linkedin.com/in/mattia-zanchin-554351104" target="_blank" rel="noreferrer noopener">LinkedIn</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->

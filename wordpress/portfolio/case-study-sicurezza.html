@@ -1,0 +1,194 @@
+<!-- wp:group {"className":"mz-home mz-srv mz-cs","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-home mz-srv mz-cs">
+
+<!-- wp:group {"className":"mz-srv-top","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-top">
+<!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">Case study</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"className":"mz-h1"} -->
+<h1 class="wp-block-heading mz-h1">Imparare la sicurezza <mark>provandola.</mark></h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-lead"} -->
+<p class="mz-lead">Ho costruito questo laboratorio per toccare con mano le vulnerabilità più comuni del web. Ogni caso lo riproduce un test automatico, e lo racconto con un esempio che si capisce anche senza essere tecnici.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-cs-badge"} -->
+<p class="mz-cs-badge">6 vulnerabilità riprodotte su 6</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-srv-how","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-how">
+<!-- wp:heading {"className":"mz-h2"} -->
+<h2 class="wp-block-heading mz-h2">Come lavoro</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true,"className":"mz-srv-steps"} -->
+<ol class="wp-block-list mz-srv-steps"><!-- wp:list-item -->
+<li><strong>Rifaccio l'attacco</strong> Un test automatico ripete i passi di un malintenzionato, ogni volta uguali.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Controllo cosa succede</strong> Il test passa solo se la vulnerabilità c'è davvero.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Spiego come difendersi</strong> Per ogni caso trovi un paragone di tutti i giorni e cosa fare per evitarlo.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-cs-list","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-cs-list">
+<!-- wp:heading {"className":"mz-h2"} -->
+<h2 class="wp-block-heading mz-h2">Le vulnerabilità provate</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-lead"} -->
+<p class="mz-lead">Ogni controllo appartiene a una categoria della <a class="mz-owasp" href="https://owasp.org/projects/top-ten">OWASP Top 10</a>, la classifica dei rischi più critici per le applicazioni web.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"mz-srv-packs mz-cs-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-packs mz-cs-grid">
+
+<!-- wp:group {"className":"mz-srv-card","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-card"><!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">A01 · Broken Access Control</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"className":"mz-srv-name"} -->
+<h3 class="wp-block-heading mz-srv-name">Il carrello di un altro utente</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-srv-who"} -->
+<p class="mz-srv-who">Cambiando il numero del carrello si vede la spesa di un altro cliente, come una chiave d'albergo che apre anche la stanza accanto. Difesa: controllare a ogni richiesta che la risorsa sia davvero tua.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-cs-badge"} -->
+<p class="mz-cs-badge">Riprodotta</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-srv-card","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-card"><!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">A02 · Cryptographic Failures</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"className":"mz-srv-name"} -->
+<h3 class="wp-block-heading mz-srv-name">Credenziali nel codice del browser</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-srv-who"} -->
+<p class="mz-srv-who">Una chiave d'accesso rimasta nel codice che arriva al browser la legge chiunque, come le chiavi di casa appese alla porta. Difesa: tenere i segreti solo sul server.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-cs-badge"} -->
+<p class="mz-cs-badge">Riprodotta</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-srv-card","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-card"><!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">A03 · Injection</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"className":"mz-srv-name"} -->
+<h3 class="wp-block-heading mz-srv-name">SQL injection nel login</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-srv-who"} -->
+<p class="mz-srv-who">Una piccola formula al posto dell'email fa entrare senza password, spesso come amministratore. Difesa: trattare quello che scrive l'utente sempre come testo, mai come comando.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-cs-badge"} -->
+<p class="mz-cs-badge">Riprodotta</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-srv-card","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-card"><!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">A04 · Insecure Design</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"className":"mz-srv-name"} -->
+<h3 class="wp-block-heading mz-srv-name">Abbonamento premium senza pagare</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-srv-who"} -->
+<p class="mz-srv-who">Se il sito si fida del browser quando dice «ho pagato», il livello premium diventa gratis, come uscire dalla cassa sulla parola. Difesa: verificare il pagamento sul server.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-cs-badge"} -->
+<p class="mz-cs-badge">Riprodotta</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-srv-card","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-card"><!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">A05 · Security Misconfiguration</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"className":"mz-srv-name"} -->
+<h3 class="wp-block-heading mz-srv-name">Errori che dicono troppo</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-srv-who"} -->
+<p class="mz-srv-who">Un messaggio d'errore con nomi di file e versioni regala la mappa del sistema a chi attacca. Difesa: errori generici per l'utente, dettagli solo nei log privati.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-cs-badge"} -->
+<p class="mz-cs-badge">Riprodotta</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-srv-card","layout":{"type":"default"}} -->
+<div class="wp-block-group mz-srv-card"><!-- wp:paragraph {"className":"mz-label"} -->
+<p class="mz-label">A07 · Identificazione e autenticazione</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"className":"mz-srv-name"} -->
+<h3 class="wp-block-heading mz-srv-name">Password debole dell'amministratore</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"mz-srv-who"} -->
+<p class="mz-srv-who">L'account più potente protetto da una password indovinabile in pochi tentativi, come un caveau chiuso con un lucchetto da valigia. Difesa: password robuste e blocco dei tentativi ripetuti.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"mz-cs-badge"} -->
+<p class="mz-cs-badge">Riprodotta</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"mz-cs-note"} -->
+<p class="mz-cs-note">I test girano solo in locale, su OWASP Juice Shop, un'app creata vulnerabile apposta per esercitarsi. Non li uso mai su siti veri: senza autorizzazione è illegale.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"className":"mz-actions"} -->
+<div class="wp-block-buttons mz-actions"><!-- wp:button {"className":"mz-btn mz-btn-primary","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-primary"><a class="wp-block-button__link wp-element-button" href="https://securitylab.mattiazanchin.com/" target="_blank" rel="noreferrer noopener">Apri il laboratorio</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-ghost"} -->
+<div class="wp-block-button mz-btn mz-btn-ghost"><a class="wp-block-button__link wp-element-button" href="/servizi/">Vedi i servizi</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"mz-cta-wrap"} -->
+<div class="wp-block-group mz-cta-wrap"><!-- wp:group {"className":"mz-cta"} -->
+<div class="wp-block-group mz-cta"><!-- wp:group {"className":"mz-cta-text"} -->
+<div class="wp-block-group mz-cta-text"><!-- wp:heading -->
+<h2 class="wp-block-heading">Cerchi un QA per il tuo team?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Raccontami a cosa stai lavorando, oppure parti dal mio CV.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons {"className":"mz-actions"} -->
+<div class="wp-block-buttons mz-actions"><!-- wp:button {"className":"mz-btn mz-btn-hl"} -->
+<div class="wp-block-button mz-btn mz-btn-hl"><a class="wp-block-button__link wp-element-button" href="mailto:mattiazanchinwork@gmail.com">Scrivimi</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-outline-light","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-outline-light"><a class="wp-block-button__link wp-element-button" href="/servizi/">Vedi i servizi</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-outline-light","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-outline-light"><a class="wp-block-button__link wp-element-button" href="/wp-content/uploads/2026/12/Mattia-Zanchin-CVSitoWeb.pdf" target="_blank" rel="noreferrer noopener">Scarica il CV</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"mz-btn mz-btn-outline-light","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button mz-btn mz-btn-outline-light"><a class="wp-block-button__link wp-element-button" href="https://it.linkedin.com/in/mattia-zanchin-554351104" target="_blank" rel="noreferrer noopener">LinkedIn</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->
