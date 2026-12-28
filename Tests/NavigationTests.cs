@@ -85,6 +85,62 @@ public partial class NavigationTests : QualityLabTest
         await ExpectPageShowsContentAsync(HomeHeading);
     }
 
+    // I due pulsanti del toggle della lingua, con il nome che sente chi usa un lettore di schermo.
+    private const string ItalianToggle = "IT – Italiano";
+    private const string EnglishToggle = "EN – English";
+
+    [Test]
+    [AllureName("Il sito si apre in italiano, con IT acceso nel toggle della lingua")]
+    [AllureLabel(NameEn, "The site opens in Italian, with IT switched on in the language toggle")]
+    public async Task SiteOpensInItalian()
+    {
+        await OpenAsync(BaseUrl);
+
+        await ExpectActiveLanguageAsync("it", active: ItalianToggle, other: EnglishToggle);
+        await Expect(Page).ToHaveURLAsync(BaseUrl + "/");
+    }
+
+    [Test]
+    [AllureName("Il toggle della lingua porta alla stessa pagina in inglese e poi di nuovo in italiano")]
+    [AllureLabel(NameEn, "The language toggle opens the same page in English and then back in Italian")]
+    public async Task LanguageToggleSwitchesAndComesBack()
+    {
+        // Una pagina interna, non la Home: così si vede se il toggle resta sulla stessa pagina.
+        await OpenAsync(BaseUrl + "/servizi/");
+        await ExpectActiveLanguageAsync("it", active: ItalianToggle, other: EnglishToggle);
+
+        await VisibleHeaderLink(EnglishToggle).ClickAsync();
+        await SkipIfBlockedByBotProtectionAsync();
+        await Expect(Page).ToHaveURLAsync(BaseUrl + "/en/servizi/");
+        await ExpectActiveLanguageAsync("en", active: EnglishToggle, other: ItalianToggle);
+
+        await VisibleHeaderLink(ItalianToggle).ClickAsync();
+        await SkipIfBlockedByBotProtectionAsync();
+        await Expect(Page).ToHaveURLAsync(BaseUrl + "/servizi/");
+        await ExpectActiveLanguageAsync("it", active: ItalianToggle, other: EnglishToggle);
+    }
+
+    /// <summary>
+    /// Controlla che la pagina sia nella lingua attesa e che nel toggle sia accesa solo quella:
+    /// sia per chi usa un lettore di schermo (aria-current) sia per chi guarda (lo sfondo colorato).
+    /// Su smartphone e tablet in verticale apre prima il menu, dove sta il toggle.
+    /// </summary>
+    private async Task ExpectActiveLanguageAsync(string language, string active, string other)
+    {
+        const string transparent = "rgba(0, 0, 0, 0)";
+        var activeLink = VisibleHeaderLink(active);
+        var otherLink = VisibleHeaderLink(other);
+
+        await RevealMenuLinkAsync(activeLink, groupLink: null);
+
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", new Regex($"^{language}\\b"));
+        await Expect(activeLink).ToHaveAttributeAsync("aria-current", "true");
+        await Expect(activeLink).Not.ToHaveCSSAsync("background-color", transparent);
+        await Expect(otherLink).ToBeVisibleAsync();
+        await Expect(otherLink).Not.ToHaveAttributeAsync("aria-current", "true");
+        await Expect(otherLink).ToHaveCSSAsync("background-color", transparent);
+    }
+
     private ILocator VisibleHeaderLink(string name) =>
         Page.Locator("header")
             .GetByRole(AriaRole.Link, new() { Name = name, Exact = true })
