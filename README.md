@@ -54,6 +54,7 @@ The 14 functional checks run on every browser and device (14 × 9 = 126 runs); t
 |---|---|---|---|
 | Smoke | Availability | The site is reachable and loads correctly | Blocker |
 | Smoke | Navigation | Each main menu item opens the right page (6 items, in menu order) | Blocker |
+| Smoke | Navigation | The site opens in Italian and the IT \| EN toggle leads to the same page in the other language, there and back | Blocker |
 | Regression | Playground | Visitors can start a run (the button is available) | Blocker |
 | Regression | Playground | The Playground page shows up-to-date results | Blocker |
 | Regression | Technical articles | The latest article opens with matching title and content | Major |

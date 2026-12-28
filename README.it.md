@@ -54,6 +54,7 @@ I 14 controlli funzionali girano su ogni browser e dispositivo (14 × 9 = 126 es
 |---|---|---|---|
 | Smoke | Disponibilità | Il sito è raggiungibile e si carica correttamente | Blocker |
 | Smoke | Navigazione | Ogni voce del menu principale porta alla pagina giusta (6 voci, nell'ordine del menu) | Blocker |
+| Smoke | Navigazione | Il sito si apre in italiano e il toggle IT \| EN porta alla stessa pagina nell'altra lingua, andata e ritorno | Blocker |
 | Regression | Playground | I visitatori possono avviare i controlli (il pulsante è disponibile) | Blocker |
 | Regression | Playground | La pagina Playground mostra i risultati aggiornati | Blocker |
 | Regression | Articoli tecnici | L'ultimo articolo pubblicato si apre con titolo e contenuto | Major |
